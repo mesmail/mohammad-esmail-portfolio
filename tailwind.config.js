@@ -1,4 +1,7 @@
 /** @type {import('tailwindcss').Config} */
+// All colors are driven by CSS variables set per active theme (see src/lib/themes.js).
+// Colors use the `rgb(var(--x-rgb) / <alpha-value>)` form so Tailwind opacity
+// modifiers (e.g. bg-aqua/40, border-hairline/60) work across every theme.
 module.exports = {
     darkMode: ["class"],
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
@@ -10,52 +13,54 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
-  			background: 'hsl(var(--background))',
-  			foreground: 'hsl(var(--foreground))',
+  			// shadcn/ui semantic tokens -> theme variables
+  			background: 'rgb(var(--bg-rgb) / <alpha-value>)',
+  			foreground: 'rgb(var(--text-rgb) / <alpha-value>)',
   			card: {
-  				DEFAULT: 'hsl(var(--card))',
-  				foreground: 'hsl(var(--card-foreground))'
+  				DEFAULT: 'rgb(var(--panel-rgb) / <alpha-value>)',
+  				foreground: 'rgb(var(--text-rgb) / <alpha-value>)'
   			},
   			popover: {
-  				DEFAULT: 'hsl(var(--popover))',
-  				foreground: 'hsl(var(--popover-foreground))'
+  				DEFAULT: 'rgb(var(--panel-rgb) / <alpha-value>)',
+  				foreground: 'rgb(var(--text-rgb) / <alpha-value>)'
   			},
   			primary: {
-  				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',
+  				foreground: 'rgb(var(--bg-rgb) / <alpha-value>)'
   			},
   			secondary: {
-  				DEFAULT: 'hsl(var(--secondary))',
-  				foreground: 'hsl(var(--secondary-foreground))'
+  				DEFAULT: 'rgb(var(--panel-rgb) / <alpha-value>)',
+  				foreground: 'rgb(var(--text-rgb) / <alpha-value>)'
   			},
   			muted: {
-  				DEFAULT: 'hsl(var(--muted))',
-  				foreground: 'hsl(var(--muted-foreground))'
+  				DEFAULT: 'rgb(var(--panel-rgb) / <alpha-value>)',
+  				foreground: 'rgb(var(--muted-rgb) / <alpha-value>)'
   			},
   			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
+  				DEFAULT: 'rgb(var(--border-rgb) / <alpha-value>)',
+  				foreground: 'rgb(var(--text-rgb) / <alpha-value>)'
   			},
   			destructive: {
-  				DEFAULT: 'hsl(var(--destructive))',
-  				foreground: 'hsl(var(--destructive-foreground))'
+  				DEFAULT: 'hsl(0 72% 51%)',
+  				foreground: 'hsl(0 0% 98%)'
   			},
-  			border: 'hsl(var(--border))',
-  			input: 'hsl(var(--input))',
-  			ring: 'hsl(var(--ring))',
-  			aqua: '#5EEAD4',
-  			'aqua-2': '#4C7DF0',
-  			ink: '#0A0E16',
-  			surface: '#111826',
-  			hairline: '#1F2A3C',
-  			'ink-text': '#E8EDF4',
-  			'ink-muted': '#7E8CA0',
+  			border: 'rgb(var(--border-rgb) / <alpha-value>)',
+  			input: 'rgb(var(--border-rgb) / <alpha-value>)',
+  			ring: 'rgb(var(--accent-rgb) / <alpha-value>)',
+  			// portfolio semantic aliases used throughout the site
+  			aqua: 'rgb(var(--accent-rgb) / <alpha-value>)',
+  			'aqua-2': 'rgb(var(--accent2-rgb) / <alpha-value>)',
+  			ink: 'rgb(var(--bg-rgb) / <alpha-value>)',
+  			surface: 'rgb(var(--panel-rgb) / <alpha-value>)',
+  			hairline: 'rgb(var(--border-rgb) / <alpha-value>)',
+  			'ink-text': 'rgb(var(--text-rgb) / <alpha-value>)',
+  			'ink-muted': 'rgb(var(--muted-rgb) / <alpha-value>)',
   			chart: {
-  				'1': 'hsl(var(--chart-1))',
-  				'2': 'hsl(var(--chart-2))',
-  				'3': 'hsl(var(--chart-3))',
-  				'4': 'hsl(var(--chart-4))',
-  				'5': 'hsl(var(--chart-5))'
+  				'1': 'rgb(var(--accent-rgb) / <alpha-value>)',
+  				'2': 'rgb(var(--accent2-rgb) / <alpha-value>)',
+  				'3': 'rgb(var(--muted-rgb) / <alpha-value>)',
+  				'4': 'rgb(var(--text-rgb) / <alpha-value>)',
+  				'5': 'rgb(var(--border-rgb) / <alpha-value>)'
   			}
   		},
   		fontFamily: {

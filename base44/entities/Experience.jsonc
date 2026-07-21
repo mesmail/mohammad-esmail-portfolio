@@ -1,0 +1,29 @@
+{
+  "name": "Experience",
+  "type": "object",
+  "description": "A work-experience entry rendered on the timeline. List — supports add/edit/delete/reorder.",
+  "properties": {
+    "role_en": { "type": "string", "description": "Role / title (English)" },
+    "role_ar": { "type": "string", "description": "Role / title (Arabic)" },
+    "company_en": { "type": "string", "description": "Company (English)" },
+    "company_ar": { "type": "string", "description": "Company (Arabic)" },
+    "sector_en": { "type": "string", "description": "Sector / industry (English)" },
+    "sector_ar": { "type": "string", "description": "Sector / industry (Arabic)" },
+    "location_en": { "type": "string", "description": "Location (English)" },
+    "location_ar": { "type": "string", "description": "Location (Arabic)" },
+    "startDate": { "type": "string", "description": "Start, e.g. 'Jan 2023'" },
+    "endDate": { "type": "string", "description": "End, e.g. 'Jul 2025' (leave empty if current)" },
+    "current": { "type": "boolean", "description": "Currently in this role", "default": false },
+    "bullets_en": {
+      "type": "array",
+      "description": "Achievement bullet points (English)",
+      "items": { "type": "string" }
+    },
+    "bullets_ar": {
+      "type": "array",
+      "description": "Achievement bullet points (Arabic)",
+      "items": { "type": "string" }
+    },
+    "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
+  }
+}

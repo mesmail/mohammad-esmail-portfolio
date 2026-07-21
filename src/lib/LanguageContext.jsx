@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { ui } from './translations';
 
 const LanguageContext = createContext(null);
@@ -8,6 +8,7 @@ export function LanguageProvider({ children }) {
     if (typeof window === 'undefined') return 'en';
     return localStorage.getItem('me-lang') || 'en';
   });
+  const userTouched = useRef(typeof window !== 'undefined' && !!localStorage.getItem('me-lang'));
 
   useEffect(() => {
     localStorage.setItem('me-lang', lang);
@@ -15,8 +16,22 @@ export function LanguageProvider({ children }) {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
-  const setLanguage = useCallback((next) => setLang(next), []);
-  const toggle = useCallback(() => setLang((p) => (p === 'en' ? 'ar' : 'en')), []);
+  const setLanguage = useCallback((next) => {
+    userTouched.current = true;
+    setLang(next);
+  }, []);
+  const toggle = useCallback(() => {
+    userTouched.current = true;
+    setLang((p) => (p === 'en' ? 'ar' : 'en'));
+  }, []);
+
+  // Apply the site's default language from SiteSettings unless the visitor has
+  // already chosen a language this session (their choice wins).
+  const syncDefault = useCallback((next) => {
+    if (!next || (next !== 'en' && next !== 'ar')) return;
+    if (userTouched.current) return;
+    setLang(next);
+  }, []);
 
   const value = {
     lang,
@@ -24,7 +39,8 @@ export function LanguageProvider({ children }) {
     isAr: lang === 'ar',
     t: ui[lang],
     setLanguage,
-    toggle
+    toggle,
+    syncDefault
   };
 
   return (

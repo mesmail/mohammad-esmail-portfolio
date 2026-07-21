@@ -11,6 +11,7 @@ export const ui = {
       experience: "Experience",
       projects: "Projects",
       education: "Education",
+      certifications: "Certifications",
       contact: "Contact",
       menu: "Menu"
     },
@@ -32,6 +33,8 @@ export const ui = {
       p1: "I'm a senior software and AI engineer with over 20 years of experience across the full stack — from low-level firmware on microcontrollers to enterprise systems and cloud platforms. I've led cross-functional teams, optimized performance-critical systems, and delivered measurable results in industrial, renewable-energy, fintech, and insurance domains.",
       p2: "Today my focus is shifting toward research: I'm pursuing a Master's in Artificial Intelligence and working on Edge AI, TinyML, and Federated Learning — building intelligence that runs directly on constrained devices while keeping data private. I bridge three worlds most people keep separate: real engineering depth, applied AI research, and a commercial instinct for products that reach revenue.",
       factsTitle: "Quick facts",
+      factLocation: "Based in",
+      factExperience: "Experience",
       facts: [
         { label: "Based in", value: "Selangor, Malaysia" },
         { label: "Experience", value: "20+ years" },
@@ -57,7 +60,8 @@ export const ui = {
     experience: {
       label: "04 — Experience",
       title: "Experience",
-      earlierLabel: "Earlier experience"
+      earlierLabel: "Earlier experience",
+      present: "Present"
     },
     projects: {
       label: "05 — Projects",
@@ -66,16 +70,21 @@ export const ui = {
     },
     education: {
       label: "06 — Education",
-      title: "Education & certifications",
+      title: "Education",
       certsLabel: "Certifications"
     },
+    certifications: {
+      label: "07 — Certifications",
+      title: "Certifications"
+    },
     contact: {
-      label: "07 — Contact",
+      label: "08 — Contact",
       title: "Let's build something worth deploying.",
       subtitle: "Open to engineering roles, research collaboration, and freelance / SaaS projects."
     },
     footer: {
-      rights: "© 2026 Mohammad Esmail. All rights reserved."
+      rights: "© 2026 Mohammad Esmail. All rights reserved.",
+      rightsSuffix: "All rights reserved."
     }
   },
   ar: {
@@ -87,6 +96,7 @@ export const ui = {
       experience: "الخبرة",
       projects: "المشاريع",
       education: "التعليم",
+      certifications: "الشهادات",
       contact: "تواصل",
       menu: "القائمة"
     },
@@ -108,6 +118,8 @@ export const ui = {
       p1: "مهندس برمجيات وذكاء اصطناعي أول، بخبرة تتجاوز 20 عاماً عبر كامل المكدّس التقني — من البرمجيات الثابتة منخفضة المستوى على المتحكمات الدقيقة إلى الأنظمة المؤسسية ومنصات السحابة. قدت فرقاً متعددة التخصّصات، وحسّنت أنظمة حرجة الأداء، وحقّقت نتائج ملموسة في قطاعات الصناعة والطاقة المتجددة والتقنية المالية والتأمين.",
       p2: "اليوم يتّجه تركيزي نحو البحث: أدرس الماجستير في الذكاء الاصطناعي، وأعمل على ذكاء الحافة و TinyML والتعلّم الفيدرالي — بناء ذكاء يعمل مباشرةً على الأجهزة المحدودة الموارد مع صون خصوصية البيانات. أجمع بين ثلاثة عوالم يفصلها معظم الناس: عمق هندسي حقيقي، وبحث تطبيقي في الذكاء الاصطناعي، وحسّ تجاري لمنتجات تصل إلى الدخل.",
       factsTitle: "معلومات سريعة",
+      factLocation: "المقر",
+      factExperience: "الخبرة",
       facts: [
         { label: "المقر", value: "سلاغور، ماليزيا" },
         { label: "الخبرة", value: "+20 عاماً" },
@@ -133,7 +145,8 @@ export const ui = {
     experience: {
       label: "04 — الخبرة",
       title: "الخبرة",
-      earlierLabel: "خبرات سابقة"
+      earlierLabel: "خبرات سابقة",
+      present: "الآن"
     },
     projects: {
       label: "05 — المشاريع",
@@ -142,16 +155,21 @@ export const ui = {
     },
     education: {
       label: "06 — التعليم",
-      title: "التعليم والشهادات",
+      title: "التعليم",
       certsLabel: "الشهادات المهنية"
     },
+    certifications: {
+      label: "07 — الشهادات",
+      title: "الشهادات المهنية"
+    },
     contact: {
-      label: "07 — تواصل",
+      label: "08 — تواصل",
       title: "لنبنِ شيئاً يستحق الإطلاق.",
       subtitle: "منفتح على وظائف هندسية، وتعاون بحثي، ومشاريع مستقلة / SaaS."
     },
     footer: {
-      rights: "© 2026 محمد إسماعيل. جميع الحقوق محفوظة."
+      rights: "© 2026 محمد إسماعيل. جميع الحقوق محفوظة.",
+      rightsSuffix: "جميع الحقوق محفوظة."
     }
   }
 };

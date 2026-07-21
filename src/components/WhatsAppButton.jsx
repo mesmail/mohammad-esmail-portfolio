@@ -1,12 +1,15 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-
-const WHATSAPP_URL = 'https://wa.me/601165052660';
+import { useSingle } from '@/lib/entities';
 
 export default function WhatsAppButton() {
+  const { data: contact } = useSingle('Contact');
+  const num = contact?.whatsapp ? String(contact.whatsapp).replace(/[^\d]/g, '') : '';
+  if (!num) return null;
+
   return (
     <a
-      href={WHATSAPP_URL}
+      href={`https://wa.me/${num}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

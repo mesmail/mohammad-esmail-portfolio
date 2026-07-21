@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function SectionHeading({ label, title, subtitle, align = 'start' }) {
+export default function SectionHeading({ label, title, subtitle = null, align = 'start' }) {
   const alignClass = align === 'center' ? 'items-center text-center' : 'items-start text-start';
   return (
     <div className={`flex flex-col gap-4 ${alignClass}`}>

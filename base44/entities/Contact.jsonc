@@ -1,0 +1,15 @@
+{
+  "name": "Contact",
+  "type": "object",
+  "description": "Single record. Contact section heading + channels.",
+  "properties": {
+    "heading_en": { "type": "string", "description": "Contact heading (English)" },
+    "heading_ar": { "type": "string", "description": "Contact heading (Arabic)" },
+    "message_en": { "type": "string", "description": "Contact message / subtitle (English)" },
+    "message_ar": { "type": "string", "description": "Contact message / subtitle (Arabic)" },
+    "whatsapp": { "type": "string", "description": "WhatsApp number in international format, e.g. '601165052660'" },
+    "email": { "type": "string", "description": "Email address" },
+    "linkedin": { "type": "string", "description": "LinkedIn profile URL" },
+    "github": { "type": "string", "description": "GitHub profile URL" }
+  }
+}

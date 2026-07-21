@@ -1,0 +1,15 @@
+{
+  "name": "ExpertiseGroup",
+  "type": "object",
+  "description": "A group of technical skills (e.g. 'Embedded & Firmware'). List — supports add/edit/delete/reorder.",
+  "properties": {
+    "groupTitle_en": { "type": "string", "description": "Group title (English)" },
+    "groupTitle_ar": { "type": "string", "description": "Group title (Arabic)" },
+    "skills": {
+      "type": "array",
+      "description": "Skill labels (language-neutral, e.g. 'C++', 'FreeRTOS')",
+      "items": { "type": "string" }
+    },
+    "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
+  }
+}
