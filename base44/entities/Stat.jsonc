@@ -1,0 +1,11 @@
+{
+  "name": "Stat",
+  "type": "object",
+  "description": "Hero stat item (e.g. '20+ Years experience'). List — supports add/edit/delete/reorder.",
+  "properties": {
+    "value": { "type": "string", "description": "Stat value, e.g. '20+' or 'MSc'" },
+    "label_en": { "type": "string", "description": "Stat label (English)" },
+    "label_ar": { "type": "string", "description": "Stat label (Arabic)" },
+    "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
+  }
+}

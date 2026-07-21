@@ -3,6 +3,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import SettingsSync from '@/components/SettingsSync';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Expertise from '@/components/sections/Expertise';
@@ -10,6 +11,7 @@ import Research from '@/components/sections/Research';
 import Experience from '@/components/sections/Experience';
 import Projects from '@/components/sections/Projects';
 import Education from '@/components/sections/Education';
+import Certifications from '@/components/sections/Certifications';
 import Contact from '@/components/sections/Contact';
 
 export default function Home() {
@@ -19,13 +21,14 @@ export default function Home() {
   useEffect(() => {
     document.querySelectorAll('.lang-fade').forEach((el) => {
       el.classList.remove('lang-fade');
-      void el.offsetWidth;
+      void (/** @type {HTMLElement} */ (el)).offsetWidth;
       el.classList.add('lang-fade');
     });
   }, [lang]);
 
   return (
     <div className="min-h-screen bg-ink">
+      <SettingsSync />
       <Navbar />
       <main>
         <Hero />
@@ -35,6 +38,7 @@ export default function Home() {
         <Experience />
         <Projects />
         <Education />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

@@ -1,19 +1,35 @@
 import { useEffect, useRef } from 'react';
+import { useTheme } from '@/lib/ThemeContext';
 
 /**
  * Animated "federated network" canvas — a central aggregator node connected
  * to distributed edge nodes, with light pulses travelling along the links.
- * Subtle and low-opacity so foreground text stays readable.
+ * Subtle and low-opacity so foreground text stays readable. Colors are read
+ * from the active theme's CSS variables, and it stays subtle on light themes.
  * Respects prefers-reduced-motion (renders a static frame, no loop).
  */
 export default function FederatedNetwork() {
   const canvasRef = useRef(null);
+  const { theme, isLight } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Read theme colors from CSS variables (channel triplets: "r g b").
+    const css = getComputedStyle(document.documentElement);
+    const accent = css.getPropertyValue('--accent-rgb').trim() || '94 234 212';
+    const accent2 = css.getPropertyValue('--accent2-rgb').trim() || '76 125 240';
+    const muted = css.getPropertyValue('--muted-rgb').trim() || '126 140 160';
+    const rgba = (triplet, a) => `rgb(${triplet.replace(/\s+/g, ' ')} / ${a})`;
+
+    // Light themes: darker, lower-opacity lines so the animation stays readable.
+    const linkA = isLight ? 0.14 : 0.07;
+    const ringLinkA = isLight ? 0.09 : 0.045;
+    const nodeA = isLight ? 0.55 : 0.4;
+    const pulseGlow = isLight ? 4 : 8;
 
     let width = 0, height = 0, cx = 0, cy = 0;
     let nodes = [];
@@ -60,14 +76,13 @@ export default function FederatedNetwork() {
         to: target,
         progress: 0,
         speed: 0.005 + Math.random() * 0.007,
-        reverse: Math.random() > 0.5
+        reverse: Math.random() > 0.5,
       });
     }
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
-      // mouse influence on edge nodes
       if (!prefersReducedMotion) {
         for (let i = 1; i < nodes.length; i++) {
           const n = nodes[i];
@@ -80,30 +95,27 @@ export default function FederatedNetwork() {
         }
       }
 
-      // links: center -> edge
       const center = nodes[0];
       for (let i = 1; i < nodes.length; i++) {
         const n = nodes[i];
         ctx.beginPath();
         ctx.moveTo(center.x, center.y);
         ctx.lineTo(n.x, n.y);
-        ctx.strokeStyle = 'rgba(94, 234, 212, 0.07)';
+        ctx.strokeStyle = rgba(accent, linkA);
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      // links: edge ring neighbours
       for (let i = 1; i < nodes.length; i++) {
         const n = nodes[i];
         const next = nodes[(i % (nodes.length - 1)) + 1];
         ctx.beginPath();
         ctx.moveTo(n.x, n.y);
         ctx.lineTo(next.x, next.y);
-        ctx.strokeStyle = 'rgba(76, 125, 240, 0.045)';
+        ctx.strokeStyle = rgba(accent2, ringLinkA);
         ctx.stroke();
       }
 
-      // pulses
       pulses = pulses.filter((p) => p.progress < 1);
       for (const p of pulses) {
         p.progress += p.speed;
@@ -113,29 +125,28 @@ export default function FederatedNetwork() {
         const py = a.y + (b.y - a.y) * p.progress;
         ctx.beginPath();
         ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(94, 234, 212, 0.9)';
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'rgba(94, 234, 212, 0.7)';
+        ctx.fillStyle = rgba(accent, 0.9);
+        ctx.shadowBlur = pulseGlow;
+        ctx.shadowColor = rgba(accent, 0.7);
         ctx.fill();
         ctx.shadowBlur = 0;
       }
 
-      // nodes
       for (const n of nodes) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         if (n.isCenter) {
-          ctx.fillStyle = 'rgba(94, 234, 212, 0.55)';
-          ctx.shadowBlur = 22;
-          ctx.shadowColor = 'rgba(94, 234, 212, 0.6)';
+          ctx.fillStyle = rgba(accent, 0.55);
+          ctx.shadowBlur = isLight ? 12 : 22;
+          ctx.shadowColor = rgba(accent, 0.6);
           ctx.fill();
           ctx.shadowBlur = 0;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r + 7, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(94, 234, 212, 0.16)';
+          ctx.strokeStyle = rgba(accent, 0.16);
           ctx.stroke();
         } else {
-          ctx.fillStyle = 'rgba(126, 140, 160, 0.4)';
+          ctx.fillStyle = rgba(muted, nodeA);
           ctx.fill();
         }
       }
@@ -173,7 +184,8 @@ export default function FederatedNetwork() {
       window.removeEventListener('mousemove', onMouseMove);
       parent && parent.removeEventListener('mouseleave', onMouseLeave);
     };
-  }, []);
+    // Re-init when the theme changes so colors track the active palette.
+  }, [theme, isLight]);
 
   return (
     <canvas

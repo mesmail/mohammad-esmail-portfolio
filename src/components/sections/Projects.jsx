@@ -1,10 +1,14 @@
 import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
-import { projects } from '@/lib/translations';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Projects() {
-  const { t, isAr } = useLanguage();
+  const { t, lang } = useLanguage();
+  const { data: projects = [] } = useCollection('Project');
+
+  if (projects.length === 0) return null;
 
   return (
     <section id="projects" className="border-t border-hairline bg-ink py-20 sm:py-28">
@@ -12,40 +16,57 @@ export default function Projects() {
         <SectionHeading label={t.projects.label} title={t.projects.title} subtitle={t.projects.subtitle} />
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {projects.map((p, i) => (
-            <article
-              key={i}
-              className="lang-fade group flex flex-col rounded-2xl border border-hairline bg-surface/40 p-6 transition-all hover:-translate-y-1 hover:border-aqua/30"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-aqua/60">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="font-mono text-xs text-ink-muted">{p.period}</span>
-              </div>
-
-              <h3 className="mt-4 text-lg font-semibold leading-snug text-ink-text">
-                {p.title}
-              </h3>
-              <p className="mt-1 text-sm text-aqua">{isAr ? p.role_ar : p.role_en}</p>
-
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                {isAr ? p.desc_ar : p.desc_en}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline/60 pt-4">
-                {p.tech.map((tech, ti) => (
-                  <span
-                    key={ti}
-                    className="rounded font-mono text-[11px] text-ink-muted/80"
-                  >
-                    {tech}
-                    {ti < p.tech.length - 1 && <span className="ms-1.5 text-aqua/30">·</span>}
+          {projects.map((p, i) => {
+            const tech = p.techTags || [];
+            const Wrapper = p.link ? 'a' : 'article';
+            const linkProps = p.link
+              ? { href: p.link, target: '_blank', rel: 'noopener noreferrer' }
+              : {};
+            return (
+              <Wrapper
+                key={p.id}
+                {...linkProps}
+                className="lang-fade group flex flex-col rounded-2xl border border-hairline bg-surface/40 p-6 transition-all hover:-translate-y-1 hover:border-aqua/30"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-aqua/60">
+                    {String(i + 1).padStart(2, '0')}
                   </span>
-                ))}
-              </div>
-            </article>
-          ))}
+                  <div className="flex items-center gap-2">
+                    {p.period && <span className="font-mono text-xs text-ink-muted">{p.period}</span>}
+                    {p.link && (
+                      <ArrowUpRight
+                        size={15}
+                        className="text-ink-muted/40 transition-all group-hover:text-aqua rtl:rotate-180"
+                      />
+                    )}
+                  </div>
+                </div>
+
+                <h3 className="mt-4 text-lg font-semibold leading-snug text-ink-text">
+                  {loc(p, 'name', lang)}
+                </h3>
+                {loc(p, 'subtitle', lang) && (
+                  <p className="mt-1 text-sm text-aqua">{loc(p, 'subtitle', lang)}</p>
+                )}
+
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                  {loc(p, 'description', lang)}
+                </p>
+
+                {tech.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline/60 pt-4">
+                    {tech.map((techName, ti) => (
+                      <span key={ti} className="rounded font-mono text-[11px] text-ink-muted/80">
+                        {techName}
+                        {ti < tech.length - 1 && <span className="ms-1.5 text-aqua/30">·</span>}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </Wrapper>
+            );
+          })}
         </div>
       </div>
     </section>
