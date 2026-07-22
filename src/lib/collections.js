@@ -46,7 +46,7 @@ export const COLLECTIONS = {
     titleKey: 'groupTitle',
     fields: [
       { key: 'groupTitle', type: 'text', bilingual: true, label: 'Group title' },
-      { key: 'skills', type: 'tags', label: 'Skills' },
+      { key: 'skills', type: 'tags', bilingual: true, label: 'Skills' },
     ],
   },
 
@@ -178,6 +178,26 @@ export function emptyRecord(name) {
     }
   }
   return rec;
+}
+
+/**
+ * Prepare an existing record for editing: fill missing bilingual arrays from a
+ * legacy language-neutral field of the same key (e.g. old `skills` -> `skills_en`),
+ * so data entered before a field became bilingual is preserved in the form.
+ */
+export function normalizeRecord(name, record) {
+  const cfg = COLLECTIONS[name];
+  const next = { ...record };
+  for (const f of cfg.fields) {
+    if (f.type === 'tags' && f.bilingual) {
+      const legacy = record[f.key];
+      if (Array.isArray(legacy) && legacy.length) {
+        if (!next[`${f.key}_en`]?.length) next[`${f.key}_en`] = legacy;
+        if (!next[`${f.key}_ar`]?.length) next[`${f.key}_ar`] = legacy;
+      }
+    }
+  }
+  return next;
 }
 
 /** Human label for a list row. */

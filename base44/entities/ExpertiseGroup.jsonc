@@ -5,9 +5,19 @@
   "properties": {
     "groupTitle_en": { "type": "string", "description": "Group title (English)" },
     "groupTitle_ar": { "type": "string", "description": "Group title (Arabic)" },
+    "skills_en": {
+      "type": "array",
+      "description": "Skill labels (English)",
+      "items": { "type": "string" }
+    },
+    "skills_ar": {
+      "type": "array",
+      "description": "Skill labels (Arabic)",
+      "items": { "type": "string" }
+    },
     "skills": {
       "type": "array",
-      "description": "Skill labels (language-neutral, e.g. 'C++', 'FreeRTOS')",
+      "description": "Deprecated — legacy language-neutral skills (kept for backward compatibility; use skills_en / skills_ar).",
       "items": { "type": "string" }
     },
     "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { GripVertical, Pencil, Trash2, Plus, Save, X } from 'lucide-react';
-import { COLLECTIONS, emptyRecord, rowTitle } from '@/lib/collections';
+import { COLLECTIONS, emptyRecord, rowTitle, normalizeRecord } from '@/lib/collections';
 import {
   useCollection, useSingle, useCreate, useUpdate, useRemove, useUpsertSingle, useReorder,
 } from '@/lib/entities';
@@ -16,7 +16,7 @@ function SingleEditor({ name }) {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    if (!isLoading) setForm({ ...emptyRecord(name), ...(data || {}) });
+    if (!isLoading) setForm({ ...emptyRecord(name), ...normalizeRecord(name, data || {}) });
   }, [isLoading, data, name]);
 
   if (!form) return <p className="text-sm text-ink-muted">Loading…</p>;
@@ -68,7 +68,7 @@ function ListEditor({ name }) {
     setIsNew(true);
   };
   const startEdit = (record) => {
-    setEditing({ ...emptyRecord(name), ...record });
+    setEditing({ ...emptyRecord(name), ...normalizeRecord(name, record) });
     setIsNew(false);
   };
   const cancel = () => { setEditing(null); setIsNew(false); };
