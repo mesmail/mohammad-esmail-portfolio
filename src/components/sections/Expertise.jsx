@@ -3,6 +3,19 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
 
+// Skills for the active language, falling back to the other language and to the
+// legacy language-neutral `skills` array so older records still render.
+function skillsFor(group, lang) {
+  const en = group.skills_en || [];
+  const ar = group.skills_ar || [];
+  const legacy = group.skills || [];
+  const primary = lang === 'ar' ? ar : en;
+  if (primary.length) return primary;
+  if (en.length) return en;
+  if (ar.length) return ar;
+  return legacy;
+}
+
 export default function Expertise() {
   const { t, lang } = useLanguage();
   const { data: groups = [] } = useCollection('ExpertiseGroup');
@@ -29,7 +42,7 @@ export default function Expertise() {
                 </h3>
               </div>
               <div className="flex flex-wrap gap-2">
-                {(group.skills || []).map((skill, si) => (
+                {skillsFor(group, lang).map((skill, si) => (
                   <span
                     key={si}
                     className="rounded-md border border-hairline bg-ink/60 px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors group-hover:border-hairline/80 hover:text-aqua"

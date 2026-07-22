@@ -63,7 +63,8 @@ export const SEED = {
   ExpertiseGroup: expertise.map((g, i) => ({
     groupTitle_en: g.title_en,
     groupTitle_ar: g.title_ar,
-    skills: g.skills,
+    skills_en: g.skills,
+    skills_ar: g.skills,
     order: i,
   })),
 
