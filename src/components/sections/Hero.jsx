@@ -13,6 +13,7 @@ export default function Hero() {
   const tagline = loc(profile, 'tagline', lang);
   const subline = loc(profile, 'subline', lang);
   const status = loc(profile, 'statusLabel', lang) || t.hero.available;
+  const photo = profile?.profileImageUrl;
 
   // Hide the hero entirely until there is at least a name or tagline.
   if (!name && !tagline && stats.length === 0) return null;
@@ -27,59 +28,82 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(var(--bg-rgb))_85%)]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 py-32 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          {profile?.availabilityOn && (
-            <div className="lang-fade mb-6 inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface/60 px-4 py-1.5 backdrop-blur-sm">
-              <span className="status-pulse inline-block h-2 w-2 rounded-full bg-green-400" />
-              <span className="font-mono text-xs text-ink-muted">{status}</span>
+        <div className="flex flex-col-reverse items-start gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
+          {/* text column */}
+          <div className="w-full max-w-2xl">
+            {profile?.availabilityOn && (
+              <div className="lang-fade mb-6 inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface/60 px-4 py-1.5 backdrop-blur-sm">
+                <span className="status-pulse inline-block h-2 w-2 rounded-full bg-green-400" />
+                <span className="font-mono text-xs text-ink-muted">{status}</span>
+              </div>
+            )}
+
+            <h1 className="lang-fade font-heading text-5xl font-bold leading-[1.05] tracking-tight text-ink-text sm:text-6xl md:text-7xl">
+              {name}
+            </h1>
+
+            {tagline && (
+              <p className="lang-fade mt-5 max-w-2xl text-xl font-medium text-aqua sm:text-2xl">
+                {tagline}
+              </p>
+            )}
+
+            {subline && (
+              <p className="lang-fade mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                {subline}
+              </p>
+            )}
+
+            <div className="lang-fade mt-8 flex flex-wrap gap-3">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90"
+              >
+                {t.hero.ctaContact}
+                <ArrowUpRight size={16} />
+              </a>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface/50 px-5 py-3 text-sm font-semibold text-ink-text backdrop-blur-sm transition-colors hover:border-aqua/40 hover:text-aqua"
+              >
+                <FolderGit2 size={16} />
+                {t.hero.ctaProjects}
+              </a>
             </div>
-          )}
 
-          <h1 className="lang-fade font-heading text-5xl font-bold leading-[1.05] tracking-tight text-ink-text sm:text-6xl md:text-7xl">
-            {name}
-          </h1>
-
-          {tagline && (
-            <p className="lang-fade mt-5 max-w-2xl text-xl font-medium text-aqua sm:text-2xl">
-              {tagline}
-            </p>
-          )}
-
-          {subline && (
-            <p className="lang-fade mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              {subline}
-            </p>
-          )}
-
-          <div className="lang-fade mt-8 flex flex-wrap gap-3">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90"
-            >
-              {t.hero.ctaContact}
-              <ArrowUpRight size={16} />
-            </a>
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface/50 px-5 py-3 text-sm font-semibold text-ink-text backdrop-blur-sm transition-colors hover:border-aqua/40 hover:text-aqua"
-            >
-              <FolderGit2 size={16} />
-              {t.hero.ctaProjects}
-            </a>
+            {stats.length > 0 && (
+              <div className="lang-fade mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-hairline pt-6">
+                {stats.map((s) => (
+                  <div key={s.id} className="flex flex-col">
+                    <span className="font-heading text-2xl font-bold text-ink-text sm:text-3xl">
+                      {s.value}
+                    </span>
+                    <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                      {loc(s, 'label', lang)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          {stats.length > 0 && (
-            <div className="lang-fade mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-hairline pt-6">
-              {stats.map((s) => (
-                <div key={s.id} className="flex flex-col">
-                  <span className="font-heading text-2xl font-bold text-ink-text sm:text-3xl">
-                    {s.value}
-                  </span>
-                  <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-                    {loc(s, 'label', lang)}
-                  </span>
-                </div>
-              ))}
+          {/* portrait */}
+          {photo && (
+            <div className="lang-fade relative mx-auto shrink-0 lg:mx-0">
+              <div
+                className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-aqua/25 via-aqua-2/10 to-transparent blur-2xl"
+                aria-hidden="true"
+              />
+              <img
+                src={photo}
+                alt={name || 'Profile photo'}
+                loading="eager"
+                className="relative h-56 w-56 rounded-3xl border border-hairline object-cover shadow-2xl sm:h-64 sm:w-64 lg:h-80 lg:w-80"
+              />
+              <span
+                className="pointer-events-none absolute -inset-1 rounded-3xl ring-1 ring-aqua/30"
+                aria-hidden="true"
+              />
             </div>
           )}
         </div>
