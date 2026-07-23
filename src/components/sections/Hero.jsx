@@ -98,7 +98,7 @@ export default function Hero() {
                 src={photo}
                 alt={name || 'Profile photo'}
                 loading="eager"
-                className="relative aspect-[4/5] w-56 rounded-3xl border border-hairline object-cover object-top shadow-2xl sm:w-64 lg:w-72"
+                className="relative aspect-[4/5] w-56 rounded-3xl border border-hairline object-cover object-center shadow-2xl sm:w-64 lg:w-72"
               />
               <span
                 className="pointer-events-none absolute -inset-1 rounded-3xl ring-1 ring-aqua/30"
