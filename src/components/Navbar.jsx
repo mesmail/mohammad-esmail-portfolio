@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSingle, useCollection, loc } from '@/lib/entities';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
@@ -76,6 +77,8 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeSwitcher />
+
           <button
             onClick={toggle}
             className="flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 font-mono text-xs text-ink-text transition-colors hover:border-aqua/50 hover:text-aqua"
