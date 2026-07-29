@@ -71,9 +71,40 @@ mohammadesmail.com {
 - The public site reads content anonymously (RLS allows public `select`); only the
   row **owner** can write (RLS enforces `owner = auth.uid()`).
 
-## Going multi-tenant (SaaS) later
+## Running the multi-tenant SaaS
 
-`records.site_id` already scopes every row to a tenant. To run the SaaS build:
-set `VITE_MULTITENANT=true` and point wildcard DNS `*.brand.com` at the app — the
-leftmost subdomain becomes the `site_id`. Customer onboarding, per-tenant admin,
-and Stripe billing are the next phases.
+The SaaS build serves many customers from one deployment, each on their own
+subdomain (`ali.brand.com`). It's the **same codebase** — just different env.
+
+Setup:
+
+1. Run the same `supabase/schema.sql` (it includes the `sites` table + tenant
+   isolation policies).
+2. Point **wildcard DNS** `*.brand.com` (and `brand.com`) at the app, with a
+   wildcard TLS cert.
+3. Env:
+   ```bash
+   VITE_BACKEND=supabase
+   VITE_MULTITENANT=true
+   VITE_ROOT_DOMAIN=brand.com
+   VITE_SUPABASE_URL=...
+   VITE_SUPABASE_ANON_KEY=...
+   # leave VITE_ADMIN_EMAILS EMPTY — each signed-up user is admin of their own site
+   ```
+4. Serve `dist/` with SPA fallback to `index.html` (same as above).
+
+How it behaves:
+
+- **`brand.com`** (root) → marketing **Landing** + **/get-started** onboarding
+  (sign up, pick a subdomain slug, a `sites` row is created and owned by the user).
+- **`ali.brand.com`** → renders site "ali" (content scoped to `site_id = 'ali'`).
+  `/admin` on that subdomain lets **only the owner** edit; a new owner can claim an
+  unused subdomain from `/admin`.
+- **Isolation** is enforced in the database: RLS allows writes only when the
+  signed-in user owns the site whose `slug` equals the row's `site_id`.
+
+### Not built yet (next phase)
+- **Stripe billing** (subscriptions / plan gating) — needs a server component
+  (Supabase Edge Function + webhook); `sites.plan` / `sites.status` columns are
+  already in place for it.
+- **Custom domains** per customer (map `johndoe.com` → their site).

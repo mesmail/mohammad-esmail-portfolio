@@ -34,4 +34,11 @@ export const base44Backend = {
       return file_url;
     },
   },
+
+  // Multi-tenancy is a Supabase-only capability; base44 runs single-tenant.
+  sites: {
+    async getBySlug() { return null; },
+    async listMine() { return []; },
+    async create() { throw new Error('Multi-tenant sites require the Supabase backend.'); },
+  },
 };

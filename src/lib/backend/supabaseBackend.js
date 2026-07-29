@@ -111,4 +111,39 @@ export const supabaseBackend = {
       return data.publicUrl;
     },
   },
+
+  sites: {
+    async getBySlug(slug) {
+      const sb = requireSupabase();
+      const { data, error } = await sb.from('sites').select('*').eq('slug', slug).maybeSingle();
+      if (error) return null;
+      return data || null;
+    },
+    async listMine() {
+      const sb = requireSupabase();
+      const { data: { user } = {} } = await sb.auth.getUser();
+      if (!user) return [];
+      const { data, error } = await sb.from('sites').select('*').eq('owner', user.id).order('created_at');
+      if (error) return [];
+      return data || [];
+    },
+    async create({ slug, brandName, defaultTheme = 'aqua', defaultLang = 'en' }) {
+      const sb = requireSupabase();
+      const { data: { user } = {} } = await sb.auth.getUser();
+      if (!user) throw new Error('You must be signed in.');
+      const { data, error } = await sb
+        .from('sites')
+        .insert({
+          slug,
+          owner: user.id,
+          brand_name: brandName || slug,
+          default_theme: defaultTheme,
+          default_lang: defaultLang,
+        })
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
+    },
+  },
 };
