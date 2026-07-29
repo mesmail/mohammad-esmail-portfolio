@@ -2,15 +2,15 @@ import React, { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Download, ExternalLink, Sparkles } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { backend } from '@/lib/backend';
 import { SEED } from '@/lib/seed';
 import { LIST_ENTITIES, SINGLE_ENTITIES } from '@/lib/entities';
 import { COLLECTIONS, ADMIN_ORDER } from '@/lib/collections';
 
 async function upsertSingle(name, data) {
-  const rows = await base44.entities[name].list('created_date', 1).catch(() => []);
-  if (rows[0]?.id) return base44.entities[name].update(rows[0].id, data);
-  return base44.entities[name].create(data);
+  const existing = await backend.data.getSingle(name).catch(() => null);
+  if (existing?.id) return backend.data.update(name, existing.id, data);
+  return backend.data.create(name, data);
 }
 
 export default function Dashboard() {
@@ -36,7 +36,7 @@ export default function Dashboard() {
       for (const name of LIST_ENTITIES) {
         const records = SEED[name] || [];
         if (records.length) {
-          await base44.entities[name].bulkCreate(records);
+          for (const rec of records) await backend.data.create(name, rec);
           add(`✓ ${name} (${records.length})`);
         }
       }

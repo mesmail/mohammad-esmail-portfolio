@@ -2,10 +2,16 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
+import { isSupabase } from '@/lib/backend/config';
+import { supabase } from '@/lib/backend/supabaseClient';
 
 const AuthContext = createContext();
 
-export const AuthProvider = ({ children }) => {
+// ---------------------------------------------------------------------------
+// Base44 auth (redirect-based). Unchanged behavior — used when VITE_BACKEND is
+// base44 (the default).
+// ---------------------------------------------------------------------------
+const Base44AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
@@ -22,23 +28,20 @@ export const AuthProvider = ({ children }) => {
     try {
       setIsLoadingPublicSettings(true);
       setAuthError(null);
-      
-      // First, check app public settings (with token if available)
-      // This will tell us if auth is required, user not registered, etc.
+
       const appClient = createAxiosClient({
         baseURL: `/api/apps/public`,
         headers: {
           'X-App-Id': appParams.appId
         },
-        token: appParams.token, // Include token if available
+        token: appParams.token,
         interceptResponses: true
       });
-      
+
       try {
         const publicSettings = await appClient.get(`/prod/public-settings/by-id/${appParams.appId}`);
         setAppPublicSettings(publicSettings);
-        
-        // If we got the app public settings successfully, check if user is authenticated
+
         if (appParams.token) {
           await checkUserAuth();
         } else {
@@ -49,41 +52,25 @@ export const AuthProvider = ({ children }) => {
         setIsLoadingPublicSettings(false);
       } catch (appError) {
         console.error('App state check failed:', appError);
-        
-        // Handle app-level errors
+
         if (appError.status === 403 && appError.data?.extra_data?.reason) {
           const reason = appError.data.extra_data.reason;
           if (reason === 'auth_required') {
-            setAuthError({
-              type: 'auth_required',
-              message: 'Authentication required'
-            });
+            setAuthError({ type: 'auth_required', message: 'Authentication required' });
           } else if (reason === 'user_not_registered') {
-            setAuthError({
-              type: 'user_not_registered',
-              message: 'User not registered for this app'
-            });
+            setAuthError({ type: 'user_not_registered', message: 'User not registered for this app' });
           } else {
-            setAuthError({
-              type: reason,
-              message: appError.message
-            });
+            setAuthError({ type: reason, message: appError.message });
           }
         } else {
-          setAuthError({
-            type: 'unknown',
-            message: appError.message || 'Failed to load app'
-          });
+          setAuthError({ type: 'unknown', message: appError.message || 'Failed to load app' });
         }
         setIsLoadingPublicSettings(false);
         setIsLoadingAuth(false);
       }
     } catch (error) {
       console.error('Unexpected error:', error);
-      setAuthError({
-        type: 'unknown',
-        message: error.message || 'An unexpected error occurred'
-      });
+      setAuthError({ type: 'unknown', message: error.message || 'An unexpected error occurred' });
       setIsLoadingPublicSettings(false);
       setIsLoadingAuth(false);
     }
@@ -91,7 +78,6 @@ export const AuthProvider = ({ children }) => {
 
   const checkUserAuth = async () => {
     try {
-      // Now check if the user is authenticated
       setIsLoadingAuth(true);
       const currentUser = await base44.auth.me();
       setUser(currentUser);
@@ -103,13 +89,9 @@ export const AuthProvider = ({ children }) => {
       setIsLoadingAuth(false);
       setIsAuthenticated(false);
       setAuthChecked(true);
-      
-      // If user auth fails, it might be an expired token
+
       if (error.status === 401 || error.status === 403) {
-        setAuthError({
-          type: 'auth_required',
-          message: 'Authentication required'
-        });
+        setAuthError({ type: 'auth_required', message: 'Authentication required' });
       }
     }
   };
@@ -117,25 +99,21 @@ export const AuthProvider = ({ children }) => {
   const logout = (shouldRedirect = true) => {
     setUser(null);
     setIsAuthenticated(false);
-    
     if (shouldRedirect) {
-      // Use the SDK's logout method which handles token cleanup and redirect
       base44.auth.logout(window.location.href);
     } else {
-      // Just remove the token without redirect
       base44.auth.logout();
     }
   };
 
   const navigateToLogin = () => {
-    // Use the SDK's redirectToLogin method
     base44.auth.redirectToLogin(window.location.href);
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      isAuthenticated, 
+    <AuthContext.Provider value={{
+      user,
+      isAuthenticated,
       isLoadingAuth,
       isLoadingPublicSettings,
       authError,
@@ -144,12 +122,109 @@ export const AuthProvider = ({ children }) => {
       logout,
       navigateToLogin,
       checkUserAuth,
-      checkAppState
+      checkAppState,
     }}>
       {children}
     </AuthContext.Provider>
   );
 };
+
+// ---------------------------------------------------------------------------
+// Supabase auth (email/password). Used when VITE_BACKEND=supabase. Admin role
+// comes from the user's metadata `role`, or from the VITE_ADMIN_EMAILS allowlist.
+// ---------------------------------------------------------------------------
+const SupabaseAuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoadingAuth, setIsLoadingAuth] = useState(true);
+  const [authError, setAuthError] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+
+  const resolve = (sessionUser) => {
+    if (!sessionUser) {
+      setUser(null);
+      setIsAuthenticated(false);
+      return;
+    }
+    const allow = (import.meta.env.VITE_ADMIN_EMAILS || '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const metaRole = sessionUser.app_metadata?.role || sessionUser.user_metadata?.role;
+    const email = (sessionUser.email || '').toLowerCase();
+    const role = metaRole || (allow.length === 0 || allow.includes(email) ? 'admin' : 'user');
+    setUser({ id: sessionUser.id, email: sessionUser.email, role });
+    setIsAuthenticated(true);
+  };
+
+  useEffect(() => {
+    let subscription;
+    (async () => {
+      if (!supabase) {
+        setIsLoadingAuth(false);
+        setAuthChecked(true);
+        return;
+      }
+      const { data } = await supabase.auth.getSession();
+      resolve(data.session?.user || null);
+      setIsLoadingAuth(false);
+      setAuthChecked(true);
+      const res = supabase.auth.onAuthStateChange((_e, session) => resolve(session?.user || null));
+      subscription = res?.data?.subscription;
+    })();
+    return () => subscription?.unsubscribe?.();
+  }, []);
+
+  const checkUserAuth = async () => {
+    if (!supabase) return;
+    setIsLoadingAuth(true);
+    const { data } = await supabase.auth.getSession();
+    resolve(data.session?.user || null);
+    setIsLoadingAuth(false);
+    setAuthChecked(true);
+  };
+
+  const signIn = async (email, password) => {
+    if (!supabase) throw new Error('Supabase is not configured.');
+    setAuthError(null);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await checkUserAuth();
+  };
+
+  const logout = async () => {
+    if (supabase) await supabase.auth.signOut();
+    setUser(null);
+    setIsAuthenticated(false);
+  };
+
+  // Form-based sign-in — AdminGate renders the form, so no redirect.
+  const navigateToLogin = () => {};
+
+  return (
+    <AuthContext.Provider value={{
+      user,
+      isAuthenticated,
+      isLoadingAuth,
+      isLoadingPublicSettings: false,
+      authError,
+      appPublicSettings: null,
+      authChecked,
+      logout,
+      navigateToLogin,
+      checkUserAuth,
+      checkAppState: checkUserAuth,
+      signIn,
+    }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const AuthProvider = ({ children }) =>
+  isSupabase
+    ? <SupabaseAuthProvider>{children}</SupabaseAuthProvider>
+    : <Base44AuthProvider>{children}</Base44AuthProvider>;
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
