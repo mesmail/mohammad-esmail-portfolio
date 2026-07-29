@@ -1,0 +1,79 @@
+# Self-hosting on Supabase (own your data, no Base44 fee)
+
+The app now talks to a **pluggable backend** (`src/lib/backend/`). It ships with
+two providers, chosen by the `VITE_BACKEND` env var:
+
+- `base44` (default) — the original Base44 backend.
+- `supabase` — Postgres + Auth + Storage you control (self-hosted or Supabase cloud).
+
+Switching backends needs **no code changes** — only env + a one-time SQL setup.
+
+> Status: this is **phase 1** of the migration — content data, image upload, and
+> admin auth run on Supabase. Multi-tenant subdomains and Stripe billing are
+> later phases built on this same foundation.
+
+## 1. Create the database
+
+1. Create a Supabase project (cloud) — or run Supabase locally/self-hosted via Docker.
+2. Open the **SQL editor** and run [`supabase/schema.sql`](supabase/schema.sql).
+   It creates the `records` table (with Row-Level Security) and a public `media`
+   storage bucket for images.
+
+## 2. Create your admin user
+
+1. In **Authentication → Users**, add a user (your email + a password).
+2. Recommended for a personal site: **disable public sign-ups**
+   (Authentication → Providers → Email → turn off "Enable sign-ups"), so only you
+   can log in.
+
+## 3. Configure env
+
+Copy `.env.example` to `.env.local` and set:
+
+```bash
+VITE_BACKEND=supabase
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-public-key
+VITE_ADMIN_EMAILS=you@example.com   # who may access /admin
+```
+
+## 4. Build & deploy to your server
+
+```bash
+npm install
+npm run build      # outputs static files to dist/
+```
+
+Serve `dist/` from your server (Nginx/Caddy/any static host) on your domain
+(`mohammadesmail.com`). It's a static SPA — make sure unknown routes fall back to
+`index.html` so `/admin` works. Example (Caddy):
+
+```
+mohammadesmail.com {
+  root * /var/www/portfolio/dist
+  try_files {path} /index.html
+  file_server
+}
+```
+
+## 5. Use it
+
+- Visit `/admin`, sign in with your Supabase user, and edit content — or click
+  **Import my content** on the dashboard to seed the original portfolio.
+- Everything writes to your Supabase database; images upload to your `media` bucket.
+
+## How auth/roles work here
+
+- Sign-in is email/password (Supabase Auth).
+- A user is treated as **admin** if their `role` metadata is `admin`, or if their
+  email is in `VITE_ADMIN_EMAILS`. If `VITE_ADMIN_EMAILS` is empty, any
+  authenticated user is admin (fine when sign-ups are disabled).
+- The public site reads content anonymously (RLS allows public `select`); only the
+  row **owner** can write (RLS enforces `owner = auth.uid()`).
+
+## Going multi-tenant (SaaS) later
+
+`records.site_id` already scopes every row to a tenant. To run the SaaS build:
+set `VITE_MULTITENANT=true` and point wildcard DNS `*.brand.com` at the app — the
+leftmost subdomain becomes the `site_id`. Customer onboarding, per-tenant admin,
+and Stripe billing are the next phases.

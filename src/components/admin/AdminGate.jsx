@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { ShieldAlert, LogIn } from 'lucide-react';
+import { ShieldAlert, LogIn, Loader2 } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import { inputCls } from '@/components/admin/fields';
 
 const Spinner = () => (
   <div className="fixed inset-0 flex items-center justify-center bg-ink">
@@ -20,10 +21,67 @@ function Shell({ children }) {
   );
 }
 
+function EmailPasswordLogin({ signIn }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await signIn(email, password);
+    } catch (err) {
+      setError(err?.message || 'Sign in failed.');
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Shell>
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-hairline text-aqua">
+        <LogIn size={22} />
+      </div>
+      <h1 className="font-heading text-xl font-bold text-ink-text">Admin sign in</h1>
+      <p className="mt-2 text-sm text-ink-muted">Sign in to manage the portfolio content.</p>
+      <form onSubmit={submit} className="mt-6 space-y-3 text-start">
+        <input
+          type="email"
+          required
+          autoFocus
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className={inputCls}
+        />
+        <input
+          type="password"
+          required
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className={inputCls}
+        />
+        {error && <p className="text-sm text-red-400">{error}</p>}
+        <button
+          type="submit"
+          disabled={busy}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+        >
+          {busy ? <Loader2 size={16} className="animate-spin" /> : <LogIn size={16} />}
+          {busy ? 'Signing in…' : 'Sign in'}
+        </button>
+      </form>
+    </Shell>
+  );
+}
+
 export default function AdminGate() {
   const {
     isAuthenticated, isLoadingAuth, authChecked, authError, user,
-    checkUserAuth, navigateToLogin, logout,
+    checkUserAuth, navigateToLogin, logout, signIn,
   } = useAuth();
 
   useEffect(() => {
@@ -35,6 +93,8 @@ export default function AdminGate() {
   if (authError?.type === 'user_not_registered') return <UserNotRegisteredError />;
 
   if (!isAuthenticated) {
+    // Supabase mode: email/password form. Base44 mode: redirect to hosted login.
+    if (typeof signIn === 'function') return <EmailPasswordLogin signIn={signIn} />;
     return (
       <Shell>
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-hairline text-aqua">
@@ -64,7 +124,7 @@ export default function AdminGate() {
         <h1 className="font-heading text-xl font-bold text-ink-text">Not authorized</h1>
         <p className="mt-2 text-sm text-ink-muted">
           Your account ({user?.email}) is signed in but does not have the <b>admin</b> role for this
-          app. Ask the app owner to grant you admin access in the Base44 dashboard.
+          app. Ask the app owner to grant you admin access.
         </p>
         <button
           onClick={() => logout(true)}

@@ -23,6 +23,18 @@ so a fresh install shows a clean, minimal page until you add content.
   Switching a theme restyles the whole site instantly (no rebuild). Theme + language
   persist in `localStorage` and default from `SiteSettings`.
 
+## Pluggable backend (own your data)
+
+The app talks to a **backend abstraction** (`src/lib/backend/`) instead of any one
+provider, chosen by `VITE_BACKEND`:
+
+- `base44` (default) — the hosted Base44 backend.
+- `supabase` — Postgres + Auth + Storage you control, self-hostable with no
+  monthly platform fee. See **[SUPABASE.md](SUPABASE.md)** for the full setup.
+
+Content is scoped by `site_id`, so the same codebase runs as a single personal
+site or, later, a multi-tenant SaaS (subdomain per customer).
+
 ## One-time Base44 dashboard setup
 
 The code syncs the entity **schemas** to Base44, but a few settings are configured in the

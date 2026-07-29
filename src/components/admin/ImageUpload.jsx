@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Upload, Trash2, Loader2, ImageIcon } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { backend } from '@/lib/backend';
 
 /**
  * Upload an image from the user's computer to Base44 public storage and store
@@ -24,8 +24,8 @@ export default function ImageUpload({ value, onChange }) {
     setBusy(true);
     setError('');
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      onChange(file_url);
+      const url = await backend.storage.uploadImage(file);
+      onChange(url);
     } catch (err) {
       setError(err?.message || 'Upload failed. Please try again.');
     } finally {
