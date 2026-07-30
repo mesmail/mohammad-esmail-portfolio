@@ -1,9 +1,12 @@
 import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSingle, useCollection, loc } from '@/lib/entities';
+import { useTenant } from '@/lib/TenantContext';
+import { ROOT_DOMAIN } from '@/lib/backend/config';
 
 export default function Footer() {
   const { t, lang } = useLanguage();
+  const tenant = useTenant();
   const { data: settings } = useSingle('SiteSettings');
   const { data: profile } = useSingle('Profile');
   const { data: contact } = useSingle('Contact');
@@ -53,6 +56,18 @@ export default function Footer() {
           © {year} {brand}. {t.footer.rightsSuffix}
         </p>
       </div>
+
+      {/* Free-plan branding badge (multi-tenant SaaS only) */}
+      {tenant.isMultitenant && tenant.site && tenant.site.plan !== 'pro' && (
+        <div className="border-t border-hairline/60 py-3 text-center">
+          <a
+            href={ROOT_DOMAIN ? `https://${ROOT_DOMAIN}` : '/'}
+            className="font-mono text-[11px] text-ink-muted/70 transition-colors hover:text-aqua"
+          >
+            {lang === 'ar' ? 'صُمِّم عبر' : 'Made with'} {ROOT_DOMAIN || 'Portfolios'}
+          </a>
+        </div>
+      )}
     </footer>
   );
 }

@@ -22,8 +22,16 @@ create table if not exists public.sites (
   default_lang   text default 'en',
   plan           text default 'free',
   status         text default 'active',
+  stripe_customer_id      text,
+  stripe_subscription_id  text,
+  current_period_end      timestamptz,
   created_at     timestamptz not null default now()
 );
+
+-- If the sites table already existed, add the Stripe columns.
+alter table public.sites add column if not exists stripe_customer_id text;
+alter table public.sites add column if not exists stripe_subscription_id text;
+alter table public.sites add column if not exists current_period_end timestamptz;
 
 alter table public.sites enable row level security;
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, Palette, ExternalLink, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Palette, CreditCard, ExternalLink, LogOut, Menu, X } from 'lucide-react';
 import { COLLECTIONS, ADMIN_ORDER } from '@/lib/collections';
 import { useAuth } from '@/lib/AuthContext';
 
@@ -37,6 +37,7 @@ export default function AdminLayout() {
 
       <NavItem to="/admin" end icon={LayoutDashboard} label="Dashboard" onClick={close} />
       <NavItem to="/admin/appearance" icon={Palette} label="Appearance" onClick={close} />
+      <NavItem to="/admin/billing" icon={CreditCard} label="Billing" onClick={close} />
 
       <p className="mt-4 mb-1 px-3 font-mono text-[10px] uppercase tracking-wider text-ink-muted/60">
         Content
