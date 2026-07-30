@@ -6,7 +6,7 @@
 // makes the app multi-tenant ready (every row is scoped by site_id).
 
 import { requireSupabase } from './supabaseClient';
-import { SITE_ID } from './config';
+import { getSiteId } from './config';
 
 const TABLE = 'records';
 
@@ -40,7 +40,7 @@ export const supabaseBackend = {
       const { data, error } = await sb
         .from(TABLE)
         .select('*')
-        .eq('site_id', SITE_ID)
+        .eq('site_id', getSiteId())
         .eq('entity', entity)
         .order(col, { ascending })
         .limit(limit);
@@ -53,7 +53,7 @@ export const supabaseBackend = {
       const { data, error } = await sb
         .from(TABLE)
         .select('*')
-        .eq('site_id', SITE_ID)
+        .eq('site_id', getSiteId())
         .eq('entity', entity)
         .order('created_at', { ascending: true })
         .limit(1);
@@ -67,7 +67,7 @@ export const supabaseBackend = {
       const { data: { user } = {} } = await sb.auth.getUser();
       const { data, error } = await sb
         .from(TABLE)
-        .insert({ site_id: SITE_ID, entity, order: order ?? 0, data: clean, owner: user?.id })
+        .insert({ site_id: getSiteId(), entity, order: order ?? 0, data: clean, owner: user?.id })
         .select()
         .single();
       if (error) throw error;
@@ -100,7 +100,7 @@ export const supabaseBackend = {
     async uploadImage(file) {
       const sb = requireSupabase();
       const ext = (file.name?.split('.').pop() || 'jpg').toLowerCase();
-      const path = `${SITE_ID}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const path = `${getSiteId()}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const { error } = await sb.storage.from('media').upload(path, file, {
         cacheControl: '3600',
         upsert: false,
@@ -140,6 +140,23 @@ export const supabaseBackend = {
           default_theme: defaultTheme,
           default_lang: defaultLang,
         })
+        .select()
+        .single();
+      if (error) throw error;
+      return data;
+    },
+    async getByCustomDomain(domain) {
+      const sb = requireSupabase();
+      const { data, error } = await sb.from('sites').select('*').eq('custom_domain', domain).maybeSingle();
+      if (error) return null;
+      return data || null;
+    },
+    async setCustomDomain(slug, domain) {
+      const sb = requireSupabase();
+      const { data, error } = await sb
+        .from('sites')
+        .update({ custom_domain: domain ? domain.toLowerCase().trim() : null })
+        .eq('slug', slug)
         .select()
         .single();
       if (error) throw error;
