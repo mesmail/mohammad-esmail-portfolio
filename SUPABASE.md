@@ -140,7 +140,33 @@ How it works:
 - Free plan shows a small "Made with …" badge on the public footer; Pro removes it.
   Add further gating by reading `sites.plan` wherever you need it.
 
-## Custom domains (next phase)
-Map a customer's own domain (`johndoe.com`) to their site — DNS + host routing +
-a lookup from domain → `site_id`. The `sites` table is ready to hold a
-`custom_domain` column when we build this.
+## Custom domains
+
+A Pro customer can map their own domain (`johndoe.com`) to their site.
+
+- In `/admin/billing` (Pro only) they enter the domain; it's saved to
+  `sites.custom_domain` (unique).
+- On load, the app resolves the tenant by hostname: a subdomain of
+  `VITE_ROOT_DOMAIN` → site by `slug`; any other domain → site by `custom_domain`.
+  Content is then scoped to that tenant automatically.
+
+The remaining piece is **infrastructure on your host** (not app code): accept the
+customer's domain and terminate TLS for it. Easiest is a reverse proxy that issues
+certificates on demand — e.g. **Caddy on-demand TLS**:
+
+```
+{
+  on_demand_tls { ask https://your-validator.example/check }
+}
+:443 {
+  tls { on_demand }
+  root * /var/www/portfolio/dist
+  try_files {path} /index.html
+  file_server
+}
+```
+
+The `ask` endpoint should return 200 only for domains present in
+`sites.custom_domain` (a tiny function/query), so certs are issued only for real
+customer domains. Customers point their domain at your server (A record) or via
+CNAME to your app host.

@@ -1,17 +1,14 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { IS_MULTITENANT, IS_ROOT_HOST, TENANT_SLUG } from '@/lib/backend/config';
+import { IS_MULTITENANT, IS_ROOT_HOST, TENANT_SLUG, CUSTOM_DOMAIN, setActiveSiteId } from '@/lib/backend/config';
 import { backend } from '@/lib/backend';
 
 const TenantContext = createContext(null);
 
 /**
- * Resolves the current tenant from the subdomain (multi-tenant mode only).
- * Status:
- *   'single'  — not multi-tenant; the app runs as one site (default behavior).
- *   'root'    — multi-tenant marketing host (no tenant); show landing/onboarding.
- *   'loading' — resolving the subdomain's site.
- *   'found'   — tenant site exists (site provided).
- *   'missing' — subdomain has no site yet.
+ * Resolves the current tenant from the hostname (multi-tenant mode only):
+ *   subdomain  ali.brand.com  -> site by slug
+ *   custom     johndoe.com    -> site by custom_domain
+ * Status: 'single' | 'root' | 'loading' | 'found' | 'missing'.
  */
 export function TenantProvider({ children }) {
   const [state, setState] = useState(() => {
@@ -21,7 +18,10 @@ export function TenantProvider({ children }) {
   });
 
   const load = useCallback(async () => {
-    const site = await backend.sites.getBySlug(TENANT_SLUG).catch(() => null);
+    let site = null;
+    if (TENANT_SLUG) site = await backend.sites.getBySlug(TENANT_SLUG).catch(() => null);
+    else if (CUSTOM_DOMAIN) site = await backend.sites.getByCustomDomain(CUSTOM_DOMAIN).catch(() => null);
+    if (site?.slug) setActiveSiteId(site.slug); // scope all content to this tenant
     setState(site ? { status: 'found', site } : { status: 'missing', site: null });
   }, []);
 
@@ -31,7 +31,8 @@ export function TenantProvider({ children }) {
 
   const value = {
     ...state,
-    slug: TENANT_SLUG,
+    slug: state.site?.slug || TENANT_SLUG,
+    customDomain: CUSTOM_DOMAIN,
     isMultitenant: IS_MULTITENANT,
     isRoot: IS_ROOT_HOST,
     refresh: load,

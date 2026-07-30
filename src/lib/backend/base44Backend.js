@@ -40,6 +40,8 @@ export const base44Backend = {
     async getBySlug() { return null; },
     async listMine() { return []; },
     async create() { throw new Error('Multi-tenant sites require the Supabase backend.'); },
+    async getByCustomDomain() { return null; },
+    async setCustomDomain() { throw new Error('Custom domains require the Supabase backend.'); },
   },
 
   billing: {

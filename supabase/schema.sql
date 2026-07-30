@@ -33,6 +33,11 @@ alter table public.sites add column if not exists stripe_customer_id text;
 alter table public.sites add column if not exists stripe_subscription_id text;
 alter table public.sites add column if not exists current_period_end timestamptz;
 
+-- Custom domain (Pro): map a customer's own domain to their site.
+alter table public.sites add column if not exists custom_domain text;
+create unique index if not exists sites_custom_domain_key
+  on public.sites (custom_domain) where custom_domain is not null;
+
 alter table public.sites enable row level security;
 
 -- Anyone can resolve a site + its branding (needed to render the public page).
