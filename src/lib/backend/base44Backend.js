@@ -41,4 +41,9 @@ export const base44Backend = {
     async listMine() { return []; },
     async create() { throw new Error('Multi-tenant sites require the Supabase backend.'); },
   },
+
+  billing: {
+    async startCheckout() { throw new Error('Billing requires the Supabase backend.'); },
+    async openPortal() { throw new Error('Billing requires the Supabase backend.'); },
+  },
 };

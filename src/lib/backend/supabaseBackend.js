@@ -146,4 +146,23 @@ export const supabaseBackend = {
       return data;
     },
   },
+
+  billing: {
+    async startCheckout(slug, returnUrl) {
+      const sb = requireSupabase();
+      const { data, error } = await sb.functions.invoke('stripe-checkout', {
+        body: { slug, returnUrl },
+      });
+      if (error) throw error;
+      return data; // { url }
+    },
+    async openPortal(slug, returnUrl) {
+      const sb = requireSupabase();
+      const { data, error } = await sb.functions.invoke('stripe-portal', {
+        body: { slug, returnUrl },
+      });
+      if (error) throw error;
+      return data; // { url }
+    },
+  },
 };

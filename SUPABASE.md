@@ -103,8 +103,44 @@ How it behaves:
 - **Isolation** is enforced in the database: RLS allows writes only when the
   signed-in user owns the site whose `slug` equals the row's `site_id`.
 
-### Not built yet (next phase)
-- **Stripe billing** (subscriptions / plan gating) — needs a server component
-  (Supabase Edge Function + webhook); `sites.plan` / `sites.status` columns are
-  already in place for it.
-- **Custom domains** per customer (map `johndoe.com` → their site).
+## Billing (Stripe subscriptions)
+
+Billing runs on **Supabase Edge Functions** (in `supabase/functions/`) — a static
+SPA can't hold Stripe secrets or receive webhooks.
+
+1. In **Stripe**, create a Product + recurring **Price** for the Pro plan; copy the
+   price id (`price_...`).
+2. Set the function secrets:
+   ```bash
+   supabase secrets set \
+     STRIPE_SECRET_KEY=sk_live_... \
+     STRIPE_PRICE_PRO=price_... \
+     STRIPE_WEBHOOK_SECRET=whsec_... \
+     APP_ROOT_DOMAIN=brand.com
+   # SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY are provided
+   # automatically to deployed functions.
+   ```
+3. Deploy:
+   ```bash
+   supabase functions deploy stripe-checkout
+   supabase functions deploy stripe-portal
+   supabase functions deploy stripe-webhook --no-verify-jwt
+   ```
+4. In **Stripe → Developers → Webhooks**, add an endpoint pointing at the deployed
+   `stripe-webhook` URL, subscribing to `customer.subscription.*`. Put its signing
+   secret in `STRIPE_WEBHOOK_SECRET`.
+
+How it works:
+
+- `/admin/billing` shows the site's plan. **Upgrade** calls `stripe-checkout`
+  (Stripe Checkout); **Manage billing** calls `stripe-portal` (Stripe Billing Portal).
+  Both verify the caller owns the site.
+- The **webhook** updates `sites.plan` / `sites.status` / `current_period_end` when a
+  subscription changes — this is the source of truth for a site's plan.
+- Free plan shows a small "Made with …" badge on the public footer; Pro removes it.
+  Add further gating by reading `sites.plan` wherever you need it.
+
+## Custom domains (next phase)
+Map a customer's own domain (`johndoe.com`) to their site — DNS + host routing +
+a lookup from domain → `site_id`. The `sites` table is ready to hold a
+`custom_domain` column when we build this.

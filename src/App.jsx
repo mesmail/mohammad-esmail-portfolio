@@ -18,6 +18,7 @@ import AdminGate from '@/components/admin/AdminGate';
 import AdminLayout from '@/components/admin/AdminLayout';
 import Dashboard from '@/components/admin/Dashboard';
 import Appearance from '@/components/admin/Appearance';
+import Billing from '@/components/admin/Billing';
 import CollectionEditor from '@/components/admin/CollectionEditor';
 
 const Spinner = () => (
@@ -31,6 +32,7 @@ const AdminRoutes = () => (
     <Route element={<AdminLayout />}>
       <Route index element={<Dashboard />} />
       <Route path="appearance" element={<Appearance />} />
+      <Route path="billing" element={<Billing />} />
       <Route path=":collection" element={<CollectionEditor />} />
     </Route>
   </Route>
