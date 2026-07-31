@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CreditCard, Check, Loader2, Sparkles, Globe, Lock } from 'lucide-react';
-import { backend, getSiteId, isSupabase, ROOT_DOMAIN } from '@/lib/backend';
+import { backend, getSiteId, ROOT_DOMAIN } from '@/lib/backend';
 
 const PRO_FEATURES = [
   'Custom domain (map your own domain)',
@@ -94,17 +94,6 @@ export default function Billing() {
       setBusy('');
     }
   };
-
-  if (!isSupabase) {
-    return (
-      <div>
-        <h2 className="mb-4 font-heading text-2xl font-bold text-ink-text">Billing</h2>
-        <p className="text-sm text-ink-muted">
-          Billing is available on the Supabase backend (the SaaS build).
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div>

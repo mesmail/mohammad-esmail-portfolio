@@ -1,13 +1,7 @@
-// Backend selection. The app talks to a pluggable backend so it is not locked
-// to any single provider. Choose the backend at build time via env:
-//   VITE_BACKEND = 'base44' (default) | 'supabase'
-// SITE_ID scopes content to one site/tenant. For a single-tenant deployment it
-// comes from env; for a multi-tenant SaaS it is resolved from the hostname
-// (subdomain of VITE_ROOT_DOMAIN, or a customer's custom domain).
-
-export const BACKEND = import.meta.env.VITE_BACKEND || 'base44';
-export const isSupabase = BACKEND === 'supabase';
-export const isBase44 = !isSupabase;
+// Runtime configuration. The app runs on Supabase (Postgres + Auth + Storage),
+// self-hosted and fully owned. SITE_ID scopes content to one site/tenant: for a
+// single-tenant deployment it comes from env; for a multi-tenant SaaS it is
+// resolved from the hostname (subdomain of VITE_ROOT_DOMAIN, or a custom domain).
 
 export const IS_MULTITENANT = import.meta.env.VITE_MULTITENANT === 'true';
 export const ROOT_DOMAIN = import.meta.env.VITE_ROOT_DOMAIN || '';

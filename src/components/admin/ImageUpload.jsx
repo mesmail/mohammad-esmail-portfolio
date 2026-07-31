@@ -3,7 +3,7 @@ import { Upload, Trash2, Loader2, ImageIcon } from 'lucide-react';
 import { backend } from '@/lib/backend';
 
 /**
- * Upload an image from the user's computer to Base44 public storage and store
+ * Upload an image from the user's computer to Supabase storage and store
  * the resulting URL. No manual URL needed.
  */
 export default function ImageUpload({ value, onChange }) {

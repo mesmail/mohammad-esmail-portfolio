@@ -1,77 +1,49 @@
-# Base44 Project
+# Portfolio Platform
 
-Use this repository to run and edit the app locally, then publish changes back through Base44.
+A self-hosted, bilingual (English / العربية, RTL) **portfolio platform** with a
+built-in admin CMS, switchable themes, and an optional multi-tenant SaaS mode
+(subdomain per customer + Stripe subscriptions + custom domains).
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
+Fully owned and open-stack — **React + Vite + Tailwind + Supabase** — with no
+proprietary platform dependency. Host it anywhere.
 
-## Prerequisites
-
-1. Clone the repository using the project's Git URL.
-2. Navigate to the project directory.
-3. Install dependencies: `npm install`.
-4. Install the Base44 CLI: `npm install -g base44@latest`.
-
-See the [Base44 CLI docs](https://docs.base44.com/developers/references/cli/get-started/overview) if you want to run Base44 commands directly.
-
-## Run Locally
-
-Run the full local development environment from the project root:
+## Quick start (local)
 
 ```bash
-base44 dev
-```
-
-`base44 dev` starts the local Base44 development backend and, when this app is configured for it, also starts the frontend dev server for you. Use the frontend URL printed by the command.
-
-For example, when the Base44 project config includes a `serveCommand`, `base44 dev` can launch the frontend too:
-
-```json5
-{
-  "site": {
-    "serveCommand": "npm run dev"
-  }
-}
-```
-
-In a Base44 project this lives in `base44/config.jsonc`.
-
-## Run Only The Frontend
-
-If you only want to work on the frontend against the hosted Base44 backend, run:
-
-```bash
+npm install
+cp .env.example .env.local   # fill in your Supabase URL + anon key
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Then run the database schema once (see below) and sign in at `/admin`.
 
-## Use The Hosted Backend
+## Backend: Supabase
 
-For frontend-only development, create or update `.env.local` in the project root:
+Content, auth, and image storage run on **Supabase** (Postgres + RLS + Auth +
+Storage) that you own. One-time setup:
 
-```bash
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=https://your-app.base44.app
-```
+1. Create a Supabase project.
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor.
+3. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_ADMIN_EMAILS` in
+   `.env.local`.
 
-`VITE_BASE44_APP_ID` identifies the Base44 app.
+Full self-host, multi-tenant, and Stripe billing instructions are in
+**[SUPABASE.md](SUPABASE.md)**. An architecture overview is in
+**[PLATFORM.md](PLATFORM.md)**.
 
-`VITE_BASE44_APP_BASE_URL` tells the Base44 Vite plugin where to send local `/api` requests. Point it at your deployed Base44 app URL when you want the local frontend to use the hosted backend.
-
-When you use `base44 dev`, the command injects the local Base44 values for you, so `.env.local` is mainly needed for frontend-only workflows.
-
-## Publish Your Changes
-
-After pushing your changes to git, open the Base44 dashboard and publish the app:
+## Scripts
 
 ```bash
-base44 dashboard open
+npm run dev        # local dev server
+npm run build      # production build -> dist/
+npm run preview    # preview the production build
+npm run lint       # eslint
+npm run typecheck  # tsc (checkJs)
 ```
 
-## Docs & Support
+## Deploy
 
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
-
-Base44 CLI command reference: [https://docs.base44.com/developers/references/cli/commands/introduction](https://docs.base44.com/developers/references/cli/commands/introduction)
-
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+`npm run build` outputs a static SPA to `dist/`. Serve it from any static host
+(Nginx, Caddy, …) on your domain, with unknown routes falling back to
+`index.html` so client-side routing (`/admin`, tenant subdomains) works. See
+[SUPABASE.md](SUPABASE.md) for server config examples.
