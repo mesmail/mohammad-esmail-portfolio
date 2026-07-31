@@ -1,6 +1,5 @@
-// Lazily create a single Supabase client from env. Returns null when the env is
-// not configured (e.g. when running in base44 mode), so importing this module
-// never throws.
+// Create a single Supabase client from env. Returns null when the env is not
+// configured, so importing this module never throws (the UI then prompts for setup).
 import { createClient } from '@supabase/supabase-js';
 
 const url = import.meta.env.VITE_SUPABASE_URL;

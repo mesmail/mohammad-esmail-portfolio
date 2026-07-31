@@ -1,16 +1,9 @@
-# Self-hosting on Supabase (own your data, no Base44 fee)
+# Self-hosting on Supabase (own your data)
 
-The app now talks to a **pluggable backend** (`src/lib/backend/`). It ships with
-two providers, chosen by the `VITE_BACKEND` env var:
-
-- `base44` (default) — the original Base44 backend.
-- `supabase` — Postgres + Auth + Storage you control (self-hosted or Supabase cloud).
-
-Switching backends needs **no code changes** — only env + a one-time SQL setup.
-
-> Status: this is **phase 1** of the migration — content data, image upload, and
-> admin auth run on Supabase. Multi-tenant subdomains and Stripe billing are
-> later phases built on this same foundation.
+The app's backend (`src/lib/backend/`) is **Supabase** — Postgres + Auth + Storage
+that you control (self-hosted or Supabase cloud). Content data, image upload, admin
+auth, multi-tenancy, and billing all run on it, with no proprietary platform
+dependency.
 
 ## 1. Create the database
 
@@ -31,7 +24,6 @@ Switching backends needs **no code changes** — only env + a one-time SQL setup
 Copy `.env.example` to `.env.local` and set:
 
 ```bash
-VITE_BACKEND=supabase
 VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-public-key
 VITE_ADMIN_EMAILS=you@example.com   # who may access /admin
@@ -84,7 +76,6 @@ Setup:
    wildcard TLS cert.
 3. Env:
    ```bash
-   VITE_BACKEND=supabase
    VITE_MULTITENANT=true
    VITE_ROOT_DOMAIN=brand.com
    VITE_SUPABASE_URL=...
