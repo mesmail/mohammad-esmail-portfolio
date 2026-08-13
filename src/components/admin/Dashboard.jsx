@@ -96,7 +96,7 @@ export default function Dashboard() {
           <button
             onClick={importSeed}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
           >
             <Download size={15} />
             {busy ? 'Importing…' : 'Import my content'}

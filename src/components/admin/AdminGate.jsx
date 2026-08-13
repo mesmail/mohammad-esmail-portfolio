@@ -70,7 +70,7 @@ function EmailPasswordLogin({ signIn }) {
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
         >
           {busy ? <Loader2 size={16} className="animate-spin" /> : <LogIn size={16} />}
           {busy ? 'Signing in…' : 'Sign in'}
@@ -109,7 +109,7 @@ export default function AdminGate() {
         </p>
         <button
           onClick={() => navigateToLogin()}
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90"
         >
           <LogIn size={16} />
           Sign in
@@ -178,7 +178,7 @@ function ClaimSite({ slug, onDone }) {
       <button
         onClick={claim}
         disabled={busy}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
       >
         {busy ? <Loader2 size={16} className="animate-spin" /> : <Rocket size={16} />}
         {busy ? 'Setting up…' : 'Create this site'}

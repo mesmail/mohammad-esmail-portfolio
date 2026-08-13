@@ -5,22 +5,23 @@
 @layer base {
   :root {
     /* Theme variables — overridden at runtime by ThemeContext (applyTheme).
-       Defaults here match the "academic" theme so there is no flash before JS. */
-    --bg: #0B1120;
-    --panel: #131C31;
-    --border: #26324A;
-    --text: #ECF1F8;
-    --muted: #8A97AD;
-    --accent: #C9A24E;
-    --accent2: #3E6BE0;
+       Defaults here match the "Academic Paper" (light) theme so there is no flash. */
+    --bg: #F6F8FC;
+    --panel: #FFFFFF;
+    --border: #E4E9F2;
+    --text: #15243B;
+    --muted: #5B6B82;
+    --accent: #B8862F;
+    --accent2: #2B5AD0;
 
-    --bg-rgb: 11 17 32;
-    --panel-rgb: 19 28 49;
-    --border-rgb: 38 50 74;
-    --text-rgb: 236 241 248;
-    --muted-rgb: 138 151 173;
-    --accent-rgb: 201 162 78;
-    --accent2-rgb: 62 107 224;
+    --bg-rgb: 246 248 252;
+    --panel-rgb: 255 255 255;
+    --border-rgb: 228 233 242;
+    --text-rgb: 21 36 59;
+    --muted-rgb: 91 107 130;
+    --accent-rgb: 184 134 47;
+    --accent2-rgb: 43 90 208;
+    --on-accent-rgb: 17 26 43;
 
     --radius: 0.875rem;
 

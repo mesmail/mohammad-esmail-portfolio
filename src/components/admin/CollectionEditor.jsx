@@ -35,7 +35,7 @@ function SingleEditor({ name }) {
         <button
           onClick={save}
           disabled={upsert.isPending}
-          className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
         >
           <Save size={15} />
           {upsert.isPending ? 'Saving…' : 'Save'}
@@ -102,7 +102,7 @@ function ListEditor({ name }) {
         {!editing && (
           <button
             onClick={startAdd}
-            className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90"
           >
             <Plus size={15} />
             Add
@@ -125,7 +125,7 @@ function ListEditor({ name }) {
             <button
               onClick={save}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
             >
               <Save size={15} />
               {saving ? 'Saving…' : 'Save'}

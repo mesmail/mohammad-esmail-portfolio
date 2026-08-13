@@ -68,7 +68,7 @@ export default function Hero() {
             )}
 
             <div className="lang-fade mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90">
                 {t.hero.ctaContact}
                 <ArrowUpRight size={16} />
               </a>

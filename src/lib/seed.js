@@ -21,7 +21,7 @@ export const SEED = {
     metaDescription_en: ui.en.hero.subline,
     metaDescription_ar: ui.ar.hero.subline,
     defaultLanguage: 'en',
-    activeTheme: 'academic',
+    activeTheme: 'academicPaper',
   },
 
   Profile: {
@@ -30,9 +30,9 @@ export const SEED = {
     tagline_en: 'Senior Embedded Software Engineer — Edge AI & Embedded Intelligence',
     tagline_ar: 'مهندس برمجيات مدمجة أول — ذكاء الحافة والذكاء المدمج',
     subline_en:
-      'C/C++ · Real-Time Systems · IoT · Firmware Optimization. 10+ years building embedded, IoT and full-stack systems — now researching Federated Learning, TinyML and privacy-preserving AI for resource-constrained devices.',
+      '10+ years across embedded, IoT and full-stack systems — now researching on-device AI: Federated Learning, TinyML and privacy-preserving intelligence for constrained devices.',
     subline_ar:
-      'C/C++ · أنظمة زمن حقيقي · إنترنت الأشياء · تحسين البرمجيات الثابتة. أكثر من ١٠ سنوات في بناء الأنظمة المدمجة وإنترنت الأشياء وتطوير الويب — والآن أبحث في التعلّم الفيدرالي و TinyML وذكاء يصون الخصوصية للأجهزة المحدودة الموارد.',
+      'أكثر من ١٠ سنوات في الأنظمة المدمجة وإنترنت الأشياء وتطوير الويب — والآن أبحث في الذكاء على الجهاز: التعلّم الفيدرالي و TinyML وذكاء يصون الخصوصية للأجهزة المحدودة الموارد.',
     statusLabel_en: ui.en.hero.available,
     statusLabel_ar: ui.ar.hero.available,
     availabilityOn: true,
@@ -41,9 +41,9 @@ export const SEED = {
     yearsExperience: '10+',
     profileImageUrl: '',
     aboutText_en:
-      "I'm a research-oriented Senior Embedded Software Engineer with 10+ years of experience across embedded systems, IoT, and Edge AI — from low-level firmware on microcontrollers (STM32, ESP32) to enterprise systems and cloud platforms. I've led cross-functional teams and delivered measurable results across renewable-energy, fintech, insurance, and ERP domains.\n\nMy focus now is research in Federated Learning, TinyML, and privacy-preserving AI for resource-constrained devices — building intelligence that runs directly on the edge while keeping data private, with the goal of contributing to intelligent edge computing and continuing toward doctoral research.",
+      "Senior Embedded Software Engineer with 10+ years across embedded systems, IoT and Edge AI — from low-level firmware on STM32/ESP32 to enterprise and cloud platforms. I've led cross-functional teams and shipped measurable results in renewable energy, fintech, insurance and ERP.\n\nMy focus now is research in Federated Learning, TinyML and privacy-preserving AI — intelligence that runs on the edge while keeping data private, advancing intelligent edge computing toward doctoral research.",
     aboutText_ar:
-      'مهندس برمجيات مدمجة أول ذو توجّه بحثي، بخبرة تتجاوز ١٠ سنوات عبر الأنظمة المدمجة وإنترنت الأشياء وذكاء الحافة — من البرمجيات الثابتة منخفضة المستوى على المتحكمات الدقيقة (STM32، ESP32) إلى الأنظمة المؤسسية ومنصات السحابة. قدت فرقاً متعددة التخصّصات وحقّقت نتائج ملموسة في قطاعات الطاقة المتجددة والتقنية المالية والتأمين وأنظمة تخطيط الموارد.\n\nتركيزي الآن هو البحث في التعلّم الفيدرالي و TinyML وذكاء اصطناعي يصون الخصوصية للأجهزة المحدودة الموارد — بناء ذكاء يعمل مباشرةً على الحافة مع الحفاظ على خصوصية البيانات، بهدف الإسهام في حوسبة الحافة الذكية والمضيّ نحو البحث الدكتوراه.',
+      'مهندس برمجيات مدمجة أول بخبرة تتجاوز ١٠ سنوات في الأنظمة المدمجة وإنترنت الأشياء وذكاء الحافة — من البرمجيات الثابتة على STM32/ESP32 إلى الأنظمة المؤسسية والسحابة. قدت فرقاً متعددة التخصّصات وحقّقت نتائج ملموسة في الطاقة المتجددة والتقنية المالية والتأمين وأنظمة تخطيط الموارد.\n\nتركيزي الآن البحث في التعلّم الفيدرالي و TinyML وذكاء يصون الخصوصية — ذكاء يعمل على الحافة مع حماية البيانات، دفعاً لحوسبة الحافة الذكية نحو البحث الدكتوراه.',
   },
 
   Contact: {
