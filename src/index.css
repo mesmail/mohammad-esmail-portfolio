@@ -5,26 +5,27 @@
 @layer base {
   :root {
     /* Theme variables — overridden at runtime by ThemeContext (applyTheme).
-       Defaults here match the "aqua" theme so there is no flash before JS. */
-    --bg: #0A0E16;
-    --panel: #111826;
-    --border: #1F2A3C;
-    --text: #E8EDF4;
-    --muted: #7E8CA0;
-    --accent: #5EEAD4;
-    --accent2: #4C7DF0;
+       Defaults here match the "academic" theme so there is no flash before JS. */
+    --bg: #0B1120;
+    --panel: #131C31;
+    --border: #26324A;
+    --text: #ECF1F8;
+    --muted: #8A97AD;
+    --accent: #C9A24E;
+    --accent2: #3E6BE0;
 
-    --bg-rgb: 10 14 22;
-    --panel-rgb: 17 24 38;
-    --border-rgb: 31 42 60;
-    --text-rgb: 232 237 244;
-    --muted-rgb: 126 140 160;
-    --accent-rgb: 94 234 212;
-    --accent2-rgb: 76 125 240;
+    --bg-rgb: 11 17 32;
+    --panel-rgb: 19 28 49;
+    --border-rgb: 38 50 74;
+    --text-rgb: 236 241 248;
+    --muted-rgb: 138 151 173;
+    --accent-rgb: 201 162 78;
+    --accent2-rgb: 62 107 224;
 
     --radius: 0.875rem;
 
-    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    /* Elegant serif headings (academic look); sans body; Arabic keeps its own font. */
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-ar: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;

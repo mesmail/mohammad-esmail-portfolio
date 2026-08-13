@@ -1,17 +1,21 @@
 import React from 'react';
 
-export default function SectionHeading({ label, title, subtitle = null, align = 'start' }) {
-  const alignClass = align === 'center' ? 'items-center text-center' : 'items-start text-start';
+// Academic-style section header: a small uppercase kicker, a large centered
+// serif heading, a short gradient underline, and an optional subtitle.
+export default function SectionHeading({ label, title, subtitle = null }) {
   return (
-    <div className={`flex flex-col gap-4 ${alignClass}`}>
-      <span className="font-mono text-xs uppercase tracking-[0.25em] text-aqua/80">
-        {label}
-      </span>
-      <h2 className="text-3xl font-semibold leading-tight text-balance sm:text-4xl md:text-[2.75rem]">
+    <div className="flex flex-col items-center text-center">
+      {label && (
+        <span className="font-mono text-xs font-semibold uppercase tracking-[0.28em] text-aqua-2">
+          {label}
+        </span>
+      )}
+      <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-balance text-ink-text sm:text-4xl md:text-5xl">
         {title}
       </h2>
+      <span className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-aqua-2 to-aqua" />
       {subtitle && (
-        <p className="max-w-2xl text-base text-ink-muted sm:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
           {subtitle}
         </p>
       )}

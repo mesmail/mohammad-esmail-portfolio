@@ -26,14 +26,15 @@ export default function Projects() {
               <Wrapper
                 key={p.id}
                 {...linkProps}
-                className="lang-fade group flex flex-col rounded-2xl border border-hairline bg-surface/40 p-6 transition-all hover:-translate-y-1 hover:border-aqua/30"
+                className="lang-fade group relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-surface/40 p-6 transition-all hover:-translate-y-1 hover:border-aqua/30"
               >
+                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-aqua-2 to-aqua" />
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-aqua/60">
-                    {String(i + 1).padStart(2, '0')}
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-aqua-2">
+                    {p.period || String(i + 1).padStart(2, '0')}
                   </span>
                   <div className="flex items-center gap-2">
-                    {p.period && <span className="font-mono text-xs text-ink-muted">{p.period}</span>}
+                    {p.period && <span className="font-mono text-xs text-ink-muted">{String(i + 1).padStart(2, '0')}</span>}
                     {p.link && (
                       <ArrowUpRight
                         size={15}

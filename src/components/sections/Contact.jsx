@@ -46,7 +46,7 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden border-t border-hairline bg-ink py-20 sm:py-28">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(var(--accent-rgb)/0.06),transparent_60%)]" />
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading label={t.contact.label} title={heading} align="center" />
+        <SectionHeading label={t.contact.label} title={heading} />
         {message && (
           <p className="lang-fade mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-ink-muted sm:text-lg">
             {message}

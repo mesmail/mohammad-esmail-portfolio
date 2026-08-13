@@ -3,6 +3,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import BackToTop from '@/components/BackToTop';
 import SettingsSync from '@/components/SettingsSync';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
@@ -43,6 +44,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <BackToTop />
     </div>
   );
 }

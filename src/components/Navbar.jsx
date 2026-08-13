@@ -8,6 +8,7 @@ export default function Navbar() {
   const { t, lang, toggle } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('home');
 
   const { data: settings } = useSingle('SiteSettings');
   const { data: profile } = useSingle('Profile');
@@ -45,6 +46,24 @@ export default function Navbar() {
     hasContact && { id: 'contact', key: 'contact' },
   ].filter(Boolean);
 
+  const linkIds = links.map((l) => l.id).join(',');
+  useEffect(() => {
+    const ids = linkIds ? linkIds.split(',') : [];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (els.length === 0) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: [0, 0.25, 0.5, 1] },
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [linkIds]);
+
   const navLabel = (key) => t.nav[key] || t[key]?.title || key;
 
   return (
@@ -69,7 +88,11 @@ export default function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="rounded-md px-3 py-2 text-sm text-ink-muted transition-colors hover:text-aqua"
+              className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                active === link.id
+                  ? 'bg-aqua/15 font-semibold text-aqua'
+                  : 'text-ink-muted hover:text-aqua'
+              }`}
             >
               {navLabel(link.key)}
             </a>
