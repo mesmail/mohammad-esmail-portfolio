@@ -27,19 +27,23 @@ export const SEED = {
   Profile: {
     fullName_en: 'Mohammad Esmail',
     fullName_ar: 'محمد إسماعيل',
-    tagline_en: ui.en.hero.tagline,
-    tagline_ar: ui.ar.hero.tagline,
-    subline_en: ui.en.hero.subline,
-    subline_ar: ui.ar.hero.subline,
+    tagline_en: 'Senior Embedded Software Engineer — Edge AI & Embedded Intelligence',
+    tagline_ar: 'مهندس برمجيات مدمجة أول — ذكاء الحافة والذكاء المدمج',
+    subline_en:
+      'C/C++ · Real-Time Systems · IoT · Firmware Optimization. 10+ years building embedded, IoT and full-stack systems — now researching Federated Learning, TinyML and privacy-preserving AI for resource-constrained devices.',
+    subline_ar:
+      'C/C++ · أنظمة زمن حقيقي · إنترنت الأشياء · تحسين البرمجيات الثابتة. أكثر من ١٠ سنوات في بناء الأنظمة المدمجة وإنترنت الأشياء وتطوير الويب — والآن أبحث في التعلّم الفيدرالي و TinyML وذكاء يصون الخصوصية للأجهزة المحدودة الموارد.',
     statusLabel_en: ui.en.hero.available,
     statusLabel_ar: ui.ar.hero.available,
     availabilityOn: true,
-    location_en: 'Selangor, Malaysia',
-    location_ar: 'سلاغور، ماليزيا',
-    yearsExperience: '20+',
+    location_en: 'Seri Kembangan, Selangor, Malaysia',
+    location_ar: 'سري كمبانجان، سلاغور، ماليزيا',
+    yearsExperience: '10+',
     profileImageUrl: '',
-    aboutText_en: `${ui.en.about.p1}\n\n${ui.en.about.p2}`,
-    aboutText_ar: `${ui.ar.about.p1}\n\n${ui.ar.about.p2}`,
+    aboutText_en:
+      "I'm a research-oriented Senior Embedded Software Engineer with 10+ years of experience across embedded systems, IoT, and Edge AI — from low-level firmware on microcontrollers (STM32, ESP32) to enterprise systems and cloud platforms. I've led cross-functional teams and delivered measurable results across renewable-energy, fintech, insurance, and ERP domains.\n\nMy focus now is research in Federated Learning, TinyML, and privacy-preserving AI for resource-constrained devices — building intelligence that runs directly on the edge while keeping data private, with the goal of contributing to intelligent edge computing and continuing toward doctoral research.",
+    aboutText_ar:
+      'مهندس برمجيات مدمجة أول ذو توجّه بحثي، بخبرة تتجاوز ١٠ سنوات عبر الأنظمة المدمجة وإنترنت الأشياء وذكاء الحافة — من البرمجيات الثابتة منخفضة المستوى على المتحكمات الدقيقة (STM32، ESP32) إلى الأنظمة المؤسسية ومنصات السحابة. قدت فرقاً متعددة التخصّصات وحقّقت نتائج ملموسة في قطاعات الطاقة المتجددة والتقنية المالية والتأمين وأنظمة تخطيط الموارد.\n\nتركيزي الآن هو البحث في التعلّم الفيدرالي و TinyML وذكاء اصطناعي يصون الخصوصية للأجهزة المحدودة الموارد — بناء ذكاء يعمل مباشرةً على الحافة مع الحفاظ على خصوصية البيانات، بهدف الإسهام في حوسبة الحافة الذكية والمضيّ نحو البحث الدكتوراه.',
   },
 
   Contact: {
@@ -53,12 +57,11 @@ export const SEED = {
     github: channel('github'),
   },
 
-  Stat: ui.en.hero.stats.map((s, i) => ({
-    value: s.value,
-    label_en: s.label,
-    label_ar: ui.ar.hero.stats[i]?.label || s.label,
-    order: i,
-  })),
+  Stat: [
+    { value: '10+', label_en: 'Years experience', label_ar: 'سنوات خبرة', order: 0 },
+    { value: '6', label_en: 'Senior / lead roles', label_ar: 'أدوار قيادية', order: 1 },
+    { value: '5', label_en: 'Industry domains', label_ar: 'قطاعات صناعية', order: 2 },
+  ],
 
   ExpertiseGroup: expertise.map((g, i) => ({
     groupTitle_en: g.title_en,

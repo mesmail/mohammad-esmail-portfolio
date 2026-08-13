@@ -1,0 +1,15 @@
+{
+  "name": "Education",
+  "type": "object",
+  "description": "An education entry (degree / diploma). List — supports add/edit/delete/reorder.",
+  "properties": {
+    "degree_en": { "type": "string", "description": "Degree / qualification (English)" },
+    "degree_ar": { "type": "string", "description": "Degree / qualification (Arabic)" },
+    "institution_en": { "type": "string", "description": "Institution (English)" },
+    "institution_ar": { "type": "string", "description": "Institution (Arabic)" },
+    "period": { "type": "string", "description": "Period, e.g. '2008 – 2011'" },
+    "note_en": { "type": "string", "description": "Optional note (English)" },
+    "note_ar": { "type": "string", "description": "Optional note (Arabic)" },
+    "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
+  }
+}

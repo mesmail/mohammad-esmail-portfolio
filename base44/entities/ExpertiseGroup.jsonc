@@ -1,0 +1,25 @@
+{
+  "name": "ExpertiseGroup",
+  "type": "object",
+  "description": "A group of technical skills (e.g. 'Embedded & Firmware'). List — supports add/edit/delete/reorder.",
+  "properties": {
+    "groupTitle_en": { "type": "string", "description": "Group title (English)" },
+    "groupTitle_ar": { "type": "string", "description": "Group title (Arabic)" },
+    "skills_en": {
+      "type": "array",
+      "description": "Skill labels (English)",
+      "items": { "type": "string" }
+    },
+    "skills_ar": {
+      "type": "array",
+      "description": "Skill labels (Arabic)",
+      "items": { "type": "string" }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Deprecated — legacy language-neutral skills (kept for backward compatibility; use skills_en / skills_ar).",
+      "items": { "type": "string" }
+    },
+    "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
+  }
+}
