@@ -36,7 +36,7 @@ export default function Research() {
   return (
     <section id="research" className="border-t border-hairline bg-ink py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading label={t.research.label} title={t.research.title} align="center" />
+        <SectionHeading label={t.research.label} title={t.research.title} />
 
         {t.research.intro && (
           <p className="lang-fade mt-8 text-center text-lg leading-relaxed text-ink-muted">

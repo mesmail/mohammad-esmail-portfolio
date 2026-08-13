@@ -4,6 +4,12 @@
 
 export const THEMES = {
   // ---- Dark themes ----
+  academic: {
+    key: 'academic',
+    name: 'Academic Navy',
+    group: 'dark',
+    vars: { bg: '#0B1120', panel: '#131C31', border: '#26324A', text: '#ECF1F8', muted: '#8A97AD', accent: '#C9A24E', accent2: '#3E6BE0' },
+  },
   aqua: {
     key: 'aqua',
     name: 'Aqua Edge',
@@ -67,7 +73,7 @@ export const THEMES = {
   },
 };
 
-export const DEFAULT_THEME = 'aqua';
+export const DEFAULT_THEME = 'academic';
 export const THEME_KEYS = Object.keys(THEMES);
 export const DARK_THEMES = THEME_KEYS.filter((k) => THEMES[k].group === 'dark');
 export const LIGHT_THEMES = THEME_KEYS.filter((k) => THEMES[k].group === 'light');

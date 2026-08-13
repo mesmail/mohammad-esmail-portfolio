@@ -21,7 +21,7 @@ export const SEED = {
     metaDescription_en: ui.en.hero.subline,
     metaDescription_ar: ui.ar.hero.subline,
     defaultLanguage: 'en',
-    activeTheme: 'aqua',
+    activeTheme: 'academic',
   },
 
   Profile: {

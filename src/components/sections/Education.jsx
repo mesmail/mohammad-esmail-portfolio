@@ -2,7 +2,6 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
-import { GraduationCap } from 'lucide-react';
 
 export default function Education() {
   const { t, lang } = useLanguage();
@@ -12,27 +11,28 @@ export default function Education() {
 
   return (
     <section id="education" className="border-t border-hairline bg-surface/20 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading label={t.education.label} title={t.education.title} />
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          {items.map((e) => (
-            <div key={e.id} className="lang-fade rounded-2xl border border-hairline bg-surface/40 p-5">
-              <div className="mb-3 flex items-center gap-2 text-aqua">
-                <GraduationCap size={18} />
+        <div className="relative mt-14 ltr:pl-8 rtl:pr-8">
+          {/* axis */}
+          <div className="absolute bottom-2 top-2 w-px bg-gradient-to-b from-aqua-2/50 via-hairline to-transparent ltr:left-0 rtl:right-0" />
+
+          <div className="space-y-9">
+            {items.map((e) => (
+              <div key={e.id} className="relative lang-fade">
+                <span className="absolute top-1.5 h-3 w-3 rounded-full border-2 border-aqua-2 bg-ink ltr:left-[-2.05rem] rtl:right-[-2.05rem]" />
+                {e.period && (
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-aqua-2">{e.period}</p>
+                )}
+                <h3 className="mt-1 font-heading text-lg font-bold text-ink-text">{loc(e, 'degree', lang)}</h3>
+                <p className="mt-0.5 text-sm text-ink-muted">{loc(e, 'institution', lang)}</p>
+                {loc(e, 'note', lang) && (
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted/80">{loc(e, 'note', lang)}</p>
+                )}
               </div>
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-semibold text-ink-text">
-                  {loc(e, 'degree', lang)}
-                </h3>
-                {e.period && <span className="shrink-0 font-mono text-xs text-ink-muted">{e.period}</span>}
-              </div>
-              <p className="mt-1 text-sm text-aqua">{loc(e, 'institution', lang)}</p>
-              {loc(e, 'note', lang) && (
-                <p className="mt-2 text-sm text-ink-muted">{loc(e, 'note', lang)}</p>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
