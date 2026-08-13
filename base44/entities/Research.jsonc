@@ -1,0 +1,17 @@
+{
+  "name": "Research",
+  "type": "object",
+  "description": "A research focus / proposal item. List — supports add/edit/delete/reorder.",
+  "properties": {
+    "title_en": { "type": "string", "description": "Research title (English)" },
+    "title_ar": { "type": "string", "description": "Research title (Arabic)" },
+    "description_en": { "type": "string", "description": "Description (English)" },
+    "description_ar": { "type": "string", "description": "Description (Arabic)" },
+    "tags": {
+      "type": "array",
+      "description": "Topic tags (language-neutral)",
+      "items": { "type": "string" }
+    },
+    "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
+  }
+}

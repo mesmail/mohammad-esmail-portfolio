@@ -4,6 +4,7 @@ import { ShieldAlert, LogIn, Loader2, Rocket } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { useTenant } from '@/lib/TenantContext';
 import { backend } from '@/lib/backend';
+import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { inputCls } from '@/components/admin/fields';
 
 const Spinner = () => (
@@ -81,8 +82,8 @@ function EmailPasswordLogin({ signIn }) {
 
 export default function AdminGate() {
   const {
-    isAuthenticated, isLoadingAuth, authChecked, user,
-    checkUserAuth, logout, signIn,
+    isAuthenticated, isLoadingAuth, authChecked, authError, user,
+    checkUserAuth, navigateToLogin, logout, signIn,
   } = useAuth();
   const tenant = useTenant();
 
@@ -92,7 +93,30 @@ export default function AdminGate() {
 
   if (isLoadingAuth || !authChecked) return <Spinner />;
 
-  if (!isAuthenticated) return <EmailPasswordLogin signIn={signIn} />;
+  if (authError?.type === 'user_not_registered') return <UserNotRegisteredError />;
+
+  if (!isAuthenticated) {
+    // Supabase mode: email/password form. Base44 mode: redirect to hosted login.
+    if (typeof signIn === 'function') return <EmailPasswordLogin signIn={signIn} />;
+    return (
+      <Shell>
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-hairline text-aqua">
+          <LogIn size={22} />
+        </div>
+        <h1 className="font-heading text-xl font-bold text-ink-text">Admin sign in</h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          Sign in with your Base44 account to manage the portfolio content.
+        </p>
+        <button
+          onClick={() => navigateToLogin()}
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-aqua px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90"
+        >
+          <LogIn size={16} />
+          Sign in
+        </button>
+      </Shell>
+    );
+  }
 
   if (user?.role !== 'admin') {
     return (

@@ -1,0 +1,22 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "description": "Single record. Hero + About identity for the portfolio owner. Bilingual text fields carry _en / _ar values.",
+  "properties": {
+    "fullName_en": { "type": "string", "description": "Full name (English)" },
+    "fullName_ar": { "type": "string", "description": "Full name (Arabic)" },
+    "tagline_en": { "type": "string", "description": "Hero tagline / headline (English)" },
+    "tagline_ar": { "type": "string", "description": "Hero tagline / headline (Arabic)" },
+    "subline_en": { "type": "string", "description": "Hero sub-line / short intro (English)" },
+    "subline_ar": { "type": "string", "description": "Hero sub-line / short intro (Arabic)" },
+    "statusLabel_en": { "type": "string", "description": "Availability pill label (English)" },
+    "statusLabel_ar": { "type": "string", "description": "Availability pill label (Arabic)" },
+    "location_en": { "type": "string", "description": "Location (English)" },
+    "location_ar": { "type": "string", "description": "Location (Arabic)" },
+    "yearsExperience": { "type": "string", "description": "Years of experience, e.g. '20+'" },
+    "availabilityOn": { "type": "boolean", "description": "Show the 'available' status pill", "default": false },
+    "profileImageUrl": { "type": "string", "description": "Optional profile image URL" },
+    "aboutText_en": { "type": "string", "description": "About paragraphs (English). Separate paragraphs with a blank line." },
+    "aboutText_ar": { "type": "string", "description": "About paragraphs (Arabic). Separate paragraphs with a blank line." }
+  }
+}
