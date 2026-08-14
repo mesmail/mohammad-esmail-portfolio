@@ -16,6 +16,7 @@
     "yearsExperience": { "type": "string", "description": "Years of experience, e.g. '20+'" },
     "availabilityOn": { "type": "boolean", "description": "Show the 'available' status pill", "default": false },
     "profileImageUrl": { "type": "string", "description": "Optional profile image URL" },
+    "cvUrl": { "type": "string", "description": "Optional CV / resume file URL (PDF)" },
     "aboutText_en": { "type": "string", "description": "About paragraphs (English). Separate paragraphs with a blank line." },
     "aboutText_ar": { "type": "string", "description": "About paragraphs (Arabic). Separate paragraphs with a blank line." }
   }

@@ -21,6 +21,7 @@ export const ui = {
       available: "Available for opportunities",
       ctaContact: "Get in touch",
       ctaProjects: "View projects",
+      ctaCV: "Download CV",
       stats: [
         { value: "20+", label: "Years experience" },
         { value: "6+", label: "Senior roles" },
@@ -106,6 +107,7 @@ export const ui = {
       available: "متاح للفرص",
       ctaContact: "تواصل معي",
       ctaProjects: "عرض المشاريع",
+      ctaCV: "تحميل السيرة",
       stats: [
         { value: "+20", label: "عام خبرة" },
         { value: "+6", label: "أدوار قيادية" },

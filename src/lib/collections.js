@@ -22,6 +22,7 @@ export const COLLECTIONS = {
       { key: 'location', type: 'text', bilingual: true, label: 'Location' },
       { key: 'yearsExperience', type: 'text', label: 'Years of experience (e.g. 20+)' },
       { key: 'profileImageUrl', type: 'image', label: 'Profile image URL' },
+      { key: 'cvUrl', type: 'file', label: 'CV / Resume (PDF)' },
       { key: 'aboutText', type: 'textarea', bilingual: true, label: 'About (blank line = new paragraph)', rows: 6 },
     ],
   },
