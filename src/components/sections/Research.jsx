@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
+import { researchInterests } from '@/lib/translations';
 import SectionHeading from '@/components/SectionHeading';
 
 function Blueprint() {
@@ -77,6 +78,24 @@ export default function Research() {
             </div>
           ))}
         </div>
+
+        {(researchInterests[lang] || []).length > 0 && (
+          <div className="lang-fade mt-12 text-center">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-aqua-2">
+              {t.research.interestsLabel}
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {researchInterests[lang].map((tag, i) => (
+                <span
+                  key={i}
+                  className="rounded-full border border-hairline bg-surface/50 px-3.5 py-1.5 text-sm text-ink-muted transition-colors hover:border-aqua/40 hover:text-aqua"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

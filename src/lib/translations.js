@@ -30,7 +30,7 @@ export const ui = {
     },
     about: {
       label: "01 — About",
-      title: "Bridging silicon, intelligence, and product.",
+      title: "From firmware to on-device intelligence.",
       p1: "I'm a senior software and AI engineer with over 20 years of experience across the full stack — from low-level firmware on microcontrollers to enterprise systems and cloud platforms. I've led cross-functional teams, optimized performance-critical systems, and delivered measurable results in industrial, renewable-energy, fintech, and insurance domains.",
       p2: "Today my focus is shifting toward research: I'm pursuing a Master's in Artificial Intelligence and working on Edge AI, TinyML, and Federated Learning — building intelligence that runs directly on constrained devices while keeping data private. I bridge three worlds most people keep separate: real engineering depth, applied AI research, and a commercial instinct for products that reach revenue.",
       factsTitle: "Quick facts",
@@ -47,12 +47,12 @@ export const ui = {
     expertise: {
       label: "02 — Expertise",
       title: "Technical expertise",
-      subtitle: "Two decades across the stack — from registers to the cloud."
+      subtitle: "Over a decade across the stack — from registers to the cloud."
     },
     research: {
       label: "03 — Research",
       title: "Research focus",
-      intro: "My research sits at the intersection of Federated Learning and TinyML — learning from data that never leaves the device, on hardware measured in kilobytes.",
+      intro: "My research targets on-device intelligence: Federated Learning and TinyML that learn from data which never leaves the device, on hardware measured in kilobytes. I focus on privacy-preserving, low-latency AI for smart homes, IoT and edge systems — and I'm seeking doctoral research in this direction.",
       proposalLabel: "Research proposal",
       proposalTitle: "Federated MCU-Based Edge AI Framework for Secure and Low-Latency Smart Home and Building Anomaly Detection",
       proposalDesc: "Combining TinyML, Federated Learning, MQTT over TLS, and ESP32 microcontrollers for privacy-preserving distributed intelligence, with a full methodology, system architecture, implementation plan, and evaluation framework.",
@@ -116,7 +116,7 @@ export const ui = {
     },
     about: {
       label: "01 — نبذة",
-      title: "جسر بين السيليكون والذكاء والمنتج.",
+      title: "من البرمجيات الثابتة إلى الذكاء على الجهاز.",
       p1: "مهندس برمجيات وذكاء اصطناعي أول، بخبرة تتجاوز 20 عاماً عبر كامل المكدّس التقني — من البرمجيات الثابتة منخفضة المستوى على المتحكمات الدقيقة إلى الأنظمة المؤسسية ومنصات السحابة. قدت فرقاً متعددة التخصّصات، وحسّنت أنظمة حرجة الأداء، وحقّقت نتائج ملموسة في قطاعات الصناعة والطاقة المتجددة والتقنية المالية والتأمين.",
       p2: "اليوم يتّجه تركيزي نحو البحث: أدرس الماجستير في الذكاء الاصطناعي، وأعمل على ذكاء الحافة و TinyML والتعلّم الفيدرالي — بناء ذكاء يعمل مباشرةً على الأجهزة المحدودة الموارد مع صون خصوصية البيانات. أجمع بين ثلاثة عوالم يفصلها معظم الناس: عمق هندسي حقيقي، وبحث تطبيقي في الذكاء الاصطناعي، وحسّ تجاري لمنتجات تصل إلى الدخل.",
       factsTitle: "معلومات سريعة",
@@ -133,12 +133,12 @@ export const ui = {
     expertise: {
       label: "02 — الخبرات",
       title: "الخبرات التقنية",
-      subtitle: "عقدان عبر المكدّس — من المسجّلات إلى السحابة."
+      subtitle: "أكثر من عقد عبر المكدّس — من المسجّلات إلى السحابة."
     },
     research: {
       label: "03 — البحث",
       title: "محور البحث",
-      intro: "يقع بحثي عند تقاطع التعلّم الفيدرالي و TinyML — التعلّم من بيانات لا تغادر الجهاز أبداً، وعلى عتاد يُقاس بالكيلوبايت.",
+      intro: "يستهدف بحثي الذكاء على الجهاز: التعلّم الفيدرالي و TinyML اللذان يتعلّمان من بيانات لا تغادر الجهاز، على عتاد يُقاس بالكيلوبايت. أركّز على ذكاء منخفض الكمون يصون الخصوصية للمنازل الذكية وإنترنت الأشياء وأنظمة الحافة — وأسعى لبحث دكتوراه في هذا الاتجاه.",
       proposalLabel: "مقترح بحثي",
       proposalTitle: "إطار ذكاء حافة فيدرالي قائم على المتحكمات الدقيقة لكشف الشذوذ الآمن ومنخفض الكمون في المنازل والمباني الذكية",
       proposalDesc: "يجمع بين TinyML والتعلّم الفيدرالي و MQTT عبر TLS ومتحكمات ESP32 لذكاء موزع يصون الخصوصية، مع منهجية كاملة ومعمارية نظام وخطة تنفيذ وإطار تقييم.",
