@@ -50,6 +50,7 @@ module.exports = {
   			// portfolio semantic aliases used throughout the site
   			aqua: 'rgb(var(--accent-rgb) / <alpha-value>)',
   			'aqua-2': 'rgb(var(--accent2-rgb) / <alpha-value>)',
+  			'on-accent': 'rgb(var(--on-accent-rgb) / <alpha-value>)',
   			ink: 'rgb(var(--bg-rgb) / <alpha-value>)',
   			surface: 'rgb(var(--panel-rgb) / <alpha-value>)',
   			hairline: 'rgb(var(--border-rgb) / <alpha-value>)',

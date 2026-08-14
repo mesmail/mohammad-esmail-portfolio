@@ -70,7 +70,7 @@ export default function Landing() {
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">{t.sub}</p>
           <Link
             to="/get-started"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-aqua px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-aqua px-6 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90"
           >
             {t.cta}
             <ArrowUpRight size={16} />

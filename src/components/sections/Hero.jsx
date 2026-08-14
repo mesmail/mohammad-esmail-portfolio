@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSingle, useCollection, loc } from '@/lib/entities';
 import FederatedNetwork from '@/components/FederatedNetwork';
-import { ArrowUpRight, FolderGit2, Star, MessageCircle, Mail, Linkedin, Github } from 'lucide-react';
+import { ArrowUpRight, FolderGit2, Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
 
 const ICONS = { whatsapp: MessageCircle, email: Mail, linkedin: Linkedin, github: Github };
 
@@ -30,6 +30,7 @@ export default function Hero() {
   const subline = loc(profile, 'subline', lang);
   const status = loc(profile, 'statusLabel', lang) || t.hero.available;
   const photo = profile?.profileImageUrl;
+  const cv = profile?.cvUrl;
   const links = socialLinks(contact);
 
   if (!name && !tagline && stats.length === 0) return null;
@@ -68,7 +69,7 @@ export default function Hero() {
             )}
 
             <div className="lang-fade mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90">
                 {t.hero.ctaContact}
                 <ArrowUpRight size={16} />
               </a>
@@ -76,6 +77,17 @@ export default function Hero() {
                 <FolderGit2 size={16} />
                 {t.hero.ctaProjects}
               </a>
+              {cv && (
+                <a
+                  href={cv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface/50 px-5 py-3 text-sm font-semibold text-ink-text backdrop-blur-sm transition-colors hover:border-aqua/40 hover:text-aqua"
+                >
+                  <FileDown size={16} />
+                  {t.hero.ctaCV}
+                </a>
+              )}
             </div>
 
             {stats.length > 0 && (

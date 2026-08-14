@@ -2,6 +2,7 @@ import React from 'react';
 import { COLLECTIONS } from '@/lib/collections';
 import { TextInput, TextArea, BoolInput, SelectInput, TagInput } from './fields';
 import ImageUpload from './ImageUpload';
+import FileUpload from './FileUpload';
 
 // Renders one field control given its config + current record value.
 function FieldControl({ field, record, set }) {
@@ -9,6 +10,9 @@ function FieldControl({ field, record, set }) {
 
   if (type === 'image') {
     return <ImageUpload value={record[key]} onChange={(v) => set(key, v)} />;
+  }
+  if (type === 'file') {
+    return <FileUpload value={record[key]} onChange={(v) => set(key, v)} />;
   }
   if (type === 'bool') {
     return <BoolInput value={record[key]} onChange={(v) => set(key, v)} label={field.label} />;

@@ -42,7 +42,7 @@ function CustomDomain({ site, onSaved }) {
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
         >
           {busy ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />}
           Save
@@ -163,7 +163,7 @@ export default function Billing() {
                 <button
                   onClick={() => go('checkout')}
                   disabled={!!busy}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-aqua/90 disabled:opacity-60"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-aqua px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90 disabled:opacity-60"
                 >
                   {busy === 'checkout' ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
                   Upgrade to Pro

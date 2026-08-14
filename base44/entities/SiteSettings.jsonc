@@ -16,8 +16,8 @@
     "activeTheme": {
       "type": "string",
       "description": "Active color theme key",
-      "enum": ["aqua", "violet", "emerald", "amber", "royal", "rose", "cyan", "paper", "ivory", "mist"],
-      "default": "aqua"
+      "enum": ["academicPaper", "academic", "aqua", "violet", "emerald", "amber", "royal", "rose", "cyan", "paper", "ivory", "mist"],
+      "default": "academicPaper"
     }
   }
 }

@@ -53,6 +53,12 @@ export const THEMES = {
     vars: { bg: '#06121A', panel: '#0E1E2A', border: '#1A3444', text: '#E8F2F8', muted: '#7E96A6', accent: '#22D3EE', accent2: '#0EA5E9' },
   },
   // ---- Light themes ----
+  academicPaper: {
+    key: 'academicPaper',
+    name: 'Academic Paper',
+    group: 'light',
+    vars: { bg: '#F6F8FC', panel: '#FFFFFF', border: '#E4E9F2', text: '#15243B', muted: '#5B6B82', accent: '#B8862F', accent2: '#2B5AD0' },
+  },
   paper: {
     key: 'paper',
     name: 'Clean Paper',
@@ -73,7 +79,7 @@ export const THEMES = {
   },
 };
 
-export const DEFAULT_THEME = 'academic';
+export const DEFAULT_THEME = 'academicPaper';
 export const THEME_KEYS = Object.keys(THEMES);
 export const DARK_THEMES = THEME_KEYS.filter((k) => THEMES[k].group === 'dark');
 export const LIGHT_THEMES = THEME_KEYS.filter((k) => THEMES[k].group === 'light');
@@ -110,6 +116,10 @@ export function applyTheme(themeKey, root) {
   el.style.setProperty('--muted-rgb', hexToRgb(vars.muted));
   el.style.setProperty('--accent-rgb', hexToRgb(vars.accent));
   el.style.setProperty('--accent2-rgb', hexToRgb(vars.accent2));
+  // Readable text color to place ON an accent-colored surface (buttons, pills).
+  // Dark themes have bright accents → use the (dark) bg; light themes use a
+  // fixed dark ink so text stays legible on gold/teal/etc. accents.
+  el.style.setProperty('--on-accent-rgb', theme.group === 'light' ? '17 26 43' : hexToRgb(vars.bg));
   el.dataset.theme = theme.key;
   el.dataset.themeGroup = theme.group;
   return theme;
