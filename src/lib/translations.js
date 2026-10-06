@@ -211,6 +211,25 @@ export const researchInterests = {
 
 export const experience = [
   {
+    role_en: "Founder & Principal Consultant",
+    role_ar: "المؤسس والمستشار الرئيسي",
+    company: "NGISST",
+    location: "Selangor, Malaysia",
+    period: "Jul 2025 – Present",
+    points_en: [
+      "Deliver embedded systems, IoT, and full-stack consulting engagements for SME and enterprise clients, covering firmware development, system integration, and cloud connectivity.",
+      "Architected and built a scalable e-commerce backend (Django REST, React, PostgreSQL, Docker) with integrated payments and order management, enabling SMEs to digitise sales operations.",
+      "Developed AI-based intrusion detection models for smart grid and IoT infrastructure, improving early threat detection in resource-constrained environments.",
+      "Advise clients on legacy system modernisation, including migration paths from VB6 and on-premise architectures to modern cloud-integrated platforms."
+    ],
+    points_ar: [
+      "تقديم استشارات في الأنظمة المدمجة وإنترنت الأشياء وتطوير الويب للشركات الصغيرة والمتوسطة والشركات الكبرى، تشمل تطوير البرمجيات الثابتة ودمج الأنظمة والاتصال السحابي.",
+      "تصميم وبناء خادم خلفي للتجارة الإلكترونية قابل للتوسع (Django REST، React، PostgreSQL، Docker) مع مدفوعات مدمجة وإدارة طلبات، لتمكين الشركات من رقمنة عمليات المبيعات.",
+      "تطوير نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وبنية إنترنت الأشياء، لتحسين الكشف المبكر عن التهديدات في البيئات محدودة الموارد.",
+      "تقديم المشورة للعملاء حول تحديث الأنظمة القديمة، بما في ذلك مسارات الترحيل من VB6 والبنى المحلية إلى منصات سحابية حديثة."
+    ]
+  },
+  {
     role_en: "Senior Embedded Software Engineer",
     role_ar: "مهندس برمجيات مدمجة أول",
     company: "ELQUATOR Holding Berhad (Renewable Energy)",
@@ -234,7 +253,7 @@ export const experience = [
     role_ar: "مهندس تطوير برمجيات أول",
     company: "Suria Beam",
     location: "Kuala Lumpur, Malaysia",
-    period: "Oct 2018 – Mar 2022",
+    period: "Oct 2018 – Mar 2023",
     points_en: [
       "Optimized performance-critical systems, achieving ~40% latency reduction via efficient algorithms and memory management.",
       "Implemented embedded software in C/C++ with a focus on reliability and real-time behavior.",
