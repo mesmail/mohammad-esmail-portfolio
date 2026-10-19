@@ -20,7 +20,9 @@ export default function Education() {
           <div className="absolute bottom-2 top-2 w-px bg-gradient-to-b from-aqua-2/50 via-hairline to-transparent ltr:left-0 rtl:right-0" />
 
           <div className="space-y-9">
-            {items.map((e) => (
+            {items.map((e) => {
+              const isSunderland = /sunderland/i.test(loc(e, 'institution', lang));
+              return (
               <div key={e.id} className="relative lang-fade">
                 <span className="absolute top-1.5 h-3 w-3 rounded-full border-2 border-aqua-2 bg-ink ltr:left-[-2.05rem] rtl:right-[-2.05rem]" />
                 {e.period && (
@@ -31,12 +33,12 @@ export default function Education() {
                 {loc(e, 'note', lang) && (
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-muted/80">{loc(e, 'note', lang)}</p>
                 )}
+                {isSunderland && <CertificateFrame />}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
-
-        <CertificateFrame />
       </div>
     </section>
   );
