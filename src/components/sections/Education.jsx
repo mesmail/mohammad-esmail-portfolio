@@ -2,6 +2,7 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
+import CertificateFrame from '@/components/sections/CertificateFrame';
 
 export default function Education() {
   const { t, lang } = useLanguage();
@@ -34,6 +35,8 @@ export default function Education() {
             ))}
           </div>
         </div>
+
+        <CertificateFrame />
       </div>
     </section>
   );
