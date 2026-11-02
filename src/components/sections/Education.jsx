@@ -5,6 +5,18 @@ import SectionHeading from '@/components/SectionHeading';
 import CertificateFrame from '@/components/sections/CertificateFrame';
 import InstitutionCrest from '@/components/sections/InstitutionCrest';
 
+// Uploaded certificate scans, matched to an entry by its institution name.
+const CERTIFICATES = [
+  {
+    match: /sunderland/i,
+    src: 'https://media.base44.com/images/public/6a5f6b524c2487eccb7a01c8/4f6e564a3_SunderlandCertificate.png',
+  },
+  {
+    match: /guilds/i,
+    src: 'https://media.base44.com/images/public/6a5f6b524c2487eccb7a01c8/ad8cb9d36_AdvancedDiploma_page-0001.jpg',
+  },
+];
+
 export default function Education() {
   const { t, lang } = useLanguage();
   const { data: items = [] } = useCollection('Education');
@@ -21,7 +33,7 @@ export default function Education() {
             const institution = loc(e, 'institution', lang);
             const [mainName, ...rest] = institution.split(',');
             const place = rest.join(',').trim();
-            const isSunderland = /sunderland/i.test(institution);
+            const certificate = CERTIFICATES.find((cert) => cert.match.test(institution));
 
             return (
               <article
@@ -51,7 +63,7 @@ export default function Education() {
                   <p className="mt-4 text-sm leading-relaxed text-ink-muted/80">{loc(e, 'note', lang)}</p>
                 )}
 
-                {isSunderland && <CertificateFrame />}
+                {certificate && <CertificateFrame src={certificate.src} />}
               </article>
             );
           })}

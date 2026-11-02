@@ -2,18 +2,16 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { ExternalLink } from 'lucide-react';
 
-const CERT_URL =
-  'https://media.base44.com/images/public/6a5f6b524c2487eccb7a01c8/4f6e564a3_SunderlandCertificate.png';
-
 const text = {
-  en: { caption: 'Original degree certificate', open: 'View certificate' },
+  en: { caption: 'Original certificate', open: 'View certificate' },
   ar: { caption: 'الشهادة الأصلية', open: 'عرض الشهادة' },
 };
 
-/** Degree certificate hung in a framed mat, like a wall certificate. */
-export default function CertificateFrame() {
+/** A certificate hung in a framed mat, like a wall certificate. */
+export default function CertificateFrame({ src, caption }) {
   const { lang } = useLanguage();
   const c = text[lang] || text.en;
+  const label = caption || c.caption;
 
   return (
     <figure className="mt-8 flex w-full flex-col items-center">
@@ -23,7 +21,7 @@ export default function CertificateFrame() {
 
       {/* frame */}
       <a
-        href={CERT_URL}
+        href={src}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={c.open}
@@ -31,19 +29,15 @@ export default function CertificateFrame() {
       >
         <div className="bg-surface p-3 shadow-inner sm:p-4">
           <div className="relative aspect-[1.4/1] w-full overflow-hidden bg-ink shadow-[inset_0_0_12px_rgba(0,0,0,0.25)]">
-            <img
-              src={CERT_URL}
-              alt={c.caption}
-              className="h-full w-full object-contain"
-            />
+            <img src={src} alt={label} className="h-full w-full object-contain" />
           </div>
         </div>
       </a>
 
       <figcaption className="mt-4 text-center text-xs text-ink-muted sm:text-sm">
-        {c.caption}
+        {label}
         <a
-          href={CERT_URL}
+          href={src}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-1.5 flex items-center justify-center gap-1.5 font-semibold text-aqua hover:underline"
