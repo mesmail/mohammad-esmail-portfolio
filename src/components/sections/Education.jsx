@@ -3,6 +3,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
 import CertificateFrame from '@/components/sections/CertificateFrame';
+import InstitutionCrest from '@/components/sections/InstitutionCrest';
 
 export default function Education() {
   const { t, lang } = useLanguage();
@@ -12,32 +13,48 @@ export default function Education() {
 
   return (
     <section id="education" className="border-t border-hairline bg-surface/20 py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeading label={t.education.label} title={t.education.title} />
 
-        <div className="relative mt-14 ltr:pl-8 rtl:pr-8">
-          {/* axis */}
-          <div className="absolute bottom-2 top-2 w-px bg-gradient-to-b from-aqua-2/50 via-hairline to-transparent ltr:left-0 rtl:right-0" />
+        <div className="mt-14 grid items-start gap-6 sm:grid-cols-2">
+          {items.map((e) => {
+            const institution = loc(e, 'institution', lang);
+            const [mainName, ...rest] = institution.split(',');
+            const place = rest.join(',').trim();
+            const isSunderland = /sunderland/i.test(institution);
 
-          <div className="space-y-9">
-            {items.map((e) => {
-              const isSunderland = /sunderland/i.test(loc(e, 'institution', lang));
-              return (
-              <div key={e.id} className="relative lang-fade">
-                <span className="absolute top-1.5 h-3 w-3 rounded-full border-2 border-aqua-2 bg-ink ltr:left-[-2.05rem] rtl:right-[-2.05rem]" />
+            return (
+              <article
+                key={e.id}
+                className="lang-fade group flex flex-col rounded-2xl border border-hairline bg-surface p-7 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-aqua-2/40 hover:shadow-xl"
+              >
+                <InstitutionCrest name={mainName} />
+
                 {e.period && (
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-aqua-2">{e.period}</p>
+                  <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-aqua-2">
+                    {e.period}
+                  </p>
                 )}
-                <h3 className="mt-1 font-heading text-lg font-bold text-ink-text">{loc(e, 'degree', lang)}</h3>
-                <p className="mt-0.5 text-sm text-ink-muted">{loc(e, 'institution', lang)}</p>
+
+                <h3 className="mt-2 font-heading text-xl font-bold leading-snug text-ink-text">
+                  {loc(e, 'degree', lang)}
+                </h3>
+
+                <p className="mt-2 text-sm font-medium text-ink-muted">{mainName}</p>
+                {place && (
+                  <p className="mt-0.5 text-xs uppercase tracking-wider text-ink-muted/70">{place}</p>
+                )}
+
+                <span className="mx-auto mt-5 h-px w-10 bg-hairline" />
+
                 {loc(e, 'note', lang) && (
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted/80">{loc(e, 'note', lang)}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-ink-muted/80">{loc(e, 'note', lang)}</p>
                 )}
+
                 {isSunderland && <CertificateFrame />}
-              </div>
-              );
-            })}
-          </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

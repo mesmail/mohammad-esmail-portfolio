@@ -6,8 +6,8 @@ const CERT_URL =
   'https://media.base44.com/images/public/6a5f6b524c2487eccb7a01c8/4f6e564a3_SunderlandCertificate.png';
 
 const text = {
-  en: { caption: 'BSc Computer Systems Engineering — University of Sunderland, June 2011', open: 'View certificate' },
-  ar: { caption: 'بكالوريوس هندسة أنظمة الحاسوب — جامعة سندرلاند، يونيو 2011', open: 'عرض الشهادة' },
+  en: { caption: 'Original degree certificate', open: 'View certificate' },
+  ar: { caption: 'الشهادة الأصلية', open: 'عرض الشهادة' },
 };
 
 /** Degree certificate hung in a framed mat, like a wall certificate. */
