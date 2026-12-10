@@ -23,7 +23,7 @@ function FieldControl({ field, record, set }) {
   if (type === 'tags') {
     if (field.bilingual) {
       return (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           <div>
             <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-ink-muted/70">EN</span>
             <TagInput value={record[`${key}_en`]} onChange={(v) => set(`${key}_en`, v)} multiline={field.multiline} />
@@ -31,6 +31,10 @@ function FieldControl({ field, record, set }) {
           <div>
             <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-ink-muted/70">ع</span>
             <TagInput value={record[`${key}_ar`]} onChange={(v) => set(`${key}_ar`, v)} multiline={field.multiline} />
+          </div>
+          <div>
+            <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-ink-muted/70">PT</span>
+            <TagInput value={record[`${key}_pt`]} onChange={(v) => set(`${key}_pt`, v)} multiline={field.multiline} />
           </div>
         </div>
       );
@@ -43,7 +47,7 @@ function FieldControl({ field, record, set }) {
 
   if (field.bilingual) {
     return (
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-3">
         <div>
           <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-ink-muted/70">EN</span>
           <Ctrl value={record[`${key}_en`]} onChange={(v) => set(`${key}_en`, v)} dir="ltr" {...extra} />
@@ -51,6 +55,10 @@ function FieldControl({ field, record, set }) {
         <div>
           <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-ink-muted/70">ع</span>
           <Ctrl value={record[`${key}_ar`]} onChange={(v) => set(`${key}_ar`, v)} dir="rtl" {...extra} />
+        </div>
+        <div>
+          <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-ink-muted/70">PT</span>
+          <Ctrl value={record[`${key}_pt`]} onChange={(v) => set(`${key}_pt`, v)} dir="ltr" {...extra} />
         </div>
       </div>
     );

@@ -5,6 +5,7 @@
   "properties": {
     "groupTitle_en": { "type": "string", "description": "Group title (English)" },
     "groupTitle_ar": { "type": "string", "description": "Group title (Arabic)" },
+    "groupTitle_pt": { "type": "string", "description": "Group title (Portuguese)" },
     "skills_en": {
       "type": "array",
       "description": "Skill labels (English)",
@@ -13,6 +14,11 @@
     "skills_ar": {
       "type": "array",
       "description": "Skill labels (Arabic)",
+      "items": { "type": "string" }
+    },
+    "skills_pt": {
+      "type": "array",
+      "description": "Skill labels (Portuguese)",
       "items": { "type": "string" }
     },
     "skills": {

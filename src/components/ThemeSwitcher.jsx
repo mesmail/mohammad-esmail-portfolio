@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 const LABELS = {
   en: { title: 'Theme', dark: 'Dark', light: 'Light' },
   ar: { title: 'المظهر', dark: 'داكن', light: 'فاتح' },
+  pt: { title: 'Tema', dark: 'Escuro', light: 'Claro' },
 };
 
 function Swatch({ themeKey, active, onSelect }) {

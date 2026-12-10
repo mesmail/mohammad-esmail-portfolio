@@ -5,11 +5,14 @@
   "properties": {
     "degree_en": { "type": "string", "description": "Degree / qualification (English)" },
     "degree_ar": { "type": "string", "description": "Degree / qualification (Arabic)" },
+    "degree_pt": { "type": "string", "description": "Degree / qualification (Portuguese)" },
     "institution_en": { "type": "string", "description": "Institution (English)" },
     "institution_ar": { "type": "string", "description": "Institution (Arabic)" },
+    "institution_pt": { "type": "string", "description": "Institution (Portuguese)" },
     "period": { "type": "string", "description": "Period, e.g. '2008 – 2011'" },
     "note_en": { "type": "string", "description": "Optional note (English)" },
     "note_ar": { "type": "string", "description": "Optional note (Arabic)" },
+    "note_pt": { "type": "string", "description": "Optional note (Portuguese)" },
     "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
   }
 }
