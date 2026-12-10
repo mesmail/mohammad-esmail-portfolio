@@ -86,7 +86,7 @@ function App() {
         <AuthProvider>
           <QueryClientProvider client={queryClientInstance}>
             <TenantProvider>
-              <Router>
+              <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
                 <ScrollToTop />
                 <AppRoutes />
               </Router>
