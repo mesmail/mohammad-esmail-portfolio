@@ -40,7 +40,7 @@ export const ui = {
       label: "01 — About",
       title: "From embedded systems to on-device intelligence.",
       p1: "I am an embedded software and IoT engineer with over 20 years of professional experience across firmware, embedded systems, IoT, system integration and backend development — from low-level C/C++ on STM32 and ESP32 microcontrollers to cloud-connected platforms.",
-      p2: "I am now seeking a Master's research opportunity to work on Federated Learning, TinyML and Edge AI: privacy-preserving, resource-efficient intelligence that runs directly on constrained IoT devices. My goal is to investigate efficient federated anomaly detection for smart buildings, combining distributed learning with practical embedded deployment.",
+      p2: "I am seeking a Master's research opportunity in Artificial Intelligence, focusing on Federated Learning, TinyML and Edge AI — privacy-preserving, resource-efficient intelligence that runs directly on constrained IoT devices. My goal is to investigate efficient federated anomaly detection for smart buildings, combining distributed learning with practical embedded deployment.",
       factsTitle: "Quick facts",
       factLocation: "Based in",
       factExperience: "Experience",
@@ -82,7 +82,8 @@ export const ui = {
     projects: {
       label: "05 — Research projects",
       title: "Research & engineering projects",
-      subtitle: "Public repositories. Implemented work and planned research are clearly distinguished; simulation results are not presented as real-world measurements."
+      subtitle: "Public repositories. Implemented work and planned research are clearly distinguished; simulation results are not presented as real-world measurements.",
+      primaryLabel: "Primary research project"
     },
     education: {
       label: "06 — Education",
@@ -135,7 +136,7 @@ export const ui = {
       label: "01 — نبذة",
       title: "من الأنظمة المدمجة إلى الذكاء على الجهاز.",
       p1: "مهندس برمجيات مدمجة وإنترنت الأشياء بخبرة تتجاوز 20 عاماً في البرمجيات الثابتة والأنظمة المدمجة وإنترنت الأشياء وتكامل الأنظمة وتطوير الخوادم — من لغة C/C++ منخفضة المستوى على متحكمات STM32 و ESP32 إلى المنصات المتصلة بالسحابة.",
-      p2: "أسعى الآن لفرصة بحثية لدرجة الماجستير في التعلّم الفيدرالي و TinyML وذكاء الحافة: ذكاء يصون الخصوصية وكفؤ في الموارد يعمل مباشرةً على أجهزة إنترنت الأشياء المحدودة. هدفي دراسة كشف الشذوذ الفيدرالي الكفؤ في المباني الذكية، بالجمع بين التعلّم الموزّع والنشر العملي على الأنظمة المدمجة.",
+      p2: "أسعى للحصول على فرصة بحثية لدرجة الماجستير في الذكاء الاصطناعي، مع التركيز على التعلّم الفيدرالي و TinyML وذكاء الحافة — ذكاء يصون الخصوصية وكفؤ في الموارد يعمل مباشرةً على أجهزة إنترنت الأشياء المحدودة. هدفي دراسة كشف الشذوذ الفيدرالي الكفؤ في المباني الذكية، بالجمع بين التعلّم الموزّع والنشر العملي على الأنظمة المدمجة.",
       factsTitle: "معلومات سريعة",
       factLocation: "المقر",
       factExperience: "الخبرة",
@@ -177,7 +178,8 @@ export const ui = {
     projects: {
       label: "05 — مشاريع بحثية",
       title: "مشاريع بحثية وهندسية",
-      subtitle: "مستودعات عامة. يُميَّز بوضوح بين العمل المُنفَّذ والبحث المخطَّط؛ ولا تُقدَّم نتائج المحاكاة على أنها قياسات واقعية."
+      subtitle: "مستودعات عامة. يُميَّز بوضوح بين العمل المُنفَّذ والبحث المخطَّط؛ ولا تُقدَّم نتائج المحاكاة على أنها قياسات واقعية.",
+      primaryLabel: "المشروع البحثي الأساسي"
     },
     education: {
       label: "06 — التعليم",
@@ -228,9 +230,9 @@ export const ui = {
     },
     about: {
       label: "01 — Sobre",
-      title: "Dos sistemas embarcados à inteligência no dispositivo.",
+      title: "De sistemas embarcados à inteligência diretamente nos dispositivos.",
       p1: "Sou engenheiro de software embarcado e IoT com mais de 20 anos de experiência profissional em firmware, sistemas embarcados, IoT, integração de sistemas e desenvolvimento backend — de C/C++ de baixo nível em microcontroladores STM32 e ESP32 a plataformas conectadas à nuvem.",
-      p2: "Busco agora uma oportunidade de pesquisa de mestrado em Aprendizado Federado, TinyML e IA de Borda: inteligência eficiente e que preserva a privacidade, executada diretamente em dispositivos IoT com recursos limitados. Meu objetivo é investigar a detecção federada e eficiente de anomalias em edifícios inteligentes, unindo aprendizado distribuído e implantação embarcada prática.",
+      p2: "Busco uma oportunidade de pesquisa de mestrado em Inteligência Artificial, com foco em Aprendizado Federado, TinyML e IA de Borda — inteligência eficiente e que preserva a privacidade, executada diretamente em dispositivos IoT com recursos limitados. Meu objetivo é investigar a detecção federada e eficiente de anomalias em edifícios inteligentes, unindo aprendizado distribuído e implantação embarcada prática.",
       factsTitle: "Em resumo",
       factLocation: "Localização",
       factExperience: "Experiência",
@@ -272,7 +274,8 @@ export const ui = {
     projects: {
       label: "05 — Projetos de pesquisa",
       title: "Projetos de pesquisa e engenharia",
-      subtitle: "Repositórios públicos. O trabalho implementado e a pesquisa planejada são claramente distinguidos; resultados de simulação não são apresentados como medições reais."
+      subtitle: "Repositórios públicos. O trabalho implementado e a pesquisa planejada são claramente distinguidos; resultados de simulação não são apresentados como medições reais.",
+      primaryLabel: "Projeto de pesquisa principal"
     },
     education: {
       label: "06 — Formação",
@@ -618,6 +621,21 @@ export const projects = [
     status_en: ["Implemented: initial anomaly-detection prototype", "Implemented: IoT sensor simulation + Python inference", "Planned: Federated Learning (not yet implemented)", "Planned: ESP32 deployment (not yet validated)"],
     status_ar: ["مُنفَّذ: نموذج أولي لكشف الشذوذ", "مُنفَّذ: محاكاة استشعار إنترنت الأشياء + استدلال Python", "مخطَّط: التعلّم الفيدرالي (لم يُنفَّذ بعد)", "مخطَّط: النشر على ESP32 (لم يُتحقَّق منه بعد)"],
     status_pt: ["Implementado: protótipo inicial de detecção de anomalias", "Implementado: simulação de sensores IoT + inferência em Python", "Planejado: Aprendizado Federado (ainda não implementado)", "Planejado: implantação em ESP32 (ainda não validada)"]
+  },
+  {
+    title: "Smart Grid Cybersecurity",
+    role_en: "Researcher & AI engineer",
+    role_ar: "باحث ومهندس ذكاء اصطناعي",
+    role_pt: "Pesquisador e engenheiro de IA",
+    period: "2024 – Present",
+    link: "",
+    tech: ["Python", "Machine Learning", "Feature Selection", "Cybersecurity"],
+    desc_en: "AI-based intrusion-detection models for smart grids and IoT systems, aimed at improving early threat detection and infrastructure resilience.",
+    desc_ar: "نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وأنظمة إنترنت الأشياء، بهدف تحسين الكشف المبكر عن التهديدات ومرونة البنية التحتية.",
+    desc_pt: "Modelos de detecção de intrusão baseados em IA para redes elétricas inteligentes e sistemas IoT, visando melhorar a detecção precoce de ameaças e a resiliência da infraestrutura.",
+    status_en: ["Research stage: intrusion-detection models (Python, ML).", "Simulation / research — no production deployment claimed."],
+    status_ar: ["مرحلة بحثية: نماذج كشف اختراق (Python، تعلّم آلي).", "محاكاة / بحث — دون ادّعاء نشر إنتاجي."],
+    status_pt: ["Fase de pesquisa: modelos de detecção de intrusão (Python, ML).", "Simulação / pesquisa — sem implantação em produção."]
   },
   {
     title: "Chiller Efficiency Research",
