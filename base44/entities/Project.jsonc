@@ -5,8 +5,10 @@
   "properties": {
     "name_en": { "type": "string", "description": "Project name (English)" },
     "name_ar": { "type": "string", "description": "Project name (Arabic)" },
+    "name_pt": { "type": "string", "description": "Project name (Portuguese)" },
     "subtitle_en": { "type": "string", "description": "Role / subtitle (English)" },
     "subtitle_ar": { "type": "string", "description": "Role / subtitle (Arabic)" },
+    "subtitle_pt": { "type": "string", "description": "Role / subtitle (Portuguese)" },
     "period": { "type": "string", "description": "Period, e.g. '2023 – 2024'" },
     "techTags": {
       "type": "array",
@@ -15,6 +17,22 @@
     },
     "description_en": { "type": "string", "description": "Description (English)" },
     "description_ar": { "type": "string", "description": "Description (Arabic)" },
+    "description_pt": { "type": "string", "description": "Description (Portuguese)" },
+    "status_en": {
+      "type": "array",
+      "description": "Status lines separating implemented vs planned work (English)",
+      "items": { "type": "string" }
+    },
+    "status_ar": {
+      "type": "array",
+      "description": "Status lines separating implemented vs planned work (Arabic)",
+      "items": { "type": "string" }
+    },
+    "status_pt": {
+      "type": "array",
+      "description": "Status lines separating implemented vs planned work (Portuguese)",
+      "items": { "type": "string" }
+    },
     "link": { "type": "string", "description": "Optional project URL" },
     "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
   }

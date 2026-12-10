@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSingle, useCollection, loc } from '@/lib/entities';
 import FederatedNetwork from '@/components/FederatedNetwork';
-import { ArrowUpRight, FolderGit2, Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
+import { FlaskConical, Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
 
 const ICONS = { whatsapp: MessageCircle, email: Mail, linkedin: Linkedin, github: Github };
 
@@ -69,13 +69,9 @@ export default function Hero() {
             )}
 
             <div className="lang-fade mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90">
-                {t.hero.ctaContact}
-                <ArrowUpRight size={16} />
-              </a>
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface/50 px-5 py-3 text-sm font-semibold text-ink-text backdrop-blur-sm transition-colors hover:border-aqua/40 hover:text-aqua">
-                <FolderGit2 size={16} />
-                {t.hero.ctaProjects}
+              <a href="#research" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90">
+                <FlaskConical size={16} />
+                {t.hero.ctaResearch}
               </a>
               {cv && (
                 <a
@@ -88,6 +84,10 @@ export default function Hero() {
                   {t.hero.ctaCV}
                 </a>
               )}
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface/50 px-5 py-3 text-sm font-semibold text-ink-text backdrop-blur-sm transition-colors hover:border-aqua/40 hover:text-aqua">
+                <Mail size={16} />
+                {t.hero.ctaContact}
+              </a>
             </div>
 
             {stats.length > 0 && (

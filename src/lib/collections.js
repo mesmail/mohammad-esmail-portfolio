@@ -94,7 +94,8 @@ export const COLLECTIONS = {
       { key: 'period', type: 'text', label: 'Period' },
       { key: 'techTags', type: 'tags', label: 'Tech tags' },
       { key: 'description', type: 'textarea', bilingual: true, label: 'Description' },
-      { key: 'link', type: 'text', label: 'Link (URL)' },
+      { key: 'status', type: 'tags', bilingual: true, label: 'Status lines (implemented vs planned)', multiline: true },
+      { key: 'link', type: 'text', label: 'Link / repository (URL)' },
     ],
   },
 
@@ -150,7 +151,7 @@ export const COLLECTIONS = {
       { key: 'metaDescription', type: 'textarea', bilingual: true, label: 'Meta description' },
       {
         key: 'defaultLanguage', type: 'select', label: 'Default language',
-        options: [{ value: 'en', label: 'English' }, { value: 'ar', label: 'العربية' }],
+        options: [{ value: 'en', label: 'English' }, { value: 'ar', label: 'العربية' }, { value: 'pt', label: 'Português' }],
       },
     ],
   },
@@ -168,12 +169,12 @@ export function emptyRecord(name) {
   const rec = {};
   for (const f of cfg.fields) {
     if (f.type === 'tags') {
-      if (f.bilingual) { rec[`${f.key}_en`] = []; rec[`${f.key}_ar`] = []; }
+      if (f.bilingual) { rec[`${f.key}_en`] = []; rec[`${f.key}_ar`] = []; rec[`${f.key}_pt`] = []; }
       else rec[f.key] = [];
     } else if (f.type === 'bool') {
       rec[f.key] = false;
     } else if (f.bilingual) {
-      rec[`${f.key}_en`] = ''; rec[`${f.key}_ar`] = '';
+      rec[`${f.key}_en`] = ''; rec[`${f.key}_ar`] = ''; rec[`${f.key}_pt`] = '';
     } else {
       rec[f.key] = f.type === 'select' && f.options?.length ? f.options[0].value : '';
     }
@@ -195,6 +196,7 @@ export function normalizeRecord(name, record) {
       if (Array.isArray(legacy) && legacy.length) {
         if (!next[`${f.key}_en`]?.length) next[`${f.key}_en`] = legacy;
         if (!next[`${f.key}_ar`]?.length) next[`${f.key}_ar`] = legacy;
+        if (!next[`${f.key}_pt`]?.length) next[`${f.key}_pt`] = legacy;
       }
     }
   }

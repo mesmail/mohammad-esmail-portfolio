@@ -15,6 +15,7 @@ export default function About() {
   const years = profile?.yearsExperience;
 
   const facts = [
+    t.about.statusValue && { label: t.about.factStatus, value: t.about.statusValue },
     location && { label: t.about.factLocation, value: location },
     years && { label: t.about.factExperience, value: years },
   ].filter(Boolean);

@@ -7,12 +7,10 @@ import SectionHeading from '@/components/SectionHeading';
 // legacy language-neutral `skills` array so older records still render.
 function skillsFor(group, lang) {
   const en = group.skills_en || [];
-  const ar = group.skills_ar || [];
+  const primary = group[`skills_${lang}`] || [];
   const legacy = group.skills || [];
-  const primary = lang === 'ar' ? ar : en;
   if (primary.length) return primary;
   if (en.length) return en;
-  if (ar.length) return ar;
   return legacy;
 }
 

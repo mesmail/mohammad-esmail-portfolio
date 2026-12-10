@@ -5,12 +5,14 @@
   "properties": {
     "siteTitle_en": { "type": "string", "description": "Site / brand title (English)" },
     "siteTitle_ar": { "type": "string", "description": "Site / brand title (Arabic)" },
+    "siteTitle_pt": { "type": "string", "description": "Site / brand title (Portuguese)" },
     "metaDescription_en": { "type": "string", "description": "Meta description for SEO (English)" },
     "metaDescription_ar": { "type": "string", "description": "Meta description for SEO (Arabic)" },
+    "metaDescription_pt": { "type": "string", "description": "Meta description for SEO (Portuguese)" },
     "defaultLanguage": {
       "type": "string",
       "description": "Default language on first visit",
-      "enum": ["en", "ar"],
+      "enum": ["en", "ar", "pt"],
       "default": "en"
     },
     "activeTheme": {

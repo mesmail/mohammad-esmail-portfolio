@@ -5,8 +5,10 @@
   "properties": {
     "heading_en": { "type": "string", "description": "Contact heading (English)" },
     "heading_ar": { "type": "string", "description": "Contact heading (Arabic)" },
+    "heading_pt": { "type": "string", "description": "Contact heading (Portuguese)" },
     "message_en": { "type": "string", "description": "Contact message / subtitle (English)" },
     "message_ar": { "type": "string", "description": "Contact message / subtitle (Arabic)" },
+    "message_pt": { "type": "string", "description": "Contact message / subtitle (Portuguese)" },
     "whatsapp": { "type": "string", "description": "WhatsApp number in international format, e.g. '601165052660'" },
     "email": { "type": "string", "description": "Email address" },
     "linkedin": { "type": "string", "description": "LinkedIn profile URL" },

@@ -5,8 +5,10 @@
   "properties": {
     "title_en": { "type": "string", "description": "Research title (English)" },
     "title_ar": { "type": "string", "description": "Research title (Arabic)" },
+    "title_pt": { "type": "string", "description": "Research title (Portuguese)" },
     "description_en": { "type": "string", "description": "Description (English)" },
     "description_ar": { "type": "string", "description": "Description (Arabic)" },
+    "description_pt": { "type": "string", "description": "Description (Portuguese)" },
     "tags": {
       "type": "array",
       "description": "Topic tags (language-neutral)",

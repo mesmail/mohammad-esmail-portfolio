@@ -5,10 +5,10 @@ import SectionHeading from '@/components/SectionHeading';
 import { MessageCircle, Mail, Linkedin, Github, ArrowUpRight } from 'lucide-react';
 
 const CHANNEL_LABELS = {
-  whatsapp: { en: 'WhatsApp', ar: 'واتساب' },
-  email: { en: 'Email', ar: 'البريد' },
-  linkedin: { en: 'LinkedIn', ar: 'لينكدإن' },
-  github: { en: 'GitHub', ar: 'غيت هب' },
+  whatsapp: { en: 'WhatsApp', ar: 'واتساب', pt: 'WhatsApp' },
+  email: { en: 'Email', ar: 'البريد', pt: 'E-mail' },
+  linkedin: { en: 'LinkedIn', ar: 'لينكدإن', pt: 'LinkedIn' },
+  github: { en: 'GitHub', ar: 'غيت هب', pt: 'GitHub' },
 };
 
 const ICONS = { whatsapp: MessageCircle, email: Mail, linkedin: Linkedin, github: Github };
@@ -71,7 +71,7 @@ export default function Contact() {
                     </span>
                     <div>
                       <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-                        {CHANNEL_LABELS[ch.type][lang]}
+                        {CHANNEL_LABELS[ch.type][lang] || CHANNEL_LABELS[ch.type].en}
                       </p>
                       <p className="mt-0.5 text-sm font-medium text-ink-text">{ch.value}</p>
                     </div>

@@ -25,7 +25,7 @@ export default function Experience() {
 
           <div className="space-y-10 ltr:pl-8 rtl:pr-8">
             {roles.map((role) => {
-              const bullets = (lang === 'ar' ? role.bullets_ar : role.bullets_en) || [];
+              const bullets = role[`bullets_${lang}`]?.length ? role[`bullets_${lang}`] : (role.bullets_en || []);
               const company = loc(role, 'company', lang);
               const sector = loc(role, 'sector', lang);
               const location = loc(role, 'location', lang);

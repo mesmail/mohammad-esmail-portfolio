@@ -5,8 +5,10 @@
   "properties": {
     "title_en": { "type": "string", "description": "Certification title (English)" },
     "title_ar": { "type": "string", "description": "Certification title (Arabic)" },
+    "title_pt": { "type": "string", "description": "Certification title (Portuguese)" },
     "issuer_en": { "type": "string", "description": "Issuer (English)" },
     "issuer_ar": { "type": "string", "description": "Issuer (Arabic)" },
+    "issuer_pt": { "type": "string", "description": "Issuer (Portuguese)" },
     "year": { "type": "string", "description": "Year, e.g. '2025'" },
     "order": { "type": "number", "description": "Sort order (ascending)", "default": 0 }
   }

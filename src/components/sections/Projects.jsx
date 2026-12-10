@@ -4,6 +4,8 @@ import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
 import { ArrowUpRight } from 'lucide-react';
 
+const statusFor = (p, lang) => (p[`status_${lang}`]?.length ? p[`status_${lang}`] : (p.status_en || []));
+
 export default function Projects() {
   const { t, lang } = useLanguage();
   const { data: projects = [] } = useCollection('Project');
@@ -51,9 +53,22 @@ export default function Projects() {
                   <p className="mt-1 text-sm text-aqua">{loc(p, 'subtitle', lang)}</p>
                 )}
 
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                   {loc(p, 'description', lang)}
                 </p>
+
+                {statusFor(p, lang).length > 0 && (
+                  <ul className="mt-4 flex-1 space-y-1.5">
+                    {statusFor(p, lang).map((s, si) => (
+                      <li key={si} className="flex gap-2 text-xs leading-relaxed text-ink-muted/80">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-aqua-2/60" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {statusFor(p, lang).length === 0 && <div className="flex-1" />}
 
                 {tech.length > 0 && (
                   <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline/60 pt-4">

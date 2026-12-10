@@ -4,8 +4,10 @@ import { useSingle, useCollection, loc } from '@/lib/entities';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { Menu, X } from 'lucide-react';
 
+const LANG_LABELS = { en: 'EN', ar: 'ع', pt: 'PT' };
+
 export default function Navbar() {
-  const { t, lang, toggle } = useLanguage();
+  const { t, lang, langs, setLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
@@ -14,7 +16,6 @@ export default function Navbar() {
   const { data: profile } = useSingle('Profile');
   const { data: contact } = useSingle('Contact');
   const { data: expertise = [] } = useCollection('ExpertiseGroup');
-  const { data: research = [] } = useCollection('Research');
   const { data: experience = [] } = useCollection('Experience');
   const { data: projects = [] } = useCollection('Project');
   const { data: education = [] } = useCollection('Education');
@@ -38,7 +39,7 @@ export default function Navbar() {
     (loc(profile, 'fullName', lang) || loc(profile, 'tagline', lang)) && { id: 'home', key: 'home' },
     loc(profile, 'aboutText', lang) && { id: 'about', key: 'about' },
     expertise.length && { id: 'expertise', key: 'expertise' },
-    research.length && { id: 'research', key: 'research' },
+    { id: 'research', key: 'research' },
     experience.length && { id: 'experience', key: 'experience' },
     projects.length && { id: 'projects', key: 'projects' },
     education.length && { id: 'education', key: 'education' },
@@ -102,15 +103,24 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeSwitcher />
 
-          <button
-            onClick={toggle}
-            className="flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 font-mono text-xs text-ink-text transition-colors hover:border-aqua/50 hover:text-aqua"
-            aria-label="Toggle language"
+          <div
+            className="flex items-center gap-0.5 rounded-full border border-hairline px-1 py-1 font-mono text-xs"
+            role="group"
+            aria-label="Language"
           >
-            <span className={lang === 'en' ? 'text-aqua' : 'text-ink-muted'}>EN</span>
-            <span className="text-ink-muted/50">/</span>
-            <span className={lang === 'ar' ? 'text-aqua' : 'text-ink-muted'}>ع</span>
-          </button>
+            {langs.map((l) => (
+              <button
+                key={l}
+                onClick={() => setLanguage(l)}
+                aria-pressed={lang === l}
+                className={`rounded-full px-2 py-0.5 transition-colors ${
+                  lang === l ? 'bg-aqua/15 font-semibold text-aqua' : 'text-ink-muted hover:text-aqua'
+                }`}
+              >
+                {LANG_LABELS[l] || l.toUpperCase()}
+              </button>
+            ))}
+          </div>
 
           {links.length > 0 && (
             <button
