@@ -2,7 +2,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
-import { isSupabase } from '@/lib/backend/config';
+import { isSupabase, isPreview } from '@/lib/backend/config';
 import { supabase } from '@/lib/backend/supabaseClient';
 
 const AuthContext = createContext();
@@ -221,10 +221,38 @@ const SupabaseAuthProvider = ({ children }) => {
   );
 };
 
-export const AuthProvider = ({ children }) =>
-  isSupabase
+// ---------------------------------------------------------------------------
+// Preview auth (static, self-hosted). Used when VITE_BACKEND=preview. Makes no
+// network or /api calls at all — the public portfolio needs no auth, so the
+// provider resolves immediately to "not authenticated" with no errors.
+// ---------------------------------------------------------------------------
+const PreviewAuthProvider = ({ children }) => {
+  const noop = () => {};
+  return (
+    <AuthContext.Provider value={{
+      user: null,
+      isAuthenticated: false,
+      isLoadingAuth: false,
+      isLoadingPublicSettings: false,
+      authError: null,
+      appPublicSettings: null,
+      authChecked: true,
+      logout: noop,
+      navigateToLogin: noop,
+      checkUserAuth: noop,
+      checkAppState: noop,
+    }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const AuthProvider = ({ children }) => {
+  if (isPreview) return <PreviewAuthProvider>{children}</PreviewAuthProvider>;
+  return isSupabase
     ? <SupabaseAuthProvider>{children}</SupabaseAuthProvider>
     : <Base44AuthProvider>{children}</Base44AuthProvider>;
+};
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
