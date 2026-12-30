@@ -48,7 +48,7 @@ export const SEED = {
     location_ar: 'سري كمبانجان، سلاغور، ماليزيا',
     location_pt: 'Seri Kembangan, Selangor, Malásia',
     yearsExperience: '20+',
-    profileImageUrl: '',
+    profileImageUrl: '/profile.jpg',
     aboutText_en: aboutText('en'),
     aboutText_ar: aboutText('ar'),
     aboutText_pt: aboutText('pt'),
