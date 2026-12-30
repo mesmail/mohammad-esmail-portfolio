@@ -6,6 +6,31 @@ const LanguageContext = createContext(null);
 const RTL_LANGS = ['ar'];
 const isValid = (l) => LANGS.includes(l);
 
+// Per-language document title & meta description, kept accurate to the academic
+// positioning (seeking — not holding — a Master's) in every language.
+const META = {
+  en: {
+    title: "Mohammad Esmail — Embedded AI & IoT Engineer | Prospective Master's Researcher",
+    desc: "Embedded AI & IoT engineer with 20+ years in firmware, embedded systems and IoT, seeking a Master's research opportunity in Federated Learning, TinyML and Edge AI.",
+    locale: 'en_US',
+  },
+  ar: {
+    title: 'محمد إسماعيل — مهندس ذكاء اصطناعي مُدمَج وإنترنت الأشياء | باحث ماجستير مُحتمَل',
+    desc: 'مهندس ذكاء اصطناعي مُدمَج وإنترنت الأشياء بخبرة تتجاوز 20 عامًا، يسعى للحصول على فرصة بحثية لدرجة الماجستير في التعلّم الموحّد (Federated Learning) وTinyML والذكاء الاصطناعي على الحافة.',
+    locale: 'ar_AR',
+  },
+  pt: {
+    title: 'Mohammad Esmail — Engenheiro de IA Embarcada e IoT | Futuro Pesquisador de Mestrado',
+    desc: 'Engenheiro de IA embarcada e IoT com mais de 20 anos de experiência, em busca de uma oportunidade de pesquisa de mestrado em Aprendizado Federado, TinyML e IA de Borda.',
+    locale: 'pt_BR',
+  },
+};
+
+function setMeta(selector, attr, value) {
+  const el = document.head.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
 // Resolve the initial language: an explicit ?lang= in the URL wins (a dedicated
 // Portuguese link such as ?lang=pt lands visitors in Portuguese), then a stored
 // choice, then English.
@@ -35,9 +60,17 @@ export function LanguageProvider({ children }) {
   );
 
   useEffect(() => {
-    localStorage.setItem('me-lang', lang);
+    try { localStorage.setItem('me-lang', lang); } catch { /* ignore */ }
     document.documentElement.lang = lang;
     document.documentElement.dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
+    const m = META[lang] || META.en;
+    document.title = m.title;
+    setMeta('meta[name="description"]', 'content', m.desc);
+    setMeta('meta[property="og:title"]', 'content', m.title);
+    setMeta('meta[property="og:description"]', 'content', m.desc);
+    setMeta('meta[property="og:locale"]', 'content', m.locale);
+    setMeta('meta[name="twitter:title"]', 'content', m.title);
+    setMeta('meta[name="twitter:description"]', 'content', m.desc);
   }, [lang]);
 
   const setLanguage = useCallback((next) => {

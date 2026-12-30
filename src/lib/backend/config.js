@@ -7,7 +7,11 @@
 
 export const BACKEND = import.meta.env.VITE_BACKEND || 'base44';
 export const isSupabase = BACKEND === 'supabase';
-export const isBase44 = !isSupabase;
+export const isPreview = BACKEND === 'preview';
+// Base44 is the backend only when neither Supabase nor the static preview
+// backend is selected. In preview mode the app is fully self-hosted and makes
+// no backend/auth calls.
+export const isBase44 = !isSupabase && !isPreview;
 
 export const IS_MULTITENANT = import.meta.env.VITE_MULTITENANT === 'true';
 export const ROOT_DOMAIN = import.meta.env.VITE_ROOT_DOMAIN || '';

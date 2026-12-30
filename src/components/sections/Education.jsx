@@ -4,16 +4,19 @@ import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
 import CertificateFrame from '@/components/sections/CertificateFrame';
 import InstitutionCrest from '@/components/sections/InstitutionCrest';
+import sunderlandCertificate from '@/assets/certificates/sunderland-certificate.jpg';
+import advancedDiploma from '@/assets/certificates/advanced-diploma.jpg';
 
-// Uploaded certificate scans, matched to an entry by its institution name.
+// Certificate scans, bundled locally (self-hosted) and matched to an entry by
+// its institution name. No external CDN dependency.
 const CERTIFICATES = [
   {
     match: /sunderland/i,
-    src: 'https://media.base44.com/images/public/6a5f6b524c2487eccb7a01c8/4f6e564a3_SunderlandCertificate.png',
+    src: sunderlandCertificate,
   },
   {
     match: /guilds/i,
-    src: 'https://media.base44.com/images/public/6a5f6b524c2487eccb7a01c8/ad8cb9d36_AdvancedDiploma_page-0001.jpg',
+    src: advancedDiploma,
   },
 ];
 
