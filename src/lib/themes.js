@@ -55,9 +55,12 @@ export const THEMES = {
   // ---- Light themes ----
   academicPaper: {
     key: 'academicPaper',
-    name: 'Academic Paper',
+    name: 'Academic Blue',
     group: 'light',
-    vars: { bg: '#F6F8FC', panel: '#FFFFFF', border: '#E4E9F2', text: '#15243B', muted: '#5B6B82', accent: '#B8862F', accent2: '#2B5AD0' },
+    // Lattes-inspired academic identity: institutional blue primary, with a
+    // warm gold as the secondary accent. onAccent keeps button text white so
+    // it stays legible on the darker blue.
+    vars: { bg: '#F5F8FC', panel: '#FFFFFF', border: '#DEE7F2', text: '#13233B', muted: '#566477', accent: '#1C5D9E', accent2: '#B8862F', onAccent: '#FFFFFF' },
   },
   paper: {
     key: 'paper',
@@ -119,7 +122,10 @@ export function applyTheme(themeKey, root) {
   // Readable text color to place ON an accent-colored surface (buttons, pills).
   // Dark themes have bright accents → use the (dark) bg; light themes use a
   // fixed dark ink so text stays legible on gold/teal/etc. accents.
-  el.style.setProperty('--on-accent-rgb', theme.group === 'light' ? '17 26 43' : hexToRgb(vars.bg));
+  el.style.setProperty(
+    '--on-accent-rgb',
+    vars.onAccent ? hexToRgb(vars.onAccent) : theme.group === 'light' ? '17 26 43' : hexToRgb(vars.bg),
+  );
   el.dataset.theme = theme.key;
   el.dataset.themeGroup = theme.group;
   return theme;

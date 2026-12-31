@@ -49,6 +49,7 @@ export const SEED = {
     location_pt: 'Seri Kembangan, Selangor, Malásia',
     yearsExperience: '20+',
     profileImageUrl: '/profile.jpg',
+    cvUrl: '/Mohammad-Esmail-CV.pdf',
     aboutText_en: aboutText('en'),
     aboutText_ar: aboutText('ar'),
     aboutText_pt: aboutText('pt'),
