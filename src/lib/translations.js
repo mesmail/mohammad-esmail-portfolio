@@ -458,6 +458,32 @@ export const researchInterests = {
 
 export const experience = [
   {
+    role_en: "Founder & Principal Consultant",
+    role_ar: "المؤسِّس والمستشار الرئيسي",
+    role_pt: "Fundador e Consultor Principal",
+    company: "NGISST (Software & Embedded Systems Consultancy)",
+    location: "Selangor, Malaysia",
+    period: "Jul 2025 – Present",
+    points_en: [
+      "Founded an embedded-systems, IoT and full-stack software consultancy, delivering firmware, system integration and cloud-connectivity engagements for SME and enterprise clients.",
+      "Developed AI-based intrusion-detection models for smart-grid and IoT infrastructure, improving early threat detection in resource-constrained environments.",
+      "Architected a scalable e-commerce backend (Django REST, React, PostgreSQL, Docker) with integrated payments and order management.",
+      "Advised clients on legacy-system modernization, including migration paths from VB6 and on-premise architectures to cloud-integrated platforms."
+    ],
+    points_ar: [
+      "تأسيس شركة استشارات في الأنظمة المدمجة وإنترنت الأشياء والبرمجيات الشاملة، وتقديم خدمات البرمجيات الثابتة وتكامل الأنظمة والاتصال السحابي لعملاء من الشركات الصغيرة والمؤسسات.",
+      "تطوير نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وبنية إنترنت الأشياء، لتحسين الكشف المبكر عن التهديدات في البيئات محدودة الموارد.",
+      "تصميم خادم خلفي قابل للتوسّع للتجارة الإلكترونية (Django REST، React، PostgreSQL، Docker) مع مدفوعات مدمجة وإدارة طلبات.",
+      "تقديم الاستشارات في تحديث الأنظمة القديمة، بما في ذلك مسارات الترحيل من VB6 والبنى المحلية إلى منصات متكاملة مع السحابة."
+    ],
+    points_pt: [
+      "Fundei uma consultoria de sistemas embarcados, IoT e software full-stack, entregando firmware, integração de sistemas e conectividade em nuvem para clientes PME e corporativos.",
+      "Desenvolvi modelos de detecção de intrusão baseados em IA para redes elétricas inteligentes e infraestrutura IoT, melhorando a detecção precoce de ameaças em ambientes de recursos limitados.",
+      "Arquitetei um backend de e-commerce escalável (Django REST, React, PostgreSQL, Docker) com pagamentos integrados e gestão de pedidos.",
+      "Assessorei clientes na modernização de sistemas legados, incluindo migração de VB6 e arquiteturas on-premise para plataformas integradas à nuvem."
+    ]
+  },
+  {
     role_en: "Senior Embedded Software Engineer",
     role_ar: "مهندس برمجيات مدمجة أول",
     role_pt: "Engenheiro Sênior de Software Embarcado",
@@ -666,6 +692,21 @@ export const projects = [
     status_en: ["Implemented: REST API backend and software architecture."],
     status_ar: ["مُنفَّذ: خادم خلفي بواجهات REST ومعمارية برمجية."],
     status_pt: ["Implementado: backend de API REST e arquitetura de software."]
+  },
+  {
+    title: "Betmoon — Smart Business Platform",
+    role_en: "CTO & System Architect",
+    role_ar: "المدير التقني ومهندس النظام",
+    role_pt: "CTO e Arquiteto de Sistemas",
+    period: "2023 – 2024",
+    link: "",
+    tech: ["Django", "React", "AWS", "Stripe", "Celery"],
+    desc_en: "A cloud SaaS platform integrating payments, invoicing and automation tools to streamline operations for small businesses.",
+    desc_ar: "منصّة SaaS سحابية تدمج المدفوعات والفوترة وأدوات الأتمتة لتبسيط عمليات الشركات الصغيرة.",
+    desc_pt: "Uma plataforma SaaS em nuvem que integra pagamentos, faturamento e ferramentas de automação para otimizar as operações de pequenas empresas.",
+    status_en: ["Implemented: cloud SaaS platform (payments, invoicing, automation)."],
+    status_ar: ["مُنفَّذ: منصّة SaaS سحابية (مدفوعات، فوترة، أتمتة)."],
+    status_pt: ["Implementado: plataforma SaaS em nuvem (pagamentos, faturamento, automação)."]
   }
 ];
 
