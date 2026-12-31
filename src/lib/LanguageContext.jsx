@@ -10,18 +10,18 @@ const isValid = (l) => LANGS.includes(l);
 // positioning (seeking — not holding — a Master's) in every language.
 const META = {
   en: {
-    title: "Mohammad Esmail — Embedded AI & IoT Engineer | Prospective Master's Researcher",
-    desc: "Embedded AI & IoT engineer with 20+ years in firmware, embedded systems and IoT, seeking a Master's research opportunity in Federated Learning, TinyML and Edge AI.",
+    title: 'Mohammad Esmail — Embedded AI & IoT Engineer',
+    desc: "Embedded AI & IoT engineer with 20+ years' experience, seeking a Master's in Federated Learning, TinyML & Edge AI. Based in Selangor, Malaysia.",
     locale: 'en_US',
   },
   ar: {
-    title: 'محمد إسماعيل — مهندس ذكاء اصطناعي مُدمَج وإنترنت الأشياء | باحث ماجستير مُحتمَل',
-    desc: 'مهندس ذكاء اصطناعي مُدمَج وإنترنت الأشياء بخبرة تتجاوز 20 عامًا، يسعى للحصول على فرصة بحثية لدرجة الماجستير في التعلّم الموحّد (Federated Learning) وTinyML والذكاء الاصطناعي على الحافة.',
+    title: 'محمد إسماعيل — مهندس ذكاء اصطناعي مُدمَج وإنترنت الأشياء',
+    desc: 'مهندس ذكاء اصطناعي مُدمَج وإنترنت الأشياء بخبرة +20 عامًا، يسعى لماجستير في التعلّم الموحّد وTinyML والذكاء على الحافة. مقيم في سيلانجور، ماليزيا.',
     locale: 'ar_AR',
   },
   pt: {
-    title: 'Mohammad Esmail — Engenheiro de IA Embarcada e IoT | Futuro Pesquisador de Mestrado',
-    desc: 'Engenheiro de IA embarcada e IoT com mais de 20 anos de experiência, em busca de uma oportunidade de pesquisa de mestrado em Aprendizado Federado, TinyML e IA de Borda.',
+    title: 'Mohammad Esmail — Engenheiro de IA Embarcada e IoT',
+    desc: 'Engenheiro de IA embarcada e IoT com mais de 20 anos de experiência, em busca de mestrado em Aprendizado Federado, TinyML e IA de Borda. Em Selangor, Malásia.',
     locale: 'pt_BR',
   },
 };
