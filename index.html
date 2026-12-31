@@ -10,8 +10,8 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0b1220" />
 
-    <title>Mohammad Esmail — Embedded AI & IoT Engineer | Prospective Master's Researcher</title>
-    <meta name="description" content="Embedded AI & IoT engineer with 20+ years in firmware, embedded systems and IoT, now seeking a Master's research opportunity in Federated Learning, TinyML and Edge AI — privacy-preserving, on-device intelligence for resource-constrained devices. Based in Selangor, Malaysia." />
+    <title>Mohammad Esmail — Embedded AI & IoT Engineer</title>
+    <meta name="description" content="Embedded AI & IoT engineer with 20+ years' experience, seeking a Master's in Federated Learning, TinyML & Edge AI. Based in Selangor, Malaysia." />
     <meta name="author" content="Mohammad Esmail" />
     <meta name="keywords" content="Mohammad Esmail, Embedded AI Engineer, IoT Engineer, Prospective Master's Researcher, Federated Learning, TinyML, Edge AI, Anomaly Detection, Smart Buildings, Embedded Systems, Firmware, STM32, ESP32, Machine Learning, Malaysia, Master's research" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -117,7 +117,13 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static fallback for non-JS crawlers; React replaces it on mount. -->
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;font-family:Georgia,'Times New Roman',serif;color:#16233b;background:#f7f8fb">
+        <h1 style="font-size:2.1rem;line-height:1.15;margin:0 0 .85rem;font-weight:700">Mohammad Esmail — Embedded AI &amp; IoT Engineer</h1>
+        <p style="font-size:1.05rem;line-height:1.6;max-width:42rem;margin:0;color:#52627b">Prospective Master's researcher in Federated Learning, TinyML and Edge AI — privacy-preserving, on-device intelligence. 20+ years in embedded systems and IoT. Based in Selangor, Malaysia.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
