@@ -69,8 +69,9 @@ export const SEED = {
 
   Stat: [
     { value: '20+', label_en: 'Years in engineering', label_ar: 'عاماً في الهندسة', label_pt: 'Anos em engenharia', order: 0 },
-    { value: '3', label_en: 'Research projects', label_ar: 'مشاريع بحثية', label_pt: 'Projetos de pesquisa', order: 1 },
-    { value: '5', label_en: 'Proposed research questions', label_ar: 'أسئلة بحثية مقترحة', label_pt: 'Questões de pesquisa propostas', order: 2 },
+    { value: '10+', label_en: 'In embedded systems', label_ar: 'في الأنظمة المدمجة', label_pt: 'Em sistemas embarcados', order: 1 },
+    { value: '3', label_en: 'Research projects', label_ar: 'مشاريع بحثية', label_pt: 'Projetos de pesquisa', order: 2 },
+    { value: '5', label_en: 'Proposed research questions', label_ar: 'أسئلة بحثية مقترحة', label_pt: 'Questões de pesquisa propostas', order: 3 },
   ],
 
   ExpertiseGroup: expertise.map((g, i) => ({

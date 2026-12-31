@@ -24,7 +24,7 @@ export const ui = {
     },
     hero: {
       tagline: "Embedded AI & IoT Engineer · Prospective Master's Researcher",
-      subline: "Over 20 years in software engineering, embedded systems, IoT and system integration. My research interests focus on Federated Learning, TinyML and Edge AI — privacy-preserving intelligence for resource-constrained IoT devices.",
+      subline: "20+ years in software engineering — 10+ in embedded systems, IoT and system integration. My research interests focus on Federated Learning, TinyML and Edge AI — privacy-preserving intelligence for resource-constrained IoT devices.",
       available: "Seeking a Master's research opportunity",
       ctaResearch: "View research",
       ctaContact: "Contact me",
@@ -32,6 +32,7 @@ export const ui = {
       ctaCV: "Download academic CV",
       stats: [
         { value: "20+", label: "Years in engineering" },
+        { value: "10+", label: "In embedded systems" },
         { value: "Edge AI", label: "Research focus" },
         { value: "MSc", label: "Research applicant" }
       ]
@@ -120,7 +121,7 @@ export const ui = {
     },
     hero: {
       tagline: "مهندس ذكاء اصطناعي مدمج وإنترنت الأشياء · باحث ماجستير مُرتقَب",
-      subline: "أكثر من 20 عاماً في هندسة البرمجيات والأنظمة المدمجة وإنترنت الأشياء وتكامل الأنظمة. تتركّز اهتماماتي البحثية في التعلّم الفيدرالي و TinyML وذكاء الحافة — ذكاء يصون الخصوصية للأجهزة المحدودة الموارد.",
+      subline: "20+ عام في هندسة البرمجيات — 10+ في الأنظمة المدمجة وإنترنت الأشياء وتكامل الأنظمة. تتركّز اهتماماتي البحثية في التعلّم الفيدرالي و TinyML وذكاء الحافة — ذكاء يصون الخصوصية للأجهزة المحدودة الموارد.",
       available: "أبحث عن فرصة بحثية لدرجة الماجستير",
       ctaResearch: "عرض البحث",
       ctaContact: "تواصل معي",
@@ -128,6 +129,7 @@ export const ui = {
       ctaCV: "تحميل السيرة الأكاديمية",
       stats: [
         { value: "+20", label: "عاماً في الهندسة" },
+        { value: "+10", label: "في الأنظمة المدمجة" },
         { value: "ذكاء الحافة", label: "محور البحث" },
         { value: "ماجستير", label: "متقدّم للبحث" }
       ]
@@ -216,7 +218,7 @@ export const ui = {
     },
     hero: {
       tagline: "Engenheiro de IA Embarcada e IoT · Futuro Pesquisador de Mestrado",
-      subline: "Mais de 20 anos em engenharia de software, sistemas embarcados, IoT e integração de sistemas. Meus interesses de pesquisa concentram-se em Aprendizado Federado, TinyML e IA de Borda — inteligência que preserva a privacidade em dispositivos IoT com recursos limitados.",
+      subline: "20+ anos em engenharia de software — 10+ em sistemas embarcados, IoT e integração de sistemas. Meus interesses de pesquisa concentram-se em Aprendizado Federado, TinyML e IA de Borda — inteligência que preserva a privacidade em dispositivos IoT com recursos limitados.",
       available: "Em busca de uma oportunidade de pesquisa de mestrado",
       ctaResearch: "Ver pesquisa",
       ctaContact: "Entre em contato",
@@ -224,6 +226,7 @@ export const ui = {
       ctaCV: "Baixar CV acadêmico",
       stats: [
         { value: "20+", label: "Anos em engenharia" },
+        { value: "10+", label: "Em sistemas embarcados" },
         { value: "IA de Borda", label: "Foco de pesquisa" },
         { value: "Mestrado", label: "Candidato à pesquisa" }
       ]
