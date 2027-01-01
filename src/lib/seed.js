@@ -62,7 +62,7 @@ export const SEED = {
     message_en: ui.en.contact.subtitle,
     message_ar: ui.ar.contact.subtitle,
     message_pt: ui.pt.contact.subtitle,
-    email: 'moh.esmail@gmail.com',
+    email: 'eng.mohesmail@gmail.com',
     linkedin: channel('linkedin'),
     github: channel('github'),
   },

@@ -597,7 +597,7 @@ export const experience = [
     role_pt: "Consultor de Software",
     company: "Nova Founders Capital (Fintech)",
     location: "Kuala Lumpur, Malaysia",
-    period: "Nov 2012 – Sep 2014",
+    period: "Jun 2013 – Sep 2014",
     points_en: [
       "Built fintech platforms with PHP, Node.js and AngularJS."
     ],
@@ -742,7 +742,7 @@ export const languages = [
 ];
 
 export const contactChannels = [
-  { type: "email", label_en: "Email", label_ar: "البريد", label_pt: "E-mail", value: "moh.esmail@gmail.com", href: "mailto:moh.esmail@gmail.com" },
+  { type: "email", label_en: "Email", label_ar: "البريد", label_pt: "E-mail", value: "eng.mohesmail@gmail.com", href: "mailto:eng.mohesmail@gmail.com" },
   { type: "linkedin", label_en: "LinkedIn", label_ar: "لينكدإن", label_pt: "LinkedIn", value: "in/mohammad-esmail", href: "https://www.linkedin.com/in/mohammad-esmail/" },
   { type: "github", label_en: "GitHub", label_ar: "غيت هب", label_pt: "GitHub", value: "github.com/mesmail", href: "https://github.com/mesmail/" }
 ];
