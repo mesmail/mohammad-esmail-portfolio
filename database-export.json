@@ -1,0 +1,784 @@
+{
+  "app": "Mohammad Esmail Portfolio",
+  "exported_at": "2026-12-30T12:07:48.062Z",
+  "counts": {
+    "SiteSettings": 1,
+    "Profile": 1,
+    "Contact": 1,
+    "Stat": 3,
+    "ExpertiseGroup": 7,
+    "Research": 1,
+    "Experience": 7,
+    "Project": 3,
+    "Education": 2,
+    "Certification": 7,
+    "User": 1
+  },
+  "tables": {
+    "SiteSettings": [
+      {
+        "siteTitle_en": "Mohammad Esmail",
+        "siteTitle_ar": "محمد إسماعيل",
+        "metaDescription_en": "20+ years building and optimizing software, firmware, and IoT systems — now researching privacy-preserving, on-device AI (Federated Learning & TinyML).",
+        "metaDescription_ar": "أكثر من 20 عاماً في بناء وتحسين البرمجيات والأنظمة المدمجة وإنترنت الأشياء — والآن أبحث في ذكاء اصطناعي يصون الخصوصية على الجهاز (التعلّم الفيدرالي و TinyML).",
+        "defaultLanguage": "en",
+        "activeTheme": "ivory",
+        "id": "6a5f7b3e22ac09e5d27c5259",
+        "created_date": "2026-07-21T13:59:26.039000",
+        "updated_date": "2026-07-23T12:19:31.437000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Profile": [
+      {
+        "tagline_en": "Senior Software & AI Engineer — Embedded Systems, IoT & Edge Intelligence",
+        "fullName_en": "Mohammad Esmail",
+        "yearsExperience": "20+",
+        "aboutText_ar": "مهندس برمجيات وذكاء اصطناعي أول، بخبرة تتجاوز 20 عاماً عبر تطوير كامل تقني — من البرمجيات الثابتة منخفضة المستوى على المتحكمات الدقيقة إلى الأنظمة المؤسسية ومنصات السحابة. قدت فرقاً متعددة التخصّصات، وحسّنت أنظمة حرجة الأداء، وحقّقت نتائج ملموسة في قطاعات الصناعة والطاقة المتجددة والتقنية المالية والتأمين.\n\nاليوم يتّجه تركيزي نحو البحث: أدرس الماجستير في الذكاء الاصطناعي، وأعمل على ذكاء الحافة و TinyML والتعلّم الفيدرالي — بناء ذكاء يعمل مباشرةً على الأجهزة المحدودة الموارد مع صون خصوصية البيانات. أجمع بين ثلاثة عوالم يفصلها معظم الناس: عمق هندسي حقيقي، وبحث تطبيقي في الذكاء الاصطناعي، وحسّ تجاري لمنتجات تصل إلى الدخل.",
+        "location_ar": "سري كمبانجان، سلاغور، ماليزيا",
+        "statusLabel_en": "Available for opportunities",
+        "cvUrl": null,
+        "subline_en": "20+ years building and optimizing software, firmware, and IoT systems — now researching privacy-preserving, on-device AI (Federated Learning & TinyML).",
+        "aboutText_en": "I'm a senior software and AI engineer with over 20 years of experience across the full stack — from low-level firmware on microcontrollers to enterprise systems and cloud platforms. I've led cross-functional teams, optimised performance-critical systems, and delivered measurable results in industrial, renewable-energy, fintech, and insurance domains.\n\nToday my focus is shifting toward research: I'm pursuing a Master's in Artificial Intelligence and working on Edge AI, TinyML, and Federated Learning — building intelligence that runs directly on constrained devices while keeping data private. I bridge three worlds most people keep separate: real engineering depth, applied AI research, and a commercial instinct for products that reach revenue.",
+        "location_en": "Seri Kembangan, Selangor, Malaysia",
+        "availabilityOn": true,
+        "tagline_ar": "مهندس برمجيات وذكاء اصطناعي أول — أنظمة مدمجة، إنترنت الأشياء، وذكاء الحافة",
+        "statusLabel_ar": "متاح للفرص",
+        "profileImageUrl": "https://base44.app/api/apps/6a5f6b524c2487eccb7a01c8/files/mp/public/6a5f6b524c2487eccb7a01c8/dd133d76a_WhatsAppImage2026-07-23at201019.jpeg",
+        "fullName_ar": "محمد إسماعيل",
+        "subline_ar": "أكثر من 20 عاماً في بناء وتحسين البرمجيات والأنظمة المدمجة وإنترنت الأشياء — والآن أبحث في ذكاء اصطناعي يصون الخصوصية على الجهاز (التعلّم الفيدرالي و TinyML).",
+        "id": "6a60b6225b2e5f33f15d08fb",
+        "created_date": "2026-07-22T12:22:58.252000",
+        "updated_date": "2026-10-06T22:01:11.015000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Contact": [
+      {
+        "message_ar": "منفتح على وظائف هندسية، وتعاون بحثي، ومشاريع مستقلة / SaaS.",
+        "whatsapp": "601165052660",
+        "github": "https://github.com/mesmail/",
+        "heading_en": "Let's build something worth deploying.",
+        "message_en": "Open to engineering roles, research collaboration, and freelance / SaaS projects.",
+        "linkedin": "https://www.linkedin.com/in/mohammad-esmail/",
+        "heading_ar": "لنبنِ شيئاً يستحق الإطلاق.",
+        "email": "eng.mohesmail@gmail.com",
+        "id": "6a61f07ade979bcdd9488ec3",
+        "created_date": "2026-07-23T10:44:10.390000",
+        "updated_date": "2026-07-23T10:44:10.390000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Stat": [
+      {
+        "label_en": "in AI (in progress)",
+        "label_ar": "في الذكاء الاصطناعي (قيد التقدم)",
+        "value": "MSc",
+        "order": 2,
+        "id": "6a61f07ba4125b3e2d901a35",
+        "created_date": "2026-07-23T10:44:11.616000",
+        "updated_date": "2026-07-23T10:44:11.616000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "label_en": "Senior roles",
+        "label_ar": "أدوار قيادية",
+        "value": "6+",
+        "order": 1,
+        "id": "6a61f07ba4125b3e2d901a34",
+        "created_date": "2026-07-23T10:44:11.616000",
+        "updated_date": "2026-07-23T10:44:11.616000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "label_en": "Years experience",
+        "label_ar": "عام خبرة",
+        "value": "20+",
+        "order": 0,
+        "id": "6a61f07ba4125b3e2d901a33",
+        "created_date": "2026-07-23T10:44:11.616000",
+        "updated_date": "2026-07-23T10:44:11.616000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "ExpertiseGroup": [
+      {
+        "skills": [],
+        "skills_en": [
+          "SQL Server",
+          "PostgreSQL",
+          "MongoDB",
+          "MySQL",
+          "Linux",
+          "Git",
+          "CI/CD",
+          "Docker",
+          "Kubernetes",
+          "Terraform",
+          "AWS"
+        ],
+        "skills_ar": [
+          "SQL Server",
+          "PostgreSQL",
+          "MongoDB",
+          "MySQL",
+          "Linux",
+          "Git",
+          "CI/CD",
+          "Docker",
+          "Kubernetes",
+          "Terraform",
+          "AWS"
+        ],
+        "groupTitle_en": "Data & Cloud / DevOps",
+        "groupTitle_ar": "البيانات والسحابة و DevOps",
+        "order": 4,
+        "id": "6a61f07cdf3695f921b2100a",
+        "created_date": "2026-07-23T10:44:12.024000",
+        "updated_date": "2026-07-23T10:44:12.024000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "skills": [],
+        "skills_en": [
+          "Python",
+          "Django / Django REST",
+          "C#",
+          "ASP.NET MVC",
+          "Node.js",
+          "ReactJS",
+          "AngularJS",
+          "PHP"
+        ],
+        "skills_ar": [
+          "Python",
+          "Django / Django REST",
+          "C#",
+          "ASP.NET MVC",
+          "Node.js",
+          "ReactJS",
+          "AngularJS",
+          "PHP"
+        ],
+        "groupTitle_en": "Full-Stack & Backend",
+        "groupTitle_ar": "تطوير الويب والخوادم",
+        "order": 3,
+        "id": "6a61f07cdf3695f921b21009",
+        "created_date": "2026-07-23T10:44:12.024000",
+        "updated_date": "2026-07-23T10:44:12.024000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "skills": [],
+        "skills_en": [
+          "MQTT",
+          "MQTT over TLS",
+          "Modbus",
+          "CAN bus",
+          "UART",
+          "SPI",
+          "I2C",
+          "LoRaWAN",
+          "AWS IoT",
+          "RESTful APIs"
+        ],
+        "skills_ar": [
+          "MQTT",
+          "MQTT over TLS",
+          "Modbus",
+          "CAN bus",
+          "UART",
+          "SPI",
+          "I2C",
+          "LoRaWAN",
+          "AWS IoT",
+          "RESTful APIs"
+        ],
+        "groupTitle_en": "IoT & Protocols",
+        "groupTitle_ar": "إنترنت الأشياء والبروتوكولات",
+        "order": 2,
+        "id": "6a61f07cdf3695f921b21008",
+        "created_date": "2026-07-23T10:44:12.024000",
+        "updated_date": "2026-07-23T10:44:12.024000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "skills": [],
+        "skills_en": [
+          "C",
+          "C++",
+          "FreeRTOS",
+          "Zephyr",
+          "STM32",
+          "ESP32",
+          "Nordic",
+          "Low-level driver development",
+          "Board bring-up",
+          "Memory management",
+          "Real-time systems"
+        ],
+        "skills_ar": [
+          "C",
+          "C++",
+          "FreeRTOS",
+          "Zephyr",
+          "STM32",
+          "ESP32",
+          "Nordic",
+          "Low-level driver development",
+          "Board bring-up",
+          "Memory management",
+          "Real-time systems"
+        ],
+        "groupTitle_en": "Embedded & Firmware",
+        "groupTitle_ar": "الأنظمة المدمجة والبرمجيات الثابتة",
+        "order": 1,
+        "id": "6a61f07cdf3695f921b21007",
+        "created_date": "2026-07-23T10:44:12.024000",
+        "updated_date": "2026-07-23T10:44:12.024000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "skills": [],
+        "skills_en": [
+          "Edge AI",
+          "TinyML",
+          "Federated Learning",
+          "Distributed Intelligence",
+          "Privacy-Preserving ML",
+          "Machine Learning (Python)",
+          "Feature Selection",
+          "Intrusion Detection"
+        ],
+        "skills_ar": [
+          "Edge AI",
+          "TinyML",
+          "Federated Learning",
+          "Distributed Intelligence",
+          "Privacy-Preserving ML",
+          "Machine Learning (Python)",
+          "Feature Selection",
+          "Intrusion Detection"
+        ],
+        "groupTitle_en": "AI & Edge Intelligence",
+        "groupTitle_ar": "الذكاء الاصطناعي وذكاء الحافة",
+        "order": 0,
+        "id": "6a61f07cdf3695f921b21006",
+        "created_date": "2026-07-23T10:44:12.024000",
+        "updated_date": "2026-07-23T10:44:12.024000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "skills": [
+          "Embedded C/C++",
+          "RTOS",
+          "Firmware Development",
+          "IoT Systems",
+          "Real-Time Systems",
+          "C#",
+          ".Net",
+          ".Net Core",
+          "Java"
+        ],
+        "skills_en": [
+          "Embedded C/C++",
+          "RTOS",
+          "Firmware Development",
+          "IoT Systems",
+          "Real-Time Systems",
+          "C#",
+          ".Net",
+          ".Net Core",
+          "Java"
+        ],
+        "skills_ar": [
+          "تطوير البرامج الثابتة",
+          "جافا",
+          "سي شارب",
+          "دوت نت",
+          "دوت نت كور",
+          "أنظمة الوقت الحقيقي",
+          "لغة C/C++ المضمنة",
+          "نظام تشغيل في الوقت الحقيقي",
+          "أنظمة إنترنت الأشياء"
+        ],
+        "groupTitle_en": "Core",
+        "groupTitle_ar": "الاساس ",
+        "order": 1,
+        "id": "6a60c444df8bd11f5e5dde3d",
+        "created_date": "2026-07-22T13:23:16.999000",
+        "updated_date": "2026-07-22T13:48:04.770000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "skills": [
+          "Team Leadership",
+          "Mentoring",
+          "Cross-Functional",
+          "Collaboration",
+          "Agile Methodologies"
+        ],
+        "skills_en": [
+          "Team Leadership",
+          "Mentoring",
+          "Cross-Functional",
+          "Collaboration",
+          "Agile Methodologies"
+        ],
+        "skills_ar": [
+          "منهجيات أجايل",
+          "التوجيه والإرشاد",
+          "متعدد الوظائف",
+          "تعاون",
+          "قيادة الفريق"
+        ],
+        "groupTitle_en": "Soft Skills",
+        "groupTitle_ar": "المهارات الشخصية",
+        "order": 0,
+        "id": "6a60b76bd8451e269d6198a6",
+        "created_date": "2026-07-22T12:28:27.772000",
+        "updated_date": "2026-07-22T13:43:53.027000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Research": [
+      {
+        "title_en": "Federated MCU-Based Edge AI Framework for Secure and Low-Latency Smart Home and Building Anomaly Detection",
+        "title_ar": "إطار ذكاء حافة فيدرالي قائم على المتحكمات الدقيقة لكشف الشذوذ الآمن ومنخفض الكمون في المنازل والمباني الذكية",
+        "description_en": "Combining TinyML, Federated Learning, MQTT over TLS, and ESP32 microcontrollers for privacy-preserving distributed intelligence, with a full methodology, system architecture, implementation plan, and evaluation framework.",
+        "description_ar": "يجمع بين TinyML والتعلّم الفيدرالي و MQTT عبر TLS ومتحكمات ESP32 لذكاء موزع يصون الخصوصية، مع منهجية كاملة ومعمارية نظام وخطة تنفيذ وإطار تقييم.",
+        "tags": [
+          "Edge AI",
+          "TinyML",
+          "Federated Learning",
+          "Embedded AI Systems",
+          "Intelligent IoT",
+          "Smart Buildings",
+          "Privacy-Preserving AI",
+          "Distributed Intelligence"
+        ],
+        "order": 0,
+        "id": "6a61f07c93e339d3c40287ad",
+        "created_date": "2026-07-23T10:44:12.491000",
+        "updated_date": "2026-07-23T10:44:12.491000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Experience": [
+      {
+        "bullets_en": [
+          "Deliver embedded systems, IoT, and full-stack consulting engagements for SME and enterprise clients, covering firmware development, system integration, and cloud connectivity.",
+          "Architected and built a scalable e-commerce backend (Django REST, React, PostgreSQL, Docker) with integrated payments and order management, enabling SMEs to digitise sales operations.",
+          "Developed AI-based intrusion detection models for smart grid and IoT infrastructure, improving early threat detection in resource-constrained environments.",
+          "Advise clients on legacy system modernisation, including migration paths from VB6 and on-premise architectures to modern cloud-integrated platforms."
+        ],
+        "role_en": "Founder & Principal Consultant",
+        "sector_en": "Software & Embedded Systems Consultancy",
+        "endDate": "",
+        "company_ar": "NGISST",
+        "bullets_ar": [
+          "تقديم استشارات في الأنظمة المدمجة وإنترنت الأشياء وتطوير الويب للشركات الصغيرة والمتوسطة والشركات الكبرى، تشمل تطوير البرمجيات الثابتة ودمج الأنظمة والاتصال السحابي.",
+          "تصميم وبناء خادم خلفي للتجارة الإلكترونية قابل للتوسع (Django REST، React، PostgreSQL، Docker) مع مدفوعات مدمجة وإدارة طلبات، لتمكين الشركات من رقمنة عمليات المبيعات.",
+          "تطوير نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وبنية إنترنت الأشياء، لتحسين الكشف المبكر عن التهديدات في البيئات محدودة الموارد.",
+          "تقديم المشورة للعملاء حول تحديث الأنظمة القديمة، بما في ذلك مسارات الترحيل من VB6 والبنى المحلية إلى منصات سحابية حديثة."
+        ],
+        "role_ar": "المؤسس والمستشار الرئيسي",
+        "sector_ar": "استشارات البرمجيات والأنظمة المدمجة",
+        "location_ar": "سلاغور، ماليزيا",
+        "company_en": "NGISST",
+        "current": true,
+        "location_en": "Selangor, Malaysia",
+        "startDate": "Jul 2025",
+        "order": 0,
+        "id": "6ac56fa598f7edf80074e4f7",
+        "created_date": "2026-10-06T22:01:09.769000",
+        "updated_date": "2026-10-06T22:01:09.769000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "bullets_en": [
+          "Built fintech platforms (PHP, Node.js, AngularJS), improving release cycles ~40%; created reusable libraries reducing effort ~20%."
+        ],
+        "role_en": "Software Consultant",
+        "sector_en": "",
+        "endDate": "Sep 2014",
+        "company_ar": "Nova Founders Capital (Fintech)",
+        "bullets_ar": [
+          "بناء منصات تقنية مالية (PHP، Node.js، AngularJS)، مع تحسين دورات الإصدار بنحو 40%؛ وإنشاء مكتبات قابلة لإعادة الاستخدام قلّلت الجهد بنحو 20%."
+        ],
+        "role_ar": "مستشار برمجيات",
+        "sector_ar": "",
+        "location_ar": "Kuala Lumpur, Malaysia",
+        "company_en": "Nova Founders Capital (Fintech)",
+        "current": false,
+        "location_en": "Kuala Lumpur, Malaysia",
+        "startDate": "Jun 2013",
+        "order": 6,
+        "id": "6a61f07cf6e953afb4b514e7",
+        "created_date": "2026-07-23T10:44:12.963000",
+        "updated_date": "2026-10-06T22:01:10.816000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "bullets_en": [
+          "Led migration from legacy VB6 desktop apps to cross-platform mobile applications.",
+          "Improved query performance ~35% through optimized database structures. (VB6, C++, C#, Xamarin, ASP.NET MVC, SQL Server, AWS)"
+        ],
+        "role_en": "Senior Software Engineer",
+        "sector_en": "",
+        "endDate": "Sep 2016",
+        "company_ar": "InfoConnect Sdn Bhd (Insurance)",
+        "bullets_ar": [
+          "قيادة الترحيل من تطبيقات سطح المكتب القديمة VB6 إلى تطبيقات جوال متعددة المنصات.",
+          "تحسين أداء الاستعلامات بنحو 35% عبر هياكل قواعد بيانات مُحسّنة. (VB6، C++، C#، Xamarin، ASP.NET MVC، SQL Server، AWS)"
+        ],
+        "role_ar": "مهندس برمجيات أول",
+        "sector_ar": "",
+        "location_ar": "Selangor, Malaysia",
+        "company_en": "InfoConnect Sdn Bhd (Insurance)",
+        "current": false,
+        "location_en": "Selangor, Malaysia",
+        "startDate": "Oct 2014",
+        "order": 5,
+        "id": "6a61f07cf6e953afb4b514e6",
+        "created_date": "2026-07-23T10:44:12.963000",
+        "updated_date": "2026-10-06T22:01:10.816000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "bullets_en": [
+          "Managed a cross-functional team of 6–10 delivering enterprise ASP.NET and AngularJS apps.",
+          "Improved database performance ~25% via query optimization and indexing; reduced feature delivery time ~30%."
+        ],
+        "role_en": "Development Team Lead",
+        "sector_en": "",
+        "endDate": "Jun 2017",
+        "company_ar": "Syntronic (Engineering Design)",
+        "bullets_ar": [
+          "إدارة فريق متعدد التخصّصات من 6 إلى 10 أعضاء لتسليم تطبيقات ASP.NET و AngularJS مؤسسية.",
+          "تحسين أداء قاعدة البيانات بنحو 25% عبر تحسين الاستعلامات والفهرسة؛ وتقليل زمن تسليم الميزات بنحو 30%."
+        ],
+        "role_ar": "قائد فريق التطوير",
+        "sector_ar": "",
+        "location_ar": "Penang, Malaysia",
+        "company_en": "Syntronic (Engineering Design)",
+        "current": false,
+        "location_en": "Penang, Malaysia",
+        "startDate": "Oct 2016",
+        "order": 4,
+        "id": "6a61f07cf6e953afb4b514e5",
+        "created_date": "2026-07-23T10:44:12.963000",
+        "updated_date": "2026-10-06T22:01:10.816000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "bullets_en": [
+          "Directed development of an enterprise-grade ERP (finance, HR, inventory, operations), improving scalability and automating core workflows.",
+          "Led a five-member team through the full SDLC with Agile and CI/CD, cutting delivery time by ~25%. (Java, Python, Go, Docker, Kubernetes, Terraform, AWS)"
+        ],
+        "role_en": "Principal Software Engineer",
+        "sector_en": "",
+        "endDate": "Oct 2018",
+        "company_ar": "NGIS",
+        "bullets_ar": [
+          "قيادة تطوير نظام تخطيط موارد مؤسسي (مالية، موارد بشرية، مخزون، عمليات)، مع تحسين القابلية للتوسع وأتمتة سير العمل الأساسي.",
+          "قيادة فريق من خمسة أعضاء عبر دورة حياة التطوير الكاملة بمنهجية Agile و CI/CD، مما خفّض زمن التسليم بنحو 25%. (Java، Python، Go، Docker، Kubernetes، Terraform، AWS)"
+        ],
+        "role_ar": "مهندس برمجيات رئيسي",
+        "sector_ar": "",
+        "location_ar": "Remote (Saudi Arabia)",
+        "company_en": "NGIS",
+        "current": false,
+        "location_en": "Remote (Saudi Arabia)",
+        "startDate": "Jul 2017",
+        "order": 3,
+        "id": "6a61f07cf6e953afb4b514e4",
+        "created_date": "2026-07-23T10:44:12.963000",
+        "updated_date": "2026-10-06T22:01:10.816000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "bullets_en": [
+          "Optimized performance-critical systems, achieving ~40% latency reduction via efficient algorithms and memory management.",
+          "Implemented embedded software in C/C++ with a focus on reliability and real-time behavior.",
+          "Mentored a team of four in clean code, system design, and debugging; built end-to-end links from embedded modules to cloud dashboards (ASP.NET, React, C#)."
+        ],
+        "role_en": "Senior Software Development Engineer",
+        "sector_en": "",
+        "endDate": "Mar 2023",
+        "company_ar": "Suria Beam",
+        "bullets_ar": [
+          "تحسين أنظمة حرجة الأداء، مع تخفيض زمن الاستجابة بنحو 40% عبر خوارزميات كفؤة وإدارة ذاكرة.",
+          "تنفيذ برمجيات مدمجة بلغة C/C++ مع التركيز على الموثوقية والسلوك في الزمن الحقيقي.",
+          "إرشاد فريق من أربعة أشخاص في الكود النظيف وتصميم الأنظمة وتنقيح الأخطاء؛ وبناء روابط شاملة من الوحدات المدمجة إلى لوحات السحابة (ASP.NET، React، C#)."
+        ],
+        "role_ar": "مهندس تطوير برمجيات أول",
+        "sector_ar": "",
+        "location_ar": "Kuala Lumpur, Malaysia",
+        "company_en": "Suria Beam",
+        "current": false,
+        "location_en": "Kuala Lumpur, Malaysia",
+        "startDate": "Oct 2018",
+        "order": 2,
+        "id": "6a61f07cf6e953afb4b514e3",
+        "created_date": "2026-07-23T10:44:12.963000",
+        "updated_date": "2026-10-06T22:01:10.619000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "bullets_en": [
+          "Designed and optimized embedded firmware for renewable-energy systems, improving energy efficiency by ~15% on STM32 and ESP32 families.",
+          "Built diagnostic/monitoring tools in C/C++ that cut system downtime by ~30% (UART, SPI, I2C).",
+          "Enhanced IoT communication (MQTT, Modbus, CAN bus) for reliable distributed data transmission.",
+          "Integrated embedded systems with cloud via secure RESTful and MQTT APIs; performed board bring-up and low-level driver development."
+        ],
+        "role_en": "Senior Embedded Software Engineer",
+        "sector_en": "",
+        "endDate": "Jul 2025",
+        "company_ar": "ELQUATOR Holding Berhad (Renewable Energy)",
+        "bullets_ar": [
+          "تصميم وتحسين البرمجيات الثابتة المدمجة لأنظمة الطاقة المتجددة، مع تحسين كفاءة الطاقة بنحو 15% على عائلات STM32 و ESP32.",
+          "بناء أدوات تشخيص ومراقبة بلغة C/C++ قلّلت وقت تعطل النظام بنحو 30% (UART، SPI، I2C).",
+          "تحسين اتصالات إنترنت الأشياء (MQTT، Modbus، CAN bus) لنقل بيانات موزّع موثوق.",
+          "دمج الأنظمة المدمجة مع السحابة عبر واجهات RESTful و MQTT آمنة؛ وإجراء تشغيل اللوحات وتطوير المُشغّلات منخفضة المستوى."
+        ],
+        "role_ar": "مهندس برمجيات مدمجة أول",
+        "sector_ar": "",
+        "location_ar": "Semenyih, Selangor, Malaysia",
+        "company_en": "ELQUATOR Holding Berhad (Renewable Energy)",
+        "current": false,
+        "location_en": "Semenyih, Selangor, Malaysia",
+        "startDate": "Jan 2023",
+        "order": 1,
+        "id": "6a61f07cf6e953afb4b514e2",
+        "created_date": "2026-07-23T10:44:12.963000",
+        "updated_date": "2026-10-06T22:01:10.021000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Project": [
+      {
+        "subtitle_ar": "مطوّر ويب شامل",
+        "techTags": [
+          "Django REST",
+          "React",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "period": "2023 – 2025",
+        "name_ar": "E-commerce API",
+        "description_en": "Scalable e-commerce backend with integrated payments and order management, helping SMEs digitize sales operations.",
+        "link": "",
+        "subtitle_en": "Full-Stack Developer",
+        "name_en": "E-commerce API",
+        "description_ar": "خادم خلفي للتجارة الإلكترونية قابل للتوسع مع مدفوعات مدمجة وإدارة طلبات، يساعد الشركات الصغيرة على رقمنة عمليات المبيعات.",
+        "order": 2,
+        "id": "6a61f07d8a6ce2ea2ec43e3d",
+        "created_date": "2026-07-23T10:44:13.380000",
+        "updated_date": "2026-07-23T10:44:13.380000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "subtitle_ar": "المدير التقني ومهندس النظام",
+        "techTags": [
+          "Django",
+          "React",
+          "AWS",
+          "Stripe",
+          "Celery"
+        ],
+        "period": "2023 – 2024",
+        "name_ar": "Betmoon — Smart Business Platform",
+        "description_en": "Cloud SaaS platform integrating payments, invoicing, and automation to streamline operations for small businesses.",
+        "link": "",
+        "subtitle_en": "CTO & System Architect",
+        "name_en": "Betmoon — Smart Business Platform",
+        "description_ar": "منصة SaaS سحابية تدمج المدفوعات والفوترة والأتمتة لتبسيط عمليات الشركات الصغيرة.",
+        "order": 1,
+        "id": "6a61f07d8a6ce2ea2ec43e3c",
+        "created_date": "2026-07-23T10:44:13.380000",
+        "updated_date": "2026-07-23T10:44:13.380000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "subtitle_ar": "باحث ومهندس ذكاء اصطناعي",
+        "techTags": [
+          "Python",
+          "ML",
+          "Feature Selection",
+          "Cybersecurity"
+        ],
+        "period": "2024 – Present",
+        "name_ar": "Smart Grid Cybersecurity",
+        "description_en": "AI-based intrusion-detection models for smart grids and IoT systems to improve early threat detection and infrastructure resilience.",
+        "link": "",
+        "subtitle_en": "Researcher & AI Engineer",
+        "name_en": "Smart Grid Cybersecurity",
+        "description_ar": "نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وأنظمة إنترنت الأشياء لتحسين الكشف المبكر عن التهديدات ومرونة البنية التحتية.",
+        "order": 0,
+        "id": "6a61f07d8a6ce2ea2ec43e3b",
+        "created_date": "2026-07-23T10:44:13.380000",
+        "updated_date": "2026-07-23T10:44:13.380000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Education": [
+      {
+        "period": "2000 – 2002",
+        "institution_ar": "City & Guilds (London Institute)",
+        "degree_en": "Advanced Technician Diploma, Information Processing",
+        "note_ar": "",
+        "institution_en": "City & Guilds (London Institute)",
+        "degree_ar": "دبلوم تقني متقدم، معالجة المعلومات",
+        "note_en": "",
+        "order": 1,
+        "id": "6a61f07d2bf3bf3c7caefa62",
+        "created_date": "2026-07-23T10:44:13.779000",
+        "updated_date": "2026-07-23T10:44:13.779000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "period": "2008 – 2011",
+        "institution_ar": "University of Sunderland, UK",
+        "degree_en": "BSc, Computer Systems Engineering",
+        "note_ar": "دُرِست وقُيِّمت باللغة الإنجليزية، مركز مأمون الدولي، دمشق.",
+        "institution_en": "University of Sunderland, UK",
+        "degree_ar": "بكالوريوس، هندسة أنظمة الحاسوب",
+        "note_en": "Studied and assessed in English, Mamoun International Center, Damascus.",
+        "order": 0,
+        "id": "6a61f07d2bf3bf3c7caefa61",
+        "created_date": "2026-07-23T10:44:13.779000",
+        "updated_date": "2026-07-23T10:44:13.779000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "Certification": [
+      {
+        "title_en": "English — IELTS General Training",
+        "title_ar": "English — IELTS General Training",
+        "year": "2025",
+        "issuer_en": "Overall Band 5.5 (CEFR B2)",
+        "issuer_ar": "Overall Band 5.5 (CEFR B2)",
+        "order": 6,
+        "id": "6a61f07e868b30bbbd779efd",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "title_en": "Java Programming 275",
+        "title_ar": "Java Programming 275",
+        "year": "2004",
+        "issuer_en": "New Horizons Computer Learning Centers",
+        "issuer_ar": "New Horizons Computer Learning Centers",
+        "order": 5,
+        "id": "6a61f07e868b30bbbd779efc",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "title_en": "CIW Web Languages",
+        "title_ar": "CIW Web Languages",
+        "year": "2004",
+        "issuer_en": "JavaScript & Perl Fundamentals",
+        "issuer_ar": "JavaScript & Perl Fundamentals",
+        "order": 4,
+        "id": "6a61f07e868b30bbbd779efb",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "title_en": "CIW Object-Oriented Analysis and Design",
+        "title_ar": "CIW Object-Oriented Analysis and Design",
+        "year": "2004",
+        "issuer_en": "Certified Internet Web Professional",
+        "issuer_ar": "Certified Internet Web Professional",
+        "order": 3,
+        "id": "6a61f07e868b30bbbd779efa",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "title_en": "CIW Application Developer",
+        "title_ar": "CIW Application Developer",
+        "year": "2004",
+        "issuer_en": "Fundamentals of CGI using Perl + Dynamic Server Pages",
+        "issuer_ar": "Fundamentals of CGI using Perl + Dynamic Server Pages",
+        "order": 2,
+        "id": "6a61f07e868b30bbbd779ef9",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "title_en": "Master CIW Enterprise Developer",
+        "title_ar": "Master CIW Enterprise Developer",
+        "year": "2004",
+        "issuer_en": "Certified Internet Web Professional (via New Horizons)",
+        "issuer_ar": "Certified Internet Web Professional (via New Horizons)",
+        "order": 1,
+        "id": "6a61f07e868b30bbbd779ef8",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      },
+      {
+        "title_en": "Career Readiness Mentorship",
+        "title_ar": "Career Readiness Mentorship",
+        "year": "2025",
+        "issuer_en": "Global Mentorship Initiative",
+        "issuer_ar": "Global Mentorship Initiative",
+        "order": 0,
+        "id": "6a61f07e868b30bbbd779ef7",
+        "created_date": "2026-07-23T10:44:14.192000",
+        "updated_date": "2026-07-23T10:44:14.192000",
+        "created_by_id": "6a5f6b564c2487eccb7a01ca",
+        "is_sample": false
+      }
+    ],
+    "User": [
+      {
+        "id": "6a5f6b564c2487eccb7a01ca",
+        "full_name": "Mohammad Esmail",
+        "email": "eng.mohesmail@gmail.com",
+        "role": "admin",
+        "created_date": "2026-07-21T12:51:34.184000Z"
+      }
+    ]
+  }
+}

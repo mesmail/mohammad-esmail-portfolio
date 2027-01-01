@@ -1,0 +1,60 @@
+# Mohammad Esmail
+
+> Embedded AI & IoT Engineer and prospective Master's researcher with 20+ years
+> of experience in firmware, embedded systems, IoT and backend development.
+> Currently seeking a Master's research opportunity in Artificial Intelligence,
+> focusing on Federated Learning, TinyML and Edge AI — privacy-preserving,
+> on-device intelligence for resource-constrained devices.
+
+Based in Seri Kembangan, Selangor, Malaysia. Portfolio: https://mohammadesmail.dev
+
+## About
+
+Mohammad Esmail is an embedded software and IoT engineer transitioning toward
+academic research. He is NOT currently enrolled in a Master's programme and does
+NOT hold a Master's degree; he is actively seeking a Master's research
+opportunity and supervision. His undergraduate qualification is a BSc in Computer
+Systems Engineering from the University of Sunderland, UK (2011), classified as
+Ordinary / Unclassified.
+
+## Proposed research
+
+Title (proposed): "Federated TinyML for Privacy-Preserving Anomaly Detection in
+Smart Buildings." This combines Federated Learning, TinyML and ESP32-class
+microcontrollers for low-latency, privacy-preserving anomaly detection. The
+research questions (RQ1–RQ5) are proposed and not yet answered; no results,
+measurements or publications are claimed. Simulation work is clearly distinguished
+from real-world measurement.
+
+## Research & engineering projects
+
+- Federated Edge AI (primary, prototype): initial anomaly-detection prototype using
+  Python, Isolation Forest, FastAPI, MQTT and sensor simulation. Federated Learning
+  and ESP32 deployment are planned, not yet implemented.
+  https://github.com/mesmail/federated-edge-ai
+- Smart Grid Cybersecurity (research stage): AI-based intrusion-detection models for
+  smart grids and IoT systems. Simulation/research only; no production deployment.
+- Chiller Efficiency Research: modelling and simulation for load forecasting and
+  energy analysis. Simulation-based results only, not real-world facility measurements.
+  https://github.com/mesmail/NLPIR_paper_chiller_efficiency
+- E-commerce API (engineering): REST API backend and software architecture with the
+  Django REST Framework. https://github.com/mesmail/ecommerceAPI
+
+## Interests
+
+Federated Learning, TinyML, Edge AI, Embedded Intelligence, Privacy-Preserving ML,
+Distributed Intelligence, Anomaly Detection, IoT for Smart Buildings.
+
+## Languages
+
+The portfolio is available in English, Arabic (العربية, right-to-left) and
+Brazilian Portuguese (Português do Brasil).
+
+## Contact
+
+- Email: eng.mohesmail@gmail.com
+- GitHub: https://github.com/mesmail
+- LinkedIn: https://www.linkedin.com/in/mohammad-esmail/
+
+Mohammad welcomes contact from prospective Master's supervisors and research
+collaborators, particularly in Brazil (CAPES / CNPq / university scholarships).
