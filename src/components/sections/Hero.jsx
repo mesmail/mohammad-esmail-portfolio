@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSingle, useCollection, loc } from '@/lib/entities';
 import FederatedNetwork from '@/components/FederatedNetwork';
-import { FlaskConical, Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
+import { Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
 
 const ICONS = { whatsapp: MessageCircle, email: Mail, linkedin: Linkedin, github: Github };
 
@@ -69,16 +69,12 @@ export default function Hero() {
             )}
 
             <div className="lang-fade mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#research" className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90">
-                <FlaskConical size={16} />
-                {t.hero.ctaResearch}
-              </a>
               {cv && (
                 <a
                   href={cv}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface/50 px-5 py-3 text-sm font-semibold text-ink-text backdrop-blur-sm transition-colors hover:border-aqua/40 hover:text-aqua"
+                  className="inline-flex items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-on-accent transition-colors hover:bg-aqua/90"
                 >
                   <FileDown size={16} />
                   {t.hero.ctaCV}
@@ -91,7 +87,7 @@ export default function Hero() {
             </div>
 
             {stats.length > 0 && (
-              <div className="lang-fade mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="lang-fade mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {stats.map((s) => (
                   <div key={s.id} className="rounded-xl border border-hairline bg-surface/40 px-4 py-4 text-center">
                     <div className="font-heading text-2xl font-bold text-aqua sm:text-3xl">{s.value}</div>

@@ -2,9 +2,12 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
 import SectionHeading from '@/components/SectionHeading';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Star } from 'lucide-react';
 
 const statusFor = (p, lang) => (p[`status_${lang}`]?.length ? p[`status_${lang}`] : (p.status_en || []));
+const isInternal = (href) => typeof href === 'string' && href.startsWith('#');
+const linkAttrs = (href) =>
+  isInternal(href) ? { href } : { href, target: '_blank', rel: 'noopener noreferrer' };
 
 function StatusList({ items }) {
   if (!items.length) return null;
@@ -34,12 +37,13 @@ function TechRow({ tech }) {
   );
 }
 
-/** The featured (primary) project — full width, two-column body. */
-function FeaturedCard({ p, lang, primaryLabel }) {
+/** The featured (primary) project — full width. */
+function FeaturedCard({ p, lang, primaryLabel, ctaLabel }) {
   const tech = p.techTags || [];
   const status = statusFor(p, lang);
+  const internal = isInternal(p.link);
   const Wrapper = p.link ? 'a' : 'article';
-  const linkProps = p.link ? { href: p.link, target: '_blank', rel: 'noopener noreferrer' } : {};
+  const linkProps = p.link ? linkAttrs(p.link) : {};
   return (
     <Wrapper
       {...linkProps}
@@ -51,22 +55,37 @@ function FeaturedCard({ p, lang, primaryLabel }) {
           <Star size={11} fill="currentColor" />
           {primaryLabel}
         </span>
-        {p.link && (
+        {p.link && !internal && (
           <ArrowUpRight size={18} className="text-ink-muted/50 transition-all group-hover:text-aqua rtl:rotate-180" />
         )}
       </div>
 
-      <div className="mt-5 grid gap-6 md:grid-cols-2">
-        <div>
+      {status.length ? (
+        <div className="mt-5 grid gap-6 md:grid-cols-2">
+          <div>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-aqua-2">{p.period}</span>
+            <h3 className="mt-2 font-heading text-2xl font-bold leading-snug text-ink-text">{loc(p, 'name', lang)}</h3>
+            {loc(p, 'subtitle', lang) && <p className="mt-1 text-sm text-aqua">{loc(p, 'subtitle', lang)}</p>}
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{loc(p, 'description', lang)}</p>
+          </div>
+          <div className="md:border-s md:border-hairline/60 md:ps-6">
+            <StatusList items={status} />
+          </div>
+        </div>
+      ) : (
+        <div className="mt-5">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-aqua-2">{p.period}</span>
           <h3 className="mt-2 font-heading text-2xl font-bold leading-snug text-ink-text">{loc(p, 'name', lang)}</h3>
           {loc(p, 'subtitle', lang) && <p className="mt-1 text-sm text-aqua">{loc(p, 'subtitle', lang)}</p>}
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">{loc(p, 'description', lang)}</p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">{loc(p, 'description', lang)}</p>
+          {internal && ctaLabel && (
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-aqua">
+              {ctaLabel}
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+            </span>
+          )}
         </div>
-        <div className="md:border-s md:border-hairline/60 md:ps-6">
-          <StatusList items={status} />
-        </div>
-      </div>
+      )}
       <TechRow tech={tech} />
     </Wrapper>
   );
@@ -76,8 +95,9 @@ function FeaturedCard({ p, lang, primaryLabel }) {
 function ProjectCard({ p, index, lang }) {
   const tech = p.techTags || [];
   const status = statusFor(p, lang);
+  const internal = isInternal(p.link);
   const Wrapper = p.link ? 'a' : 'article';
-  const linkProps = p.link ? { href: p.link, target: '_blank', rel: 'noopener noreferrer' } : {};
+  const linkProps = p.link ? linkAttrs(p.link) : {};
   return (
     <Wrapper
       {...linkProps}
@@ -90,7 +110,7 @@ function ProjectCard({ p, index, lang }) {
         </span>
         <div className="flex items-center gap-2">
           {p.period && <span className="font-mono text-xs text-ink-muted">{String(index).padStart(2, '0')}</span>}
-          {p.link && (
+          {p.link && !internal && (
             <ArrowUpRight size={15} className="text-ink-muted/40 transition-all group-hover:text-aqua rtl:rotate-180" />
           )}
         </div>
@@ -100,11 +120,15 @@ function ProjectCard({ p, index, lang }) {
       {loc(p, 'subtitle', lang) && <p className="mt-1 text-sm text-aqua">{loc(p, 'subtitle', lang)}</p>}
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">{loc(p, 'description', lang)}</p>
 
-      <div className="mt-4 flex-1">
-        <StatusList items={status} />
-      </div>
+      {status.length > 0 && (
+        <div className="mt-4 flex-1">
+          <StatusList items={status} />
+        </div>
+      )}
 
-      <TechRow tech={tech} />
+      <div className="mt-auto">
+        <TechRow tech={tech} />
+      </div>
     </Wrapper>
   );
 }
@@ -118,12 +142,17 @@ export default function Projects() {
   const [featured, ...rest] = projects;
 
   return (
-    <section id="projects" className="border-t border-hairline bg-ink py-20 sm:py-28">
+    <section id="projects" className="scroll-mt-20 border-t border-hairline bg-ink py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading label={t.projects.label} title={t.projects.title} subtitle={t.projects.subtitle} />
 
         <div className="mt-12">
-          <FeaturedCard p={featured} lang={lang} primaryLabel={t.projects.primaryLabel} />
+          <FeaturedCard
+            p={featured}
+            lang={lang}
+            primaryLabel={t.projects.primaryLabel}
+            ctaLabel={t.research?.viewResearchLabel}
+          />
 
           {rest.length > 0 && (
             <div className="grid gap-4 md:grid-cols-3">

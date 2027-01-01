@@ -34,8 +34,8 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Expertise />
         <Research />
+        <Expertise />
         <Experience />
         <Projects />
         <Education />

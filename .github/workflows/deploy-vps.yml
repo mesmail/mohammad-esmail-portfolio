@@ -37,6 +37,17 @@ jobs:
         env:
           VITE_BACKEND: preview
 
+      # Prerender the full page content into dist/index.html for SEO / no-JS
+      # readers. Best-effort: if Chromium can't install or render, the build's
+      # hand-authored static fallback (already full content) is published as-is.
+      - name: Install Chromium for prerender
+        run: npx playwright install --with-deps chromium
+        continue-on-error: true
+
+      - name: Prerender full HTML (best-effort)
+        run: npm run prerender
+        continue-on-error: true
+
       - name: Publish built output to vps-deploy branch
         run: |
           cd dist

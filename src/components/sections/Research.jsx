@@ -1,8 +1,10 @@
 import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
-import { researchInterests, researchProfile } from '@/lib/translations';
+import { researchInterests } from '@/lib/translations';
 import SectionHeading from '@/components/SectionHeading';
-import { Check, Clock } from 'lucide-react';
+import { Sparkles, Github } from 'lucide-react';
+
+const PROTOTYPE_REPO = 'https://github.com/mesmail/federated-edge-ai';
 
 function Blueprint() {
   // Decorative federated edge-AI architecture. Colors track the active theme.
@@ -21,19 +23,9 @@ function Blueprint() {
         <circle cx={300} cy={100} r="26" fill="none" stroke="var(--accent)" strokeOpacity="0.2" />
         <text x={300} y={104} textAnchor="middle" fill="var(--accent)" fontSize="9" fontFamily="monospace">AGG</text>
         <line x1={300} y1={116} x2={300} y2={150} stroke="var(--accent2)" strokeOpacity="0.3" strokeDasharray="4 4" />
-        <rect x={252} y={150} width="96" height="32" rx="8" fill="none" stroke="var(--border)" />
-        <text x={300} y={170} textAnchor="middle" fill="var(--muted)" fontSize="10" fontFamily="monospace">CLOUD / COORDINATOR</text>
+        <rect x={205} y={150} width="190" height="32" rx="8" fill="none" stroke="var(--border)" />
+        <text x={300} y={170} textAnchor="middle" fill="var(--muted)" fontSize="9" fontFamily="monospace">CLOUD / COORDINATOR</text>
       </svg>
-    </div>
-  );
-}
-
-/** A labelled card block used throughout the research profile. */
-function Block({ label, children, className = '' }) {
-  return (
-    <div className={`lang-fade rounded-2xl border border-hairline bg-surface/40 p-6 sm:p-7 ${className}`}>
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-aqua-2">{label}</p>
-      <div className="mt-4">{children}</div>
     </div>
   );
 }
@@ -41,15 +33,14 @@ function Block({ label, children, className = '' }) {
 export default function Research() {
   const { t, lang } = useLanguage();
   const R = t.research;
-  const p = researchProfile[lang] || researchProfile.en;
   const interests = researchInterests[lang] || researchInterests.en;
 
   return (
-    <section id="research" className="border-t border-hairline bg-ink py-20 sm:py-28">
+    <section id="research" className="scroll-mt-20 border-t border-hairline bg-ink py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading label={R.label} title={R.title} subtitle={R.intro} />
 
-        {/* Proposed research title + architecture blueprint */}
+        {/* Research proposal + architecture blueprint */}
         <div className="lang-fade mt-12 rounded-2xl border border-aqua/25 bg-surface/60 p-6 backdrop-blur-sm sm:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-aqua/80">{R.proposalLabel}</p>
           <h3 className="mt-3 font-heading text-2xl font-bold leading-snug text-ink-text sm:text-3xl">
@@ -57,104 +48,20 @@ export default function Research() {
           </h3>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">{R.proposalDesc}</p>
           <Blueprint />
-        </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {/* Background & motivation */}
-          <Block label={R.backgroundLabel} className="md:col-span-2">
-            <p className="text-base leading-relaxed text-ink-muted">{p.background}</p>
-          </Block>
-
-          {/* Problem statement */}
-          <Block label={R.problemLabel} className="md:col-span-2 border-aqua/25 bg-aqua/5">
-            <p className="text-base font-medium leading-relaxed text-ink-text">{p.problem}</p>
-          </Block>
-
-          {/* Objectives */}
-          <Block label={R.objectivesLabel}>
-            <ol className="space-y-3">
-              {p.objectives.map((o, i) => (
-                <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-aqua/40 font-mono text-[11px] text-aqua">
-                    {i + 1}
-                  </span>
-                  <span>{o}</span>
-                </li>
-              ))}
-            </ol>
-          </Block>
-
-          {/* Proposed methodology */}
-          <Block label={R.methodologyLabel}>
-            <ul className="space-y-3">
-              {p.methodology.map((m, i) => (
-                <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua/60" />
-                  <span>{m}</span>
-                </li>
-              ))}
-            </ul>
-          </Block>
-
-          {/* Research questions */}
-          <Block label={R.questionsLabel} className="md:col-span-2">
-            <p className="-mt-2 mb-4 text-xs italic text-ink-muted/70">{R.questionsNote}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {p.questions.map((q) => (
-                <div key={q.id} className="rounded-xl border border-hairline bg-ink/50 p-4">
-                  <span className="font-mono text-xs font-bold text-aqua-2">{q.id}</span>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{q.text}</p>
-                </div>
-              ))}
-            </div>
-          </Block>
-
-          {/* Expected contributions */}
-          <Block label={R.contributionsLabel}>
-            <ul className="space-y-3">
-              {p.contributions.map((c, i) => (
-                <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua-2/70" />
-                  <span>{c}</span>
-                </li>
-              ))}
-            </ul>
-          </Block>
-
-          {/* Current project status */}
-          <Block label={R.statusLabel}>
-            <ul className="space-y-3">
-              {p.status.map((s, i) => {
-                const done = s.state === 'implemented';
-                const Icon = done ? Check : Clock;
-                return (
-                  <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed">
-                    <Icon size={15} className={`mt-0.5 shrink-0 ${done ? 'text-aqua' : 'text-ink-muted/60'}`} />
-                    <span className={done ? 'text-ink-text' : 'text-ink-muted'}>
-                      <span className={`me-1.5 font-mono text-[10px] uppercase tracking-wider ${done ? 'text-aqua' : 'text-ink-muted/60'}`}>
-                        [{done ? R.implementedTag : R.plannedTag}]
-                      </span>
-                      {s.text}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </Block>
-
-          {/* Research technologies */}
-          <Block label={R.techLabel} className="md:col-span-2">
-            <div className="flex flex-wrap gap-2">
-              {p.technologies.map((tech, i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center rounded-full border border-hairline bg-ink/60 px-3 py-1 font-mono text-xs text-aqua/90"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </Block>
+          {R.stageNote && (
+            <p className="mt-6 text-xs italic text-ink-muted/70">{R.stageNote}</p>
+          )}
+          <div className="mt-6">
+            <a
+              href={PROTOTYPE_REPO}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-aqua/40 bg-aqua/10 px-5 py-2.5 text-sm font-semibold text-aqua transition-colors hover:bg-aqua/20"
+            >
+              <Github size={16} />
+              {R.prototypeLabel}
+            </a>
+          </div>
         </div>
 
         {/* Research interests */}
@@ -173,6 +80,16 @@ export default function Research() {
                 </span>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* Open-to line */}
+        {R.openLine && (
+          <div className="lang-fade mt-8 flex justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-aqua/30 bg-aqua/10 px-4 py-1.5 text-sm font-medium text-aqua">
+              <Sparkles size={14} />
+              {R.openLine}
+            </span>
           </div>
         )}
       </div>

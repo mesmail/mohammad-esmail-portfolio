@@ -38,8 +38,8 @@ export default function Navbar() {
   const links = [
     (loc(profile, 'fullName', lang) || loc(profile, 'tagline', lang)) && { id: 'home', key: 'home' },
     loc(profile, 'aboutText', lang) && { id: 'about', key: 'about' },
-    expertise.length && { id: 'expertise', key: 'expertise' },
     { id: 'research', key: 'research' },
+    expertise.length && { id: 'expertise', key: 'expertise' },
     experience.length && { id: 'experience', key: 'experience' },
     projects.length && { id: 'projects', key: 'projects' },
     education.length && { id: 'education', key: 'education' },
