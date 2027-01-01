@@ -35,11 +35,11 @@ export default function Home() {
         <Hero />
         <About />
         <Expertise />
-        <Research />
         <Experience />
         <Projects />
         <Education />
         <Certifications />
+        <Research />
         <Contact />
       </main>
       <Footer />

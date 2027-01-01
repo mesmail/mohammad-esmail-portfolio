@@ -23,82 +23,75 @@ export const ui = {
       menu: "Menu"
     },
     hero: {
-      tagline: "Embedded AI & IoT Engineer · Prospective Master's Researcher",
-      subline: "20+ years in software engineering — 10+ in embedded systems, IoT and system integration. My research interests focus on Federated Learning, TinyML and Edge AI — privacy-preserving intelligence for resource-constrained IoT devices.",
-      available: "Seeking a Master's research opportunity",
+      tagline: "Senior Embedded Software Engineer",
+      subline: "20+ years in software engineering, specialising in embedded firmware and IoT.",
+      available: "Open to relocation with visa sponsorship",
       ctaResearch: "View research",
       ctaContact: "Contact me",
       ctaProjects: "View projects",
-      ctaCV: "Download academic CV",
+      ctaCV: "Download CV",
       stats: [
         { value: "20+", label: "Years in engineering" },
         { value: "10+", label: "In embedded systems" },
-        { value: "Edge AI", label: "Research focus" },
-        { value: "MSc", label: "Research applicant" }
+        { value: "10", label: "Largest team led" }
       ]
     },
     about: {
       label: "01 — About",
-      title: "From embedded systems to on-device intelligence.",
-      p1: "I am an embedded software and IoT engineer with over 20 years of professional experience across firmware, embedded systems, IoT, system integration and backend development — from low-level C/C++ on STM32 and ESP32 microcontrollers to cloud-connected platforms.",
-      p2: "I am seeking a Master's research opportunity in Artificial Intelligence, focusing on Federated Learning, TinyML and Edge AI — privacy-preserving, resource-efficient intelligence that runs directly on constrained IoT devices. My goal is to investigate efficient federated anomaly detection for smart buildings, combining distributed learning with practical embedded deployment.",
+      title: "Senior embedded & IoT engineer.",
+      p1: "Senior Embedded Software Engineer with 20+ years in software engineering, specialising in embedded firmware and IoT. Hands-on with C/C++, STM32, ESP32, FreeRTOS, MQTT, Modbus and CAN, from board bring-up to cloud integration.",
+      p2: "Has led teams of up to 10 people and mentored developers.",
       factsTitle: "Quick facts",
       factLocation: "Based in",
       factExperience: "Experience",
       factStatus: "Status",
-      statusValue: "Prospective Master's Researcher"
+      statusValue: "Open to relocation with visa sponsorship"
     },
     expertise: {
       label: "02 — Skills",
       title: "Technical skills",
-      subtitle: "Shown only where supported by real experience or project evidence — tools proposed for future research are labelled as such in the research section."
+      subtitle: "Core technologies used across embedded, IoT and full-stack work."
     },
     research: {
-      label: "03 — Research",
-      title: "Research profile",
-      intro: "I am seeking a Master's research opportunity in Federated Learning, TinyML and Edge AI. My proposed research investigates how resource-constrained IoT edge devices can collaboratively detect abnormal conditions in smart buildings without sharing their raw sensor data.",
-      proposalLabel: "Proposed research title",
-      proposalTitle: "Federated TinyML for Privacy-Preserving Anomaly Detection in Smart Buildings",
-      proposalDesc: "A proposed Master's research direction combining Federated Learning, TinyML and ESP32-class microcontrollers for privacy-preserving, low-latency anomaly detection in smart buildings.",
+      label: "07 — Research",
+      title: "Research interest",
+      intro: "Alongside my engineering work, I have a research interest in Federated TinyML for smart-building anomaly detection — how resource-constrained IoT devices can collaboratively detect abnormal conditions without sharing raw sensor data.",
+      proposalLabel: "Research proposal & prototype",
+      proposalTitle: "Federated TinyML for Smart-Building Anomaly Detection",
+      proposalDesc: "A research proposal and early prototype combining Federated Learning, TinyML and ESP32-class microcontrollers for privacy-preserving, low-latency anomaly detection in smart buildings. This is a proposal and prototype, not a published paper.",
+      stageNote: "Research proposal and prototype stage — not a published paper.",
+      openLine: "Interested in Master's research opportunities.",
       interestsLabel: "Research interests",
-      backgroundLabel: "Background & motivation",
-      problemLabel: "Problem statement",
-      objectivesLabel: "Research objectives",
-      questionsLabel: "Research questions",
-      questionsNote: "Proposed research questions — not completed findings.",
-      methodologyLabel: "Proposed methodology",
-      contributionsLabel: "Expected contributions",
-      techLabel: "Research technologies",
-      statusLabel: "Current project status",
       proposedTag: "Proposed",
       implementedTag: "Implemented",
       plannedTag: "Planned"
     },
     experience: {
-      label: "04 — Experience",
+      label: "03 — Experience",
       title: "Professional experience",
       earlierLabel: "Earlier experience",
       present: "Present"
     },
     projects: {
-      label: "05 — Research projects",
-      title: "Research & engineering projects",
-      subtitle: "Public repositories. Implemented work and planned research are clearly distinguished; simulation results are not presented as real-world measurements.",
-      primaryLabel: "Primary research project"
+      label: "04 — Projects",
+      title: "Selected projects",
+      subtitle: "A selection of engineering and product work.",
+      primaryLabel: "Featured project"
     },
     education: {
-      label: "06 — Education",
-      title: "Academic background",
-      certsLabel: "Certifications"
+      label: "05 — Education",
+      title: "Education & languages",
+      certsLabel: "Certifications",
+      languagesLabel: "Languages"
     },
     certifications: {
-      label: "07 — Certifications",
+      label: "06 — Certifications",
       title: "Certifications"
     },
     contact: {
       label: "08 — Contact",
-      title: "Open to Master's supervision & research collaboration.",
-      subtitle: "I am currently seeking a Master's research opportunity in Federated Learning, TinyML and Edge AI. I welcome discussions with academic supervisors and research groups working on distributed intelligence, IoT, embedded AI and privacy-preserving machine learning."
+      title: "Let's talk.",
+      subtitle: "Open to senior embedded and IoT engineering roles, and open to relocation with visa sponsorship. Feel free to reach out by email or LinkedIn."
     },
     footer: {
       rights: "© 2026 Mohammad Esmail. All rights reserved.",
@@ -120,82 +113,75 @@ export const ui = {
       menu: "القائمة"
     },
     hero: {
-      tagline: "مهندس ذكاء اصطناعي مدمج وإنترنت الأشياء · باحث ماجستير مُرتقَب",
-      subline: "20+ عام في هندسة البرمجيات — 10+ في الأنظمة المدمجة وإنترنت الأشياء وتكامل الأنظمة. تتركّز اهتماماتي البحثية في التعلّم الفيدرالي و TinyML وذكاء الحافة — ذكاء يصون الخصوصية للأجهزة المحدودة الموارد.",
-      available: "أبحث عن فرصة بحثية لدرجة الماجستير",
+      tagline: "مهندس برمجيات مدمجة أول",
+      subline: "20+ عام في هندسة البرمجيات، بتخصّص في البرمجيات الثابتة المدمجة وإنترنت الأشياء.",
+      available: "منفتح على الانتقال مع كفالة تأشيرة",
       ctaResearch: "عرض البحث",
       ctaContact: "تواصل معي",
       ctaProjects: "عرض المشاريع",
-      ctaCV: "تحميل السيرة الأكاديمية",
+      ctaCV: "تحميل السيرة الذاتية",
       stats: [
         { value: "+20", label: "عاماً في الهندسة" },
         { value: "+10", label: "في الأنظمة المدمجة" },
-        { value: "ذكاء الحافة", label: "محور البحث" },
-        { value: "ماجستير", label: "متقدّم للبحث" }
+        { value: "10", label: "أكبر فريق قُدته" }
       ]
     },
     about: {
       label: "01 — نبذة",
-      title: "من الأنظمة المدمجة إلى الذكاء على الجهاز.",
-      p1: "مهندس برمجيات مدمجة وإنترنت الأشياء بخبرة تتجاوز 20 عاماً في البرمجيات الثابتة والأنظمة المدمجة وإنترنت الأشياء وتكامل الأنظمة وتطوير الخوادم — من لغة C/C++ منخفضة المستوى على متحكمات STM32 و ESP32 إلى المنصات المتصلة بالسحابة.",
-      p2: "أسعى للحصول على فرصة بحثية لدرجة الماجستير في الذكاء الاصطناعي، مع التركيز على التعلّم الفيدرالي و TinyML وذكاء الحافة — ذكاء يصون الخصوصية وكفؤ في الموارد يعمل مباشرةً على أجهزة إنترنت الأشياء المحدودة. هدفي دراسة كشف الشذوذ الفيدرالي الكفؤ في المباني الذكية، بالجمع بين التعلّم الموزّع والنشر العملي على الأنظمة المدمجة.",
+      title: "مهندس برمجيات مدمجة وإنترنت أشياء أول.",
+      p1: "مهندس برمجيات مدمجة أول بخبرة تتجاوز 20 عاماً في هندسة البرمجيات، متخصّص في البرمجيات الثابتة المدمجة وإنترنت الأشياء. خبرة عملية في C/C++ و STM32 و ESP32 و FreeRTOS و MQTT و Modbus و CAN، من تشغيل اللوحات إلى التكامل السحابي.",
+      p2: "قُدت فرقاً تصل إلى 10 أشخاص وأرشدت مطوّرين.",
       factsTitle: "معلومات سريعة",
       factLocation: "المقر",
       factExperience: "الخبرة",
       factStatus: "الحالة",
-      statusValue: "باحث ماجستير مُرتقَب"
+      statusValue: "منفتح على الانتقال مع كفالة تأشيرة"
     },
     expertise: {
       label: "02 — المهارات",
       title: "المهارات التقنية",
-      subtitle: "تُعرض فقط حيث تدعمها خبرة فعلية أو دليل من مشروع — أما الأدوات المقترحة للبحث المستقبلي فتُوسم بذلك في قسم البحث."
+      subtitle: "التقنيات الأساسية المستخدَمة في الأعمال المدمجة وإنترنت الأشياء والتطوير الشامل."
     },
     research: {
-      label: "03 — البحث",
-      title: "الملف البحثي",
-      intro: "أبحث عن فرصة بحثية لدرجة الماجستير في التعلّم الفيدرالي و TinyML وذكاء الحافة. يدرس بحثي المقترح كيف يمكن لأجهزة إنترنت الأشياء المحدودة الموارد أن تكتشف الحالات الشاذة في المباني الذكية بشكل تعاوني دون مشاركة بياناتها الخام.",
-      proposalLabel: "عنوان البحث المقترح",
-      proposalTitle: "TinyML الفيدرالي لكشف الشذوذ الصائن للخصوصية في المباني الذكية",
-      proposalDesc: "اتجاه بحثي مقترح لدرجة الماجستير يجمع بين التعلّم الفيدرالي و TinyML ومتحكمات من فئة ESP32 لكشف شذوذ منخفض الكمون يصون الخصوصية في المباني الذكية.",
+      label: "07 — البحث",
+      title: "اهتمام بحثي",
+      intro: "إلى جانب عملي الهندسي، لديّ اهتمام بحثي في TinyML الفيدرالي لكشف الشذوذ في المباني الذكية — كيف يمكن لأجهزة إنترنت الأشياء المحدودة الموارد أن تكتشف الحالات الشاذة بشكل تعاوني دون مشاركة بياناتها الخام.",
+      proposalLabel: "مقترح بحثي ونموذج أولي",
+      proposalTitle: "TinyML الفيدرالي لكشف الشذوذ في المباني الذكية",
+      proposalDesc: "مقترح بحثي ونموذج أولي مبكر يجمع بين التعلّم الفيدرالي و TinyML ومتحكمات من فئة ESP32 لكشف شذوذ منخفض الكمون يصون الخصوصية في المباني الذكية. هذا مقترح ونموذج أولي، وليس بحثاً منشوراً.",
+      stageNote: "مرحلة مقترح ونموذج أولي — وليست بحثاً منشوراً.",
+      openLine: "مهتم بفرص بحثية لدرجة الماجستير.",
       interestsLabel: "الاهتمامات البحثية",
-      backgroundLabel: "الخلفية والدافع",
-      problemLabel: "صياغة المشكلة",
-      objectivesLabel: "أهداف البحث",
-      questionsLabel: "أسئلة البحث",
-      questionsNote: "أسئلة بحثية مقترحة — وليست نتائج مكتملة.",
-      methodologyLabel: "المنهجية المقترحة",
-      contributionsLabel: "الإسهامات المتوقعة",
-      techLabel: "تقنيات البحث",
-      statusLabel: "حالة المشروع الحالية",
       proposedTag: "مقترح",
       implementedTag: "مُنفَّذ",
       plannedTag: "مخطَّط"
     },
     experience: {
-      label: "04 — الخبرة",
+      label: "03 — الخبرة",
       title: "الخبرة المهنية",
       earlierLabel: "خبرات سابقة",
       present: "الآن"
     },
     projects: {
-      label: "05 — مشاريع بحثية",
-      title: "مشاريع بحثية وهندسية",
-      subtitle: "مستودعات عامة. يُميَّز بوضوح بين العمل المُنفَّذ والبحث المخطَّط؛ ولا تُقدَّم نتائج المحاكاة على أنها قياسات واقعية.",
-      primaryLabel: "المشروع البحثي الأساسي"
+      label: "04 — المشاريع",
+      title: "مشاريع مختارة",
+      subtitle: "مجموعة مختارة من الأعمال الهندسية والمنتجات.",
+      primaryLabel: "مشروع مميّز"
     },
     education: {
-      label: "06 — التعليم",
-      title: "الخلفية الأكاديمية",
-      certsLabel: "الشهادات المهنية"
+      label: "05 — التعليم",
+      title: "التعليم واللغات",
+      certsLabel: "الشهادات المهنية",
+      languagesLabel: "اللغات"
     },
     certifications: {
-      label: "07 — الشهادات",
+      label: "06 — الشهادات",
       title: "الشهادات المهنية"
     },
     contact: {
       label: "08 — تواصل",
-      title: "منفتح على إشراف الماجستير والتعاون البحثي.",
-      subtitle: "أبحث حالياً عن فرصة بحثية لدرجة الماجستير في التعلّم الفيدرالي و TinyML وذكاء الحافة. وأرحّب بالنقاش مع المشرفين الأكاديميين وفرق البحث العاملة في الذكاء الموزّع وإنترنت الأشياء والذكاء المدمج والتعلّم الآلي الصائن للخصوصية."
+      title: "لنتحدّث.",
+      subtitle: "منفتح على أدوار هندسة الأنظمة المدمجة وإنترنت الأشياء الأولى (Senior)، ومنفتح على الانتقال مع كفالة تأشيرة. تواصل معي عبر البريد الإلكتروني أو لينكدإن."
     },
     footer: {
       rights: "© 2026 محمد إسماعيل. جميع الحقوق محفوظة.",
@@ -217,82 +203,75 @@ export const ui = {
       menu: "Menu"
     },
     hero: {
-      tagline: "Engenheiro de IA Embarcada e IoT · Futuro Pesquisador de Mestrado",
-      subline: "20+ anos em engenharia de software — 10+ em sistemas embarcados, IoT e integração de sistemas. Meus interesses de pesquisa concentram-se em Aprendizado Federado, TinyML e IA de Borda — inteligência que preserva a privacidade em dispositivos IoT com recursos limitados.",
-      available: "Em busca de uma oportunidade de pesquisa de mestrado",
+      tagline: "Engenheiro Sênior de Software Embarcado",
+      subline: "20+ anos em engenharia de software, com especialização em firmware embarcado e IoT.",
+      available: "Aberto a realocação com patrocínio de visto",
       ctaResearch: "Ver pesquisa",
       ctaContact: "Entre em contato",
       ctaProjects: "Ver projetos",
-      ctaCV: "Baixar CV acadêmico",
+      ctaCV: "Baixar CV",
       stats: [
         { value: "20+", label: "Anos em engenharia" },
         { value: "10+", label: "Em sistemas embarcados" },
-        { value: "IA de Borda", label: "Foco de pesquisa" },
-        { value: "Mestrado", label: "Candidato à pesquisa" }
+        { value: "10", label: "Maior equipe liderada" }
       ]
     },
     about: {
       label: "01 — Sobre",
-      title: "De sistemas embarcados à inteligência diretamente nos dispositivos.",
-      p1: "Sou engenheiro de software embarcado e IoT com mais de 20 anos de experiência profissional em firmware, sistemas embarcados, IoT, integração de sistemas e desenvolvimento backend — de C/C++ de baixo nível em microcontroladores STM32 e ESP32 a plataformas conectadas à nuvem.",
-      p2: "Busco uma oportunidade de pesquisa de mestrado em Inteligência Artificial, com foco em Aprendizado Federado, TinyML e IA de Borda — inteligência eficiente e que preserva a privacidade, executada diretamente em dispositivos IoT com recursos limitados. Meu objetivo é investigar a detecção federada e eficiente de anomalias em edifícios inteligentes, unindo aprendizado distribuído e implantação embarcada prática.",
+      title: "Engenheiro sênior de embarcados e IoT.",
+      p1: "Engenheiro Sênior de Software Embarcado com mais de 20 anos em engenharia de software, especializado em firmware embarcado e IoT. Experiência prática com C/C++, STM32, ESP32, FreeRTOS, MQTT, Modbus e CAN, do bring-up de placas à integração com a nuvem.",
+      p2: "Liderou equipes de até 10 pessoas e mentorou desenvolvedores.",
       factsTitle: "Em resumo",
       factLocation: "Localização",
       factExperience: "Experiência",
       factStatus: "Situação",
-      statusValue: "Futuro Pesquisador de Mestrado"
+      statusValue: "Aberto a realocação com patrocínio de visto"
     },
     expertise: {
       label: "02 — Competências",
       title: "Competências técnicas",
-      subtitle: "Exibidas apenas quando sustentadas por experiência real ou evidência de projeto — ferramentas propostas para pesquisa futura são identificadas como tal na seção de pesquisa."
+      subtitle: "Tecnologias centrais usadas em trabalhos embarcados, IoT e full-stack."
     },
     research: {
-      label: "03 — Pesquisa",
-      title: "Perfil de pesquisa",
-      intro: "Busco uma oportunidade de pesquisa de mestrado em Aprendizado Federado, TinyML e IA de Borda. Minha pesquisa proposta investiga como dispositivos IoT de borda com recursos limitados podem detectar colaborativamente condições anômalas em edifícios inteligentes sem compartilhar seus dados brutos de sensores.",
-      proposalLabel: "Título de pesquisa proposto",
-      proposalTitle: "TinyML Federado para Detecção de Anomalias com Preservação de Privacidade em Edifícios Inteligentes",
-      proposalDesc: "Uma direção de pesquisa de mestrado proposta que combina Aprendizado Federado, TinyML e microcontroladores da classe ESP32 para detecção de anomalias de baixa latência e preservação de privacidade em edifícios inteligentes.",
+      label: "07 — Pesquisa",
+      title: "Interesse de pesquisa",
+      intro: "Além do meu trabalho de engenharia, tenho interesse de pesquisa em TinyML Federado para detecção de anomalias em edifícios inteligentes — como dispositivos IoT com recursos limitados podem detectar colaborativamente condições anômalas sem compartilhar dados brutos de sensores.",
+      proposalLabel: "Proposta de pesquisa e protótipo",
+      proposalTitle: "TinyML Federado para Detecção de Anomalias em Edifícios Inteligentes",
+      proposalDesc: "Uma proposta de pesquisa e protótipo inicial que combina Aprendizado Federado, TinyML e microcontroladores da classe ESP32 para detecção de anomalias de baixa latência e preservação de privacidade em edifícios inteligentes. Trata-se de uma proposta e protótipo, não de um artigo publicado.",
+      stageNote: "Estágio de proposta e protótipo — não é um artigo publicado.",
+      openLine: "Interessado em oportunidades de pesquisa de mestrado.",
       interestsLabel: "Interesses de pesquisa",
-      backgroundLabel: "Contexto e motivação",
-      problemLabel: "Definição do problema",
-      objectivesLabel: "Objetivos da pesquisa",
-      questionsLabel: "Questões de pesquisa",
-      questionsNote: "Questões de pesquisa propostas — não são resultados concluídos.",
-      methodologyLabel: "Metodologia proposta",
-      contributionsLabel: "Contribuições esperadas",
-      techLabel: "Tecnologias de pesquisa",
-      statusLabel: "Situação atual do projeto",
       proposedTag: "Proposto",
       implementedTag: "Implementado",
       plannedTag: "Planejado"
     },
     experience: {
-      label: "04 — Experiência",
+      label: "03 — Experiência",
       title: "Experiência profissional",
       earlierLabel: "Experiências anteriores",
       present: "Atual"
     },
     projects: {
-      label: "05 — Projetos de pesquisa",
-      title: "Projetos de pesquisa e engenharia",
-      subtitle: "Repositórios públicos. O trabalho implementado e a pesquisa planejada são claramente distinguidos; resultados de simulação não são apresentados como medições reais.",
-      primaryLabel: "Projeto de pesquisa principal"
+      label: "04 — Projetos",
+      title: "Projetos selecionados",
+      subtitle: "Uma seleção de trabalhos de engenharia e de produto.",
+      primaryLabel: "Projeto em destaque"
     },
     education: {
-      label: "06 — Formação",
-      title: "Formação acadêmica",
-      certsLabel: "Certificações"
+      label: "05 — Formação",
+      title: "Formação e idiomas",
+      certsLabel: "Certificações",
+      languagesLabel: "Idiomas"
     },
     certifications: {
-      label: "07 — Certificações",
+      label: "06 — Certificações",
       title: "Certificações"
     },
     contact: {
       label: "08 — Contato",
-      title: "Aberto a orientação de mestrado e colaboração em pesquisa.",
-      subtitle: "Busco atualmente uma oportunidade de pesquisa de mestrado em Aprendizado Federado, TinyML e IA de Borda. Tenho interesse em conversar com orientadores acadêmicos e grupos de pesquisa que atuam em inteligência distribuída, IoT, IA embarcada e aprendizado de máquina com preservação de privacidade."
+      title: "Vamos conversar.",
+      subtitle: "Aberto a vagas sênior de engenharia embarcada e IoT, e aberto a realocação com patrocínio de visto. Fique à vontade para entrar em contato por e-mail ou LinkedIn."
     },
     footer: {
       rights: "© 2026 Mohammad Esmail. Todos os direitos reservados.",
@@ -428,28 +407,34 @@ export const researchProfile = {
 
 export const expertise = [
   {
-    title_en: "Embedded Systems",
+    title_en: "Embedded",
     title_ar: "الأنظمة المدمجة",
-    title_pt: "Sistemas Embarcados",
-    skills: ["C", "C++", "STM32", "ESP32", "FreeRTOS", "Embedded Software Engineering"]
+    title_pt: "Embarcados",
+    skills: ["C/C++", "STM32", "ESP32", "FreeRTOS", "Zephyr", "Board bring-up", "Low-level drivers", "Real-time systems"]
   },
   {
-    title_en: "AI & Research",
-    title_ar: "الذكاء الاصطناعي والبحث",
-    title_pt: "IA e Pesquisa",
-    skills: ["Machine Learning", "Edge AI", "TinyML", "Federated Learning", "Anomaly Detection", "Privacy-Preserving AI"]
+    title_en: "Protocols",
+    title_ar: "البروتوكولات",
+    title_pt: "Protocolos",
+    skills: ["UART", "SPI", "I2C", "CAN", "Modbus", "MQTT", "REST"]
   },
   {
-    title_en: "IoT & Infrastructure",
-    title_ar: "إنترنت الأشياء والبنية التحتية",
-    title_pt: "IoT e Infraestrutura",
-    skills: ["MQTT", "IoT Systems", "System Integration", "Cloud-Connected Systems"]
+    title_en: "Software",
+    title_ar: "البرمجيات",
+    title_pt: "Software",
+    skills: ["Python", "C#", "ASP.NET", "Django", "React", "SQL Server", "PostgreSQL"]
   },
   {
-    title_en: "Software Engineering",
-    title_ar: "هندسة البرمجيات",
-    title_pt: "Engenharia de Software",
-    skills: ["Python", "Backend Development", "REST APIs", "Django REST Framework"]
+    title_en: "Tools & Platforms",
+    title_ar: "الأدوات والمنصات",
+    title_pt: "Ferramentas e Plataformas",
+    skills: ["Linux", "Git", "CI/CD", "Docker", "AWS"]
+  },
+  {
+    title_en: "Edge AI",
+    title_ar: "ذكاء الحافة",
+    title_pt: "IA de Borda",
+    skills: ["TinyML", "Federated Learning", "Intrusion detection", "Anomaly detection"]
   }
 ];
 
@@ -468,48 +453,59 @@ export const experience = [
     location: "Selangor, Malaysia",
     period: "Jul 2025 – Present",
     points_en: [
-      "Founded an embedded-systems, IoT and full-stack software consultancy, delivering firmware, system integration and cloud-connectivity engagements for SME and enterprise clients.",
-      "Developed AI-based intrusion-detection models for smart-grid and IoT infrastructure, improving early threat detection in resource-constrained environments.",
-      "Architected a scalable e-commerce backend (Django REST, React, PostgreSQL, Docker) with integrated payments and order management.",
-      "Advised clients on legacy-system modernization, including migration paths from VB6 and on-premise architectures to cloud-integrated platforms."
+      "Deliver embedded, IoT and full-stack projects — firmware, system integration and cloud connectivity.",
+      "Advise clients on modernising legacy systems, including migration from VB6 and on-premise platforms to the cloud."
     ],
     points_ar: [
-      "تأسيس شركة استشارات في الأنظمة المدمجة وإنترنت الأشياء والبرمجيات الشاملة، وتقديم خدمات البرمجيات الثابتة وتكامل الأنظمة والاتصال السحابي لعملاء من الشركات الصغيرة والمؤسسات.",
-      "تطوير نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وبنية إنترنت الأشياء، لتحسين الكشف المبكر عن التهديدات في البيئات محدودة الموارد.",
-      "تصميم خادم خلفي قابل للتوسّع للتجارة الإلكترونية (Django REST، React، PostgreSQL، Docker) مع مدفوعات مدمجة وإدارة طلبات.",
-      "تقديم الاستشارات في تحديث الأنظمة القديمة، بما في ذلك مسارات الترحيل من VB6 والبنى المحلية إلى منصات متكاملة مع السحابة."
+      "تنفيذ مشاريع مدمجة وإنترنت أشياء وتطوير شامل — برمجيات ثابتة وتكامل أنظمة واتصال سحابي.",
+      "تقديم الاستشارات لتحديث الأنظمة القديمة، بما في ذلك الترحيل من VB6 والمنصات المحلية إلى السحابة."
     ],
     points_pt: [
-      "Fundei uma consultoria de sistemas embarcados, IoT e software full-stack, entregando firmware, integração de sistemas e conectividade em nuvem para clientes PME e corporativos.",
-      "Desenvolvi modelos de detecção de intrusão baseados em IA para redes elétricas inteligentes e infraestrutura IoT, melhorando a detecção precoce de ameaças em ambientes de recursos limitados.",
-      "Arquitetei um backend de e-commerce escalável (Django REST, React, PostgreSQL, Docker) com pagamentos integrados e gestão de pedidos.",
-      "Assessorei clientes na modernização de sistemas legados, incluindo migração de VB6 e arquiteturas on-premise para plataformas integradas à nuvem."
+      "Entrego projetos embarcados, IoT e full-stack — firmware, integração de sistemas e conectividade em nuvem.",
+      "Assessoro clientes na modernização de sistemas legados, incluindo migração de VB6 e plataformas on-premise para a nuvem."
     ]
   },
   {
     role_en: "Senior Embedded Software Engineer",
     role_ar: "مهندس برمجيات مدمجة أول",
     role_pt: "Engenheiro Sênior de Software Embarcado",
-    company: "ELQUATOR Holding Berhad (Renewable Energy)",
-    location: "Semenyih, Selangor, Malaysia",
+    company: "ELQUATOR Holding Berhad (Alternative Energy)",
+    location: "Selangor, Malaysia",
     period: "Jan 2023 – Jul 2025",
     points_en: [
-      "Designed and optimized embedded firmware for renewable-energy systems on STM32 and ESP32 families.",
-      "Built diagnostic and monitoring tools in C/C++ (UART, SPI, I2C) to reduce system downtime.",
-      "Enhanced IoT communication (MQTT, Modbus, CAN bus) for reliable distributed data transmission.",
-      "Integrated embedded systems with the cloud via secure RESTful and MQTT APIs; performed board bring-up and low-level driver development."
+      "Designed and optimised STM32 and ESP32 firmware for renewable energy systems, increasing energy efficiency by 15%.",
+      "Built diagnostic and monitoring tools in C/C++, reducing system downtime by 30%.",
+      "Improved MQTT, Modbus and CAN communication; carried out board bring-up and low-level driver development."
     ],
     points_ar: [
-      "تصميم وتحسين البرمجيات الثابتة المدمجة لأنظمة الطاقة المتجددة على عائلات STM32 و ESP32.",
-      "بناء أدوات تشخيص ومراقبة بلغة C/C++ (UART، SPI، I2C) لتقليل وقت تعطل النظام.",
-      "تحسين اتصالات إنترنت الأشياء (MQTT، Modbus، CAN bus) لنقل بيانات موزّع موثوق.",
-      "دمج الأنظمة المدمجة مع السحابة عبر واجهات RESTful و MQTT آمنة؛ وإجراء تشغيل اللوحات وتطوير المُشغّلات منخفضة المستوى."
+      "تصميم وتحسين برمجيات STM32 و ESP32 الثابتة لأنظمة الطاقة المتجددة، مع زيادة كفاءة الطاقة بنسبة 15%.",
+      "بناء أدوات تشخيص ومراقبة بلغة C/C++، مع تقليل توقّف النظام بنسبة 30%.",
+      "تحسين اتصالات MQTT و Modbus و CAN؛ وإجراء تشغيل اللوحات وتطوير المُشغّلات منخفضة المستوى."
     ],
     points_pt: [
-      "Projetei e otimizei firmware embarcado para sistemas de energia renovável nas famílias STM32 e ESP32.",
-      "Desenvolvi ferramentas de diagnóstico e monitoramento em C/C++ (UART, SPI, I2C) para reduzir o tempo de inatividade.",
-      "Aprimorei a comunicação IoT (MQTT, Modbus, CAN bus) para transmissão distribuída e confiável de dados.",
-      "Integrei sistemas embarcados à nuvem via APIs RESTful e MQTT seguras; realizei bring-up de placas e desenvolvimento de drivers de baixo nível."
+      "Projetei e otimizei firmware STM32 e ESP32 para sistemas de energia renovável, aumentando a eficiência energética em 15%.",
+      "Desenvolvi ferramentas de diagnóstico e monitoramento em C/C++, reduzindo o tempo de inatividade em 30%.",
+      "Melhorei a comunicação MQTT, Modbus e CAN; realizei bring-up de placas e drivers de baixo nível."
+    ]
+  },
+  {
+    role_en: "Freelance Software Engineer",
+    role_ar: "مهندس برمجيات مستقل",
+    role_pt: "Engenheiro de Software Freelance",
+    company: "Independent client projects",
+    location: "Malaysia",
+    period: "2022",
+    points_en: [
+      "Built an event registration and ticketing system (Python, Django).",
+      "Built a restaurant management and point-of-sale system (Django, React)."
+    ],
+    points_ar: [
+      "بناء نظام تسجيل وتذاكر للفعاليات (Python، Django).",
+      "بناء نظام إدارة مطاعم ونقاط بيع (Django، React)."
+    ],
+    points_pt: [
+      "Desenvolvi um sistema de inscrição e bilhetagem de eventos (Python, Django).",
+      "Desenvolvi um sistema de gestão de restaurante e ponto de venda (Django, React)."
     ]
   },
   {
@@ -520,19 +516,19 @@ export const experience = [
     location: "Kuala Lumpur, Malaysia",
     period: "Oct 2018 – Mar 2022",
     points_en: [
-      "Optimized performance-critical systems through efficient algorithms and memory management.",
-      "Implemented embedded software in C/C++ with a focus on reliability and real-time behavior.",
-      "Mentored a team of four in clean code, system design and debugging; built end-to-end links from embedded modules to cloud dashboards (ASP.NET, React, C#)."
+      "Reduced latency by 40% in performance-critical systems through better algorithms and memory management.",
+      "Built web applications and REST APIs (C#, ASP.NET, React) and embedded components in C/C++.",
+      "Mentored four developers in clean coding, system design and debugging."
     ],
     points_ar: [
-      "تحسين أنظمة حرجة الأداء عبر خوارزميات كفؤة وإدارة ذاكرة.",
-      "تنفيذ برمجيات مدمجة بلغة C/C++ مع التركيز على الموثوقية والسلوك في الزمن الحقيقي.",
-      "إرشاد فريق من أربعة أشخاص في الكود النظيف وتصميم الأنظمة وتنقيح الأخطاء؛ وبناء روابط شاملة من الوحدات المدمجة إلى لوحات السحابة (ASP.NET، React، C#)."
+      "تقليل الكمون بنسبة 40% في الأنظمة حرجة الأداء عبر خوارزميات أفضل وإدارة ذاكرة.",
+      "بناء تطبيقات ويب وواجهات REST (C#، ASP.NET، React) ومكوّنات مدمجة بلغة C/C++.",
+      "إرشاد أربعة مطوّرين في الكود النظيف وتصميم الأنظمة وتنقيح الأخطاء."
     ],
     points_pt: [
-      "Otimizei sistemas críticos de desempenho por meio de algoritmos eficientes e gerenciamento de memória.",
-      "Implementei software embarcado em C/C++ com foco em confiabilidade e comportamento em tempo real.",
-      "Orientei uma equipe de quatro pessoas em código limpo, projeto de sistemas e depuração; criei integrações ponta a ponta de módulos embarcados a painéis na nuvem (ASP.NET, React, C#)."
+      "Reduzi a latência em 40% em sistemas críticos de desempenho com melhores algoritmos e gestão de memória.",
+      "Desenvolvi aplicações web e APIs REST (C#, ASP.NET, React) e componentes embarcados em C/C++.",
+      "Orientei quatro desenvolvedores em código limpo, projeto de sistemas e depuração."
     ]
   },
   {
@@ -543,36 +539,30 @@ export const experience = [
     location: "Remote (Saudi Arabia)",
     period: "Jul 2017 – Oct 2018",
     points_en: [
-      "Directed development of an enterprise-grade ERP (finance, HR, inventory, operations), improving scalability and automating core workflows.",
-      "Led a five-member team through the full SDLC with Agile and CI/CD. (Java, Python, Go, Docker, Kubernetes, Terraform, AWS)"
+      "Directed development of an enterprise ERP system; led a five-person team and cut delivery time by 25%."
     ],
     points_ar: [
-      "قيادة تطوير نظام تخطيط موارد مؤسسي (مالية، موارد بشرية، مخزون، عمليات)، مع تحسين القابلية للتوسع وأتمتة سير العمل الأساسي.",
-      "قيادة فريق من خمسة أعضاء عبر دورة حياة التطوير الكاملة بمنهجية Agile و CI/CD. (Java، Python، Go، Docker، Kubernetes، Terraform، AWS)"
+      "قيادة تطوير نظام تخطيط موارد مؤسسي؛ وقيادة فريق من خمسة أشخاص مع خفض زمن التسليم بنسبة 25%."
     ],
     points_pt: [
-      "Dirigi o desenvolvimento de um ERP corporativo (finanças, RH, estoque, operações), melhorando a escalabilidade e automatizando fluxos essenciais.",
-      "Liderei uma equipe de cinco pessoas por todo o ciclo de vida de desenvolvimento com Agile e CI/CD. (Java, Python, Go, Docker, Kubernetes, Terraform, AWS)"
+      "Dirigi o desenvolvimento de um ERP corporativo; liderei uma equipe de cinco pessoas e reduzi o tempo de entrega em 25%."
     ]
   },
   {
     role_en: "Development Team Lead",
     role_ar: "قائد فريق التطوير",
     role_pt: "Líder de Equipe de Desenvolvimento",
-    company: "Syntronic (Engineering Design)",
+    company: "Syntronic",
     location: "Penang, Malaysia",
     period: "Oct 2016 – Jun 2017",
     points_en: [
-      "Managed a cross-functional team of 6–10 delivering enterprise ASP.NET and AngularJS apps.",
-      "Improved database performance through query optimization and indexing."
+      "Managed a team of 6–10 people delivering ASP.NET and AngularJS applications."
     ],
     points_ar: [
-      "إدارة فريق متعدد التخصّصات من 6 إلى 10 أعضاء لتسليم تطبيقات ASP.NET و AngularJS مؤسسية.",
-      "تحسين أداء قاعدة البيانات عبر تحسين الاستعلامات والفهرسة."
+      "إدارة فريق من 6 إلى 10 أشخاص لتسليم تطبيقات ASP.NET و AngularJS."
     ],
     points_pt: [
-      "Gerenciei uma equipe multidisciplinar de 6 a 10 pessoas na entrega de aplicações corporativas ASP.NET e AngularJS.",
-      "Melhorei o desempenho do banco de dados por meio de otimização de consultas e indexação."
+      "Gerenciei uma equipe de 6 a 10 pessoas na entrega de aplicações ASP.NET e AngularJS."
     ]
   },
   {
@@ -583,16 +573,13 @@ export const experience = [
     location: "Selangor, Malaysia",
     period: "Oct 2014 – Sep 2016",
     points_en: [
-      "Led migration from legacy VB6 desktop apps to cross-platform mobile applications.",
-      "Improved query performance through optimized database structures. (VB6, C++, C#, Xamarin, ASP.NET MVC, SQL Server, AWS)"
+      "Migrated legacy VB6 desktop applications to mobile apps."
     ],
     points_ar: [
-      "قيادة الترحيل من تطبيقات سطح المكتب القديمة VB6 إلى تطبيقات جوال متعددة المنصات.",
-      "تحسين أداء الاستعلامات عبر هياكل قواعد بيانات مُحسّنة. (VB6، C++، C#، Xamarin، ASP.NET MVC، SQL Server، AWS)"
+      "ترحيل تطبيقات سطح المكتب القديمة VB6 إلى تطبيقات جوال."
     ],
     points_pt: [
-      "Liderei a migração de aplicações desktop legadas em VB6 para aplicativos móveis multiplataforma.",
-      "Melhorei o desempenho de consultas por meio de estruturas de banco de dados otimizadas. (VB6, C++, C#, Xamarin, ASP.NET MVC, SQL Server, AWS)"
+      "Migrei aplicações desktop legadas em VB6 para aplicativos móveis."
     ]
   },
   {
@@ -601,35 +588,43 @@ export const experience = [
     role_pt: "Consultor de Software",
     company: "Nova Founders Capital (Fintech)",
     location: "Kuala Lumpur, Malaysia",
-    period: "Jun 2013 – Sep 2014",
+    period: "Nov 2012 – Sep 2014",
     points_en: [
-      "Built fintech platforms (PHP, Node.js, AngularJS) and created reusable libraries to speed up delivery."
+      "Built fintech platforms with PHP, Node.js and AngularJS."
     ],
     points_ar: [
-      "بناء منصات تقنية مالية (PHP، Node.js، AngularJS) وإنشاء مكتبات قابلة لإعادة الاستخدام لتسريع التسليم."
+      "بناء منصات تقنية مالية بلغات PHP و Node.js و AngularJS."
     ],
     points_pt: [
-      "Construí plataformas fintech (PHP, Node.js, AngularJS) e criei bibliotecas reutilizáveis para acelerar as entregas."
+      "Construí plataformas fintech com PHP, Node.js e AngularJS."
     ]
   }
 ];
 
 export const earlierExperience = [
   {
-    role_en: "Project Management Coordinator",
-    role_ar: "منسّق إدارة المشاريع",
-    role_pt: "Coordenador de Gestão de Projetos",
-    company: "TECHNOLEAD (Total Automation)",
-    location: "Damascus, Syria",
-    period: "Aug 2007 – Jan 2009"
+    role_en: "Team Leader",
+    role_ar: "قائد فريق",
+    role_pt: "Líder de Equipe",
+    company: "TECHNOLEAD",
+    location: "Syria",
+    period: "2008 – 2012"
   },
   {
-    role_en: "Programmer",
-    role_ar: "مبرمج",
-    role_pt: "Programador",
-    company: "Al Rasheed for Computers & Industry",
-    location: "Damascus, Syria",
-    period: "Jul 2004 – Aug 2005"
+    role_en: "Senior Software Engineer",
+    role_ar: "مهندس برمجيات أول",
+    role_pt: "Engenheiro Sênior de Software",
+    company: "ITAS Group (ICS)",
+    location: "Syria",
+    period: "2005 – 2008"
+  },
+  {
+    role_en: "Software Engineer",
+    role_ar: "مهندس برمجيات",
+    role_pt: "Engenheiro de Software",
+    company: "Al Rashid Software",
+    location: "Syria",
+    period: "2003 – 2005"
   }
 ];
 
@@ -637,82 +632,51 @@ export const earlierExperience = [
 // `status` arrays clearly separate implemented work from planned research.
 export const projects = [
   {
-    title: "Federated Edge AI",
-    role_en: "Research prototype · Edge AI engineer",
-    role_ar: "نموذج بحثي أولي · مهندس ذكاء الحافة",
-    role_pt: "Protótipo de pesquisa · engenheiro de IA de Borda",
-    period: "2024 – Present",
-    link: "https://github.com/mesmail/federated-edge-ai",
-    tech: ["Python", "Isolation Forest", "FastAPI", "MQTT", "Sensor Simulation"],
-    desc_en: "An initial prototype exploring anomaly detection for IoT edge devices using Python, Isolation Forest, FastAPI, MQTT and sensor simulation. The foundation for the proposed federated TinyML research.",
-    desc_ar: "نموذج أولي يستكشف كشف الشذوذ لأجهزة إنترنت الأشياء على الحافة باستخدام Python و Isolation Forest و FastAPI و MQTT ومحاكاة الاستشعار. وهو الأساس للبحث المقترح في TinyML الفيدرالي.",
-    desc_pt: "Protótipo inicial que explora a detecção de anomalias em dispositivos IoT de borda usando Python, Isolation Forest, FastAPI, MQTT e simulação de sensores. É a base para a pesquisa proposta em TinyML federado.",
-    status_en: ["Implemented: initial anomaly-detection prototype", "Implemented: IoT sensor simulation + Python inference", "Planned: Federated Learning (not yet implemented)", "Planned: ESP32 deployment (not yet validated)"],
-    status_ar: ["مُنفَّذ: نموذج أولي لكشف الشذوذ", "مُنفَّذ: محاكاة استشعار إنترنت الأشياء + استدلال Python", "مخطَّط: التعلّم الفيدرالي (لم يُنفَّذ بعد)", "مخطَّط: النشر على ESP32 (لم يُتحقَّق منه بعد)"],
-    status_pt: ["Implementado: protótipo inicial de detecção de anomalias", "Implementado: simulação de sensores IoT + inferência em Python", "Planejado: Aprendizado Federado (ainda não implementado)", "Planejado: implantação em ESP32 (ainda não validada)"]
-  },
-  {
     title: "Smart Grid Cybersecurity",
-    role_en: "Researcher & AI engineer",
-    role_ar: "باحث ومهندس ذكاء اصطناعي",
-    role_pt: "Pesquisador e engenheiro de IA",
+    role_en: "AI / security engineer",
+    role_ar: "مهندس ذكاء اصطناعي / أمن",
+    role_pt: "Engenheiro de IA / segurança",
     period: "2024 – Present",
     link: "",
-    tech: ["Python", "Machine Learning", "Feature Selection", "Cybersecurity"],
-    desc_en: "AI-based intrusion-detection models for smart grids and IoT systems, aimed at improving early threat detection and infrastructure resilience.",
-    desc_ar: "نماذج كشف اختراق قائمة على الذكاء الاصطناعي للشبكات الذكية وأنظمة إنترنت الأشياء، بهدف تحسين الكشف المبكر عن التهديدات ومرونة البنية التحتية.",
-    desc_pt: "Modelos de detecção de intrusão baseados em IA para redes elétricas inteligentes e sistemas IoT, visando melhorar a detecção precoce de ameaças e a resiliência da infraestrutura.",
-    status_en: ["Research stage: intrusion-detection models (Python, ML).", "Simulation / research — no production deployment claimed."],
-    status_ar: ["مرحلة بحثية: نماذج كشف اختراق (Python، تعلّم آلي).", "محاكاة / بحث — دون ادّعاء نشر إنتاجي."],
-    status_pt: ["Fase de pesquisa: modelos de detecção de intrusão (Python, ML).", "Simulação / pesquisa — sem implantação em produção."]
+    tech: ["Python", "Machine Learning", "Feature Selection"],
+    desc_en: "AI-based intrusion detection for smart grid and IoT systems, aimed at improving early threat detection.",
+    desc_ar: "كشف اختراق قائم على الذكاء الاصطناعي للشبكات الذكية وأنظمة إنترنت الأشياء، بهدف تحسين الكشف المبكر عن التهديدات.",
+    desc_pt: "Detecção de intrusão baseada em IA para redes elétricas inteligentes e sistemas IoT, para melhorar a detecção precoce de ameaças.",
+    status_en: ["AI / machine-learning project (Python)."],
+    status_ar: ["مشروع ذكاء اصطناعي / تعلّم آلي (Python)."],
+    status_pt: ["Projeto de IA / aprendizado de máquina (Python)."]
   },
   {
-    title: "Chiller Efficiency Research",
-    role_en: "Research project · modelling & simulation",
-    role_ar: "مشروع بحثي · نمذجة ومحاكاة",
-    role_pt: "Projeto de pesquisa · modelagem e simulação",
-    period: "2024",
-    link: "https://github.com/mesmail/NLPIR_paper_chiller_efficiency",
-    tech: ["Python", "Modelling", "Simulation", "Load Forecasting"],
-    desc_en: "A research-oriented project on chiller efficiency: modelling and simulation for load forecasting and energy-related analysis.",
-    desc_ar: "مشروع بحثي حول كفاءة المبرّدات: نمذجة ومحاكاة للتنبؤ بالأحمال والتحليل المرتبط بالطاقة.",
-    desc_pt: "Projeto de pesquisa sobre eficiência de chillers: modelagem e simulação para previsão de carga e análise energética.",
-    status_en: ["Simulation-based results only — not real-world facility measurements."],
-    status_ar: ["نتائج قائمة على المحاكاة فقط — وليست قياسات واقعية من منشأة."],
-    status_pt: ["Resultados baseados apenas em simulação — não são medições reais de instalações."]
-  },
-  {
-    title: "E-commerce API",
-    role_en: "Full-stack / backend engineer",
-    role_ar: "مهندس ويب شامل / خوادم",
-    role_pt: "Engenheiro full-stack / backend",
-    period: "2023 – 2025",
-    link: "https://github.com/mesmail/ecommerceAPI",
-    tech: ["Django REST", "Python", "REST APIs", "PostgreSQL"],
-    desc_en: "A backend engineering project demonstrating API development and software architecture with the Django REST Framework.",
-    desc_ar: "مشروع هندسة خوادم يوضّح تطوير واجهات برمجية ومعمارية برمجيات باستخدام Django REST Framework.",
-    desc_pt: "Projeto de engenharia backend que demonstra desenvolvimento de APIs e arquitetura de software com o Django REST Framework.",
-    status_en: ["Implemented: REST API backend and software architecture."],
-    status_ar: ["مُنفَّذ: خادم خلفي بواجهات REST ومعمارية برمجية."],
-    status_pt: ["Implementado: backend de API REST e arquitetura de software."]
-  },
-  {
-    title: "Betmoon — Smart Business Platform",
-    role_en: "CTO & System Architect",
-    role_ar: "المدير التقني ومهندس النظام",
-    role_pt: "CTO e Arquiteto de Sistemas",
+    title: "Betmoon — Small-Business Platform",
+    role_en: "Freelance · system architect",
+    role_ar: "عمل حر · مهندس نظام",
+    role_pt: "Freelance · arquiteto de sistemas",
     period: "2023 – 2024",
     link: "",
     tech: ["Django", "React", "AWS", "Stripe", "Celery"],
-    desc_en: "A cloud SaaS platform integrating payments, invoicing and automation tools to streamline operations for small businesses.",
-    desc_ar: "منصّة SaaS سحابية تدمج المدفوعات والفوترة وأدوات الأتمتة لتبسيط عمليات الشركات الصغيرة.",
-    desc_pt: "Uma plataforma SaaS em nuvem que integra pagamentos, faturamento e ferramentas de automação para otimizar as operações de pequenas empresas.",
-    status_en: ["Implemented: cloud SaaS platform (payments, invoicing, automation)."],
-    status_ar: ["مُنفَّذ: منصّة SaaS سحابية (مدفوعات، فوترة، أتمتة)."],
-    status_pt: ["Implementado: plataforma SaaS em nuvem (pagamentos, faturamento, automação)."]
+    desc_en: "A small-business platform for payments, invoicing and automation.",
+    desc_ar: "منصّة للشركات الصغيرة للمدفوعات والفوترة والأتمتة.",
+    desc_pt: "Uma plataforma para pequenas empresas para pagamentos, faturamento e automação.",
+    status_en: ["Payments, invoicing and automation."],
+    status_ar: ["مدفوعات وفوترة وأتمتة."],
+    status_pt: ["Pagamentos, faturamento e automação."]
+  },
+  {
+    title: "E-commerce API",
+    role_en: "Backend engineer",
+    role_ar: "مهندس خوادم",
+    role_pt: "Engenheiro backend",
+    period: "2023 – 2025",
+    link: "https://github.com/mesmail/ecommerceAPI",
+    tech: ["Django REST", "React", "PostgreSQL", "Docker"],
+    desc_en: "Backend with integrated payments and order management for small businesses.",
+    desc_ar: "خادم خلفي مع مدفوعات مدمجة وإدارة طلبات للشركات الصغيرة.",
+    desc_pt: "Backend com pagamentos integrados e gestão de pedidos para pequenas empresas.",
+    status_en: ["Implemented: REST API backend, payments and orders."],
+    status_ar: ["مُنفَّذ: خادم خلفي REST، مدفوعات وطلبات."],
+    status_pt: ["Implementado: backend REST, pagamentos e pedidos."]
   }
 ];
-
 export const education = [
   {
     degree_en: "BSc, Computer Systems Engineering",
@@ -737,17 +701,16 @@ export const education = [
 ];
 
 export const certifications = [
-  { title: "Career Readiness Mentorship", issuer: "Global Mentorship Initiative", year: "2025" },
-  { title: "Master CIW Enterprise Developer", issuer: "Certified Internet Web Professional (via New Horizons)", year: "2004" },
-  { title: "CIW Application Developer", issuer: "Fundamentals of CGI using Perl + Dynamic Server Pages", year: "2004" },
-  { title: "CIW Object-Oriented Analysis and Design", issuer: "Certified Internet Web Professional", year: "2004" },
-  { title: "CIW Web Languages", issuer: "JavaScript & Perl Fundamentals", year: "2004" },
-  { title: "Java Programming 275", issuer: "New Horizons Computer Learning Centers", year: "2004" },
-  { title: "English — IELTS General Training", issuer: "Overall Band 5.5 (CEFR B2)", year: "2025" }
+  { title: "Master CIW Enterprise Developer", issuer: "Certified Internet Web Professional", year: "2004" }
+];
+
+export const languages = [
+  { name_en: "Arabic", name_ar: "العربية", name_pt: "Árabe", level_en: "Native", level_ar: "اللغة الأم", level_pt: "Nativo" },
+  { name_en: "English", name_ar: "الإنجليزية", name_pt: "Inglês", level_en: "IELTS 5.5 · B2", level_ar: "آيلتس 5.5 · B2", level_pt: "IELTS 5.5 · B2" },
+  { name_en: "Portuguese", name_ar: "البرتغالية", name_pt: "Português", level_en: "Intermediate", level_ar: "متوسّط", level_pt: "Intermediário" }
 ];
 
 export const contactChannels = [
-  { type: "whatsapp", label_en: "WhatsApp", label_ar: "واتساب", label_pt: "WhatsApp", value: "wa.me/601165052660", href: "https://wa.me/601165052660" },
   { type: "email", label_en: "Email", label_ar: "البريد", label_pt: "E-mail", value: "moh.esmail@gmail.com", href: "mailto:moh.esmail@gmail.com" },
   { type: "linkedin", label_en: "LinkedIn", label_ar: "لينكدإن", label_pt: "LinkedIn", value: "in/mohammad-esmail", href: "https://www.linkedin.com/in/mohammad-esmail/" },
   { type: "github", label_en: "GitHub", label_ar: "غيت هب", label_pt: "GitHub", value: "github.com/mesmail", href: "https://github.com/mesmail/" }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
+import { languages } from '@/lib/translations';
 import SectionHeading from '@/components/SectionHeading';
 import CertificateFrame from '@/components/sections/CertificateFrame';
 import InstitutionCrest from '@/components/sections/InstitutionCrest';
@@ -71,6 +72,22 @@ export default function Education() {
             );
           })}
         </div>
+
+        {languages.length > 0 && (
+          <div className="lang-fade mt-10 rounded-2xl border border-hairline bg-surface p-7 shadow-sm">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-aqua-2">
+              {t.education.languagesLabel}
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              {languages.map((l, i) => (
+                <div key={i} className="flex flex-col">
+                  <span className="font-heading text-base font-bold text-ink-text">{loc(l, 'name', lang)}</span>
+                  <span className="mt-0.5 text-sm text-ink-muted">{loc(l, 'level', lang)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

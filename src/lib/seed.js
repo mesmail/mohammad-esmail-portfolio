@@ -2,8 +2,8 @@
 // shape. Collections start EMPTY; the admin "Import my content" button writes
 // these records so nothing from the original site is lost.
 //
-// Content is academic-positioning accurate: "Prospective Master's Researcher"
-// (not enrolled, no Master's held). Trilingual: _en / _ar / _pt.
+// Content is employer-first: Senior Embedded Software Engineer, open to
+// relocation with visa sponsorship. Trilingual: _en / _ar / _pt.
 
 import {
   ui, expertise, researchInterests, experience, earlierExperience,
@@ -44,9 +44,9 @@ export const SEED = {
     statusLabel_ar: ui.ar.hero.available,
     statusLabel_pt: ui.pt.hero.available,
     availabilityOn: true,
-    location_en: 'Seri Kembangan, Selangor, Malaysia',
-    location_ar: 'سري كمبانجان، سلاغور، ماليزيا',
-    location_pt: 'Seri Kembangan, Selangor, Malásia',
+    location_en: 'Selangor, Malaysia',
+    location_ar: 'سلاغور، ماليزيا',
+    location_pt: 'Selangor, Malásia',
     yearsExperience: '20+',
     profileImageUrl: '/profile.jpg',
     cvUrl: '/Mohammad-Esmail-CV.pdf',
@@ -62,7 +62,6 @@ export const SEED = {
     message_en: ui.en.contact.subtitle,
     message_ar: ui.ar.contact.subtitle,
     message_pt: ui.pt.contact.subtitle,
-    whatsapp: '601165052660',
     email: 'moh.esmail@gmail.com',
     linkedin: channel('linkedin'),
     github: channel('github'),
@@ -71,8 +70,7 @@ export const SEED = {
   Stat: [
     { value: '20+', label_en: 'Years in engineering', label_ar: 'عاماً في الهندسة', label_pt: 'Anos em engenharia', order: 0 },
     { value: '10+', label_en: 'In embedded systems', label_ar: 'في الأنظمة المدمجة', label_pt: 'Em sistemas embarcados', order: 1 },
-    { value: '3', label_en: 'Research projects', label_ar: 'مشاريع بحثية', label_pt: 'Projetos de pesquisa', order: 2 },
-    { value: '5', label_en: 'Proposed research questions', label_ar: 'أسئلة بحثية مقترحة', label_pt: 'Questões de pesquisa propostas', order: 3 },
+    { value: '10', label_en: 'Largest team led', label_ar: 'أكبر فريق قُدته', label_pt: 'Maior equipe liderada', order: 2 },
   ],
 
   ExpertiseGroup: expertise.map((g, i) => ({
