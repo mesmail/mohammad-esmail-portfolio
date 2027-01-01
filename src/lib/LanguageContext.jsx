@@ -10,17 +10,17 @@ const isValid = (l) => LANGS.includes(l);
 // positioning (seeking — not holding — a Master's) in every language.
 const META = {
   en: {
-    title: 'Mohammad Esmail | Senior Embedded Software Engineer',
+    title: 'Mohammad Esmail — Senior Embedded Software Engineer',
     desc: 'Senior Embedded Software Engineer with 20+ years in software engineering, specialising in embedded firmware and IoT. Open to relocation with visa sponsorship.',
     locale: 'en_US',
   },
   ar: {
-    title: 'محمد إسماعيل | مهندس برمجيات مدمجة أول',
+    title: 'محمد إسماعيل — مهندس برمجيات مدمجة أول',
     desc: 'مهندس برمجيات مدمجة أول بخبرة تتجاوز 20 عاماً في هندسة البرمجيات، متخصّص في البرمجيات الثابتة المدمجة وإنترنت الأشياء. منفتح على الانتقال مع كفالة تأشيرة.',
     locale: 'ar_AR',
   },
   pt: {
-    title: 'Mohammad Esmail | Engenheiro Sênior de Software Embarcado',
+    title: 'Mohammad Esmail — Engenheiro Sênior de Software Embarcado',
     desc: 'Engenheiro Sênior de Software Embarcado com mais de 20 anos em engenharia de software, especializado em firmware embarcado e IoT. Aberto a realocação com patrocínio de visto.',
     locale: 'pt_BR',
   },

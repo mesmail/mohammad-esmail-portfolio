@@ -3,23 +3,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { useCollection, loc } from '@/lib/entities';
 import { languages } from '@/lib/translations';
 import SectionHeading from '@/components/SectionHeading';
-import CertificateFrame from '@/components/sections/CertificateFrame';
 import InstitutionCrest from '@/components/sections/InstitutionCrest';
-import sunderlandCertificate from '@/assets/certificates/sunderland-certificate.jpg';
-import advancedDiploma from '@/assets/certificates/advanced-diploma.jpg';
-
-// Certificate scans, bundled locally (self-hosted) and matched to an entry by
-// its institution name. No external CDN dependency.
-const CERTIFICATES = [
-  {
-    match: /sunderland/i,
-    src: sunderlandCertificate,
-  },
-  {
-    match: /guilds/i,
-    src: advancedDiploma,
-  },
-];
 
 export default function Education() {
   const { t, lang } = useLanguage();
@@ -37,7 +21,6 @@ export default function Education() {
             const institution = loc(e, 'institution', lang);
             const [mainName, ...rest] = institution.split(',');
             const place = rest.join(',').trim();
-            const certificate = CERTIFICATES.find((cert) => cert.match.test(institution));
 
             return (
               <article
@@ -67,7 +50,11 @@ export default function Education() {
                   <p className="mt-4 text-sm leading-relaxed text-ink-muted/80">{loc(e, 'note', lang)}</p>
                 )}
 
-                {certificate && <CertificateFrame src={certificate.src} />}
+                {t.education.availableLabel && (
+                  <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-ink-muted/60">
+                    {t.education.availableLabel}
+                  </p>
+                )}
               </article>
             );
           })}

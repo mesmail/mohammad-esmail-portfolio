@@ -2,7 +2,9 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { researchInterests } from '@/lib/translations';
 import SectionHeading from '@/components/SectionHeading';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Github } from 'lucide-react';
+
+const PROTOTYPE_REPO = 'https://github.com/mesmail/federated-edge-ai';
 
 function Blueprint() {
   // Decorative federated edge-AI architecture. Colors track the active theme.
@@ -21,8 +23,8 @@ function Blueprint() {
         <circle cx={300} cy={100} r="26" fill="none" stroke="var(--accent)" strokeOpacity="0.2" />
         <text x={300} y={104} textAnchor="middle" fill="var(--accent)" fontSize="9" fontFamily="monospace">AGG</text>
         <line x1={300} y1={116} x2={300} y2={150} stroke="var(--accent2)" strokeOpacity="0.3" strokeDasharray="4 4" />
-        <rect x={252} y={150} width="96" height="32" rx="8" fill="none" stroke="var(--border)" />
-        <text x={300} y={170} textAnchor="middle" fill="var(--muted)" fontSize="10" fontFamily="monospace">CLOUD / COORDINATOR</text>
+        <rect x={205} y={150} width="190" height="32" rx="8" fill="none" stroke="var(--border)" />
+        <text x={300} y={170} textAnchor="middle" fill="var(--muted)" fontSize="9" fontFamily="monospace">CLOUD / COORDINATOR</text>
       </svg>
     </div>
   );
@@ -34,7 +36,7 @@ export default function Research() {
   const interests = researchInterests[lang] || researchInterests.en;
 
   return (
-    <section id="research" className="border-t border-hairline bg-ink py-20 sm:py-28">
+    <section id="research" className="scroll-mt-20 border-t border-hairline bg-ink py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading label={R.label} title={R.title} subtitle={R.intro} />
 
@@ -49,6 +51,17 @@ export default function Research() {
           {R.stageNote && (
             <p className="mt-6 text-xs italic text-ink-muted/70">{R.stageNote}</p>
           )}
+          <div className="mt-6">
+            <a
+              href={PROTOTYPE_REPO}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-aqua/40 bg-aqua/10 px-5 py-2.5 text-sm font-semibold text-aqua transition-colors hover:bg-aqua/20"
+            >
+              <Github size={16} />
+              {R.prototypeLabel}
+            </a>
+          </div>
         </div>
 
         {/* Research interests */}

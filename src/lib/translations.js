@@ -32,7 +32,7 @@ export const ui = {
       ctaCV: "Download CV",
       stats: [
         { value: "20+", label: "Years in engineering" },
-        { value: "10+", label: "In embedded systems" },
+        { value: "8+", label: "In embedded systems" },
         { value: "10", label: "Largest team led" }
       ]
     },
@@ -48,12 +48,12 @@ export const ui = {
       statusValue: "Open to relocation with visa sponsorship"
     },
     expertise: {
-      label: "02 — Skills",
+      label: "03 — Skills",
       title: "Technical skills",
       subtitle: "Core technologies used across embedded, IoT and full-stack work."
     },
     research: {
-      label: "07 — Research",
+      label: "02 — Research",
       title: "Research interest",
       intro: "Alongside my engineering work, I have a research interest in Federated TinyML for smart-building anomaly detection — how resource-constrained IoT devices can collaboratively detect abnormal conditions without sharing raw sensor data.",
       proposalLabel: "Research proposal & prototype",
@@ -61,37 +61,40 @@ export const ui = {
       proposalDesc: "A research proposal and early prototype combining Federated Learning, TinyML and ESP32-class microcontrollers for privacy-preserving, low-latency anomaly detection in smart buildings. This is a proposal and prototype, not a published paper.",
       stageNote: "Research proposal and prototype stage — not a published paper.",
       openLine: "Interested in Master's research opportunities.",
+      prototypeLabel: "View prototype code",
+      viewResearchLabel: "View in research",
       interestsLabel: "Research interests",
       proposedTag: "Proposed",
       implementedTag: "Implemented",
       plannedTag: "Planned"
     },
     experience: {
-      label: "03 — Experience",
+      label: "04 — Experience",
       title: "Professional experience",
       earlierLabel: "Earlier experience",
       present: "Present"
     },
     projects: {
-      label: "04 — Projects",
+      label: "05 — Projects",
       title: "Selected projects",
       subtitle: "A selection of engineering and product work.",
       primaryLabel: "Featured project"
     },
     education: {
-      label: "05 — Education",
+      label: "06 — Education",
       title: "Education & languages",
       certsLabel: "Certifications",
-      languagesLabel: "Languages"
+      languagesLabel: "Languages",
+      availableLabel: "Certificate available on request"
     },
     certifications: {
-      label: "06 — Certifications",
+      label: "07 — Certifications",
       title: "Certifications"
     },
     contact: {
       label: "08 — Contact",
       title: "Let's talk.",
-      subtitle: "Open to senior embedded and IoT engineering roles, and open to relocation with visa sponsorship. Feel free to reach out by email or LinkedIn."
+      subtitle: "Open to senior embedded and IoT engineering roles, and open to relocation with visa sponsorship. Feel free to reach out by email or LinkedIn. Also open to Master's research opportunities in Edge AI, TinyML and Federated Learning."
     },
     footer: {
       rights: "© 2026 Mohammad Esmail. All rights reserved.",
@@ -122,7 +125,7 @@ export const ui = {
       ctaCV: "تحميل السيرة الذاتية",
       stats: [
         { value: "+20", label: "عاماً في الهندسة" },
-        { value: "+10", label: "في الأنظمة المدمجة" },
+        { value: "+8", label: "في الأنظمة المدمجة" },
         { value: "10", label: "أكبر فريق قُدته" }
       ]
     },
@@ -138,12 +141,12 @@ export const ui = {
       statusValue: "منفتح على الانتقال مع كفالة تأشيرة"
     },
     expertise: {
-      label: "02 — المهارات",
+      label: "03 — المهارات",
       title: "المهارات التقنية",
       subtitle: "التقنيات الأساسية المستخدَمة في الأعمال المدمجة وإنترنت الأشياء والتطوير الشامل."
     },
     research: {
-      label: "07 — البحث",
+      label: "02 — البحث",
       title: "اهتمام بحثي",
       intro: "إلى جانب عملي الهندسي، لديّ اهتمام بحثي في TinyML الفيدرالي لكشف الشذوذ في المباني الذكية — كيف يمكن لأجهزة إنترنت الأشياء المحدودة الموارد أن تكتشف الحالات الشاذة بشكل تعاوني دون مشاركة بياناتها الخام.",
       proposalLabel: "مقترح بحثي ونموذج أولي",
@@ -151,37 +154,40 @@ export const ui = {
       proposalDesc: "مقترح بحثي ونموذج أولي مبكر يجمع بين التعلّم الفيدرالي و TinyML ومتحكمات من فئة ESP32 لكشف شذوذ منخفض الكمون يصون الخصوصية في المباني الذكية. هذا مقترح ونموذج أولي، وليس بحثاً منشوراً.",
       stageNote: "مرحلة مقترح ونموذج أولي — وليست بحثاً منشوراً.",
       openLine: "مهتم بفرص بحثية لدرجة الماجستير.",
+      prototypeLabel: "عرض كود النموذج الأولي",
+      viewResearchLabel: "عرض في قسم البحث",
       interestsLabel: "الاهتمامات البحثية",
       proposedTag: "مقترح",
       implementedTag: "مُنفَّذ",
       plannedTag: "مخطَّط"
     },
     experience: {
-      label: "03 — الخبرة",
+      label: "04 — الخبرة",
       title: "الخبرة المهنية",
       earlierLabel: "خبرات سابقة",
       present: "الآن"
     },
     projects: {
-      label: "04 — المشاريع",
+      label: "05 — المشاريع",
       title: "مشاريع مختارة",
       subtitle: "مجموعة مختارة من الأعمال الهندسية والمنتجات.",
       primaryLabel: "مشروع مميّز"
     },
     education: {
-      label: "05 — التعليم",
+      label: "06 — التعليم",
       title: "التعليم واللغات",
       certsLabel: "الشهادات المهنية",
-      languagesLabel: "اللغات"
+      languagesLabel: "اللغات",
+      availableLabel: "الشهادة متاحة عند الطلب"
     },
     certifications: {
-      label: "06 — الشهادات",
+      label: "07 — الشهادات",
       title: "الشهادات المهنية"
     },
     contact: {
       label: "08 — تواصل",
       title: "لنتحدّث.",
-      subtitle: "منفتح على أدوار هندسة الأنظمة المدمجة وإنترنت الأشياء الأولى (Senior)، ومنفتح على الانتقال مع كفالة تأشيرة. تواصل معي عبر البريد الإلكتروني أو لينكدإن."
+      subtitle: "منفتح على أدوار هندسة الأنظمة المدمجة وإنترنت الأشياء الأولى (Senior)، ومنفتح على الانتقال مع كفالة تأشيرة. تواصل معي عبر البريد الإلكتروني أو لينكدإن. ومنفتح أيضاً على فرص بحثية لدرجة الماجستير في ذكاء الحافة و TinyML والتعلّم الفيدرالي."
     },
     footer: {
       rights: "© 2026 محمد إسماعيل. جميع الحقوق محفوظة.",
@@ -212,7 +218,7 @@ export const ui = {
       ctaCV: "Baixar CV",
       stats: [
         { value: "20+", label: "Anos em engenharia" },
-        { value: "10+", label: "Em sistemas embarcados" },
+        { value: "8+", label: "Em sistemas embarcados" },
         { value: "10", label: "Maior equipe liderada" }
       ]
     },
@@ -228,12 +234,12 @@ export const ui = {
       statusValue: "Aberto a realocação com patrocínio de visto"
     },
     expertise: {
-      label: "02 — Competências",
+      label: "03 — Competências",
       title: "Competências técnicas",
       subtitle: "Tecnologias centrais usadas em trabalhos embarcados, IoT e full-stack."
     },
     research: {
-      label: "07 — Pesquisa",
+      label: "02 — Pesquisa",
       title: "Interesse de pesquisa",
       intro: "Além do meu trabalho de engenharia, tenho interesse de pesquisa em TinyML Federado para detecção de anomalias em edifícios inteligentes — como dispositivos IoT com recursos limitados podem detectar colaborativamente condições anômalas sem compartilhar dados brutos de sensores.",
       proposalLabel: "Proposta de pesquisa e protótipo",
@@ -241,37 +247,40 @@ export const ui = {
       proposalDesc: "Uma proposta de pesquisa e protótipo inicial que combina Aprendizado Federado, TinyML e microcontroladores da classe ESP32 para detecção de anomalias de baixa latência e preservação de privacidade em edifícios inteligentes. Trata-se de uma proposta e protótipo, não de um artigo publicado.",
       stageNote: "Estágio de proposta e protótipo — não é um artigo publicado.",
       openLine: "Interessado em oportunidades de pesquisa de mestrado.",
+      prototypeLabel: "Ver código do protótipo",
+      viewResearchLabel: "Ver na pesquisa",
       interestsLabel: "Interesses de pesquisa",
       proposedTag: "Proposto",
       implementedTag: "Implementado",
       plannedTag: "Planejado"
     },
     experience: {
-      label: "03 — Experiência",
+      label: "04 — Experiência",
       title: "Experiência profissional",
       earlierLabel: "Experiências anteriores",
       present: "Atual"
     },
     projects: {
-      label: "04 — Projetos",
+      label: "05 — Projetos",
       title: "Projetos selecionados",
       subtitle: "Uma seleção de trabalhos de engenharia e de produto.",
       primaryLabel: "Projeto em destaque"
     },
     education: {
-      label: "05 — Formação",
+      label: "06 — Formação",
       title: "Formação e idiomas",
       certsLabel: "Certificações",
-      languagesLabel: "Idiomas"
+      languagesLabel: "Idiomas",
+      availableLabel: "Certificado disponível mediante solicitação"
     },
     certifications: {
-      label: "06 — Certificações",
+      label: "07 — Certificações",
       title: "Certificações"
     },
     contact: {
       label: "08 — Contato",
       title: "Vamos conversar.",
-      subtitle: "Aberto a vagas sênior de engenharia embarcada e IoT, e aberto a realocação com patrocínio de visto. Fique à vontade para entrar em contato por e-mail ou LinkedIn."
+      subtitle: "Aberto a vagas sênior de engenharia embarcada e IoT, e aberto a realocação com patrocínio de visto. Fique à vontade para entrar em contato por e-mail ou LinkedIn. Também aberto a oportunidades de pesquisa de mestrado em IA de Borda, TinyML e Aprendizado Federado."
     },
     footer: {
       rights: "© 2026 Mohammad Esmail. Todos os direitos reservados.",
@@ -632,6 +641,24 @@ export const earlierExperience = [
 // `status` arrays clearly separate implemented work from planned research.
 export const projects = [
   {
+    title_en: "Federated TinyML for Smart-Building Anomaly Detection",
+    title_ar: "TinyML الفيدرالي لكشف الشذوذ في المباني الذكية",
+    title_pt: "TinyML Federado para Detecção de Anomalias em Edifícios Inteligentes",
+    title: "Federated TinyML for Smart-Building Anomaly Detection",
+    role_en: "Research proposal & prototype",
+    role_ar: "مقترح بحثي ونموذج أولي",
+    role_pt: "Proposta de pesquisa e protótipo",
+    period: "2024 – Present",
+    link: "#research",
+    tech: ["Federated Learning", "TinyML", "ESP32", "Python"],
+    desc_en: "A research proposal and early prototype combining Federated Learning, TinyML and ESP32-class microcontrollers for low-latency, privacy-preserving anomaly detection in smart buildings. A proposal and prototype, not a published paper.",
+    desc_ar: "مقترح بحثي ونموذج أولي مبكر يجمع بين التعلّم الفيدرالي و TinyML ومتحكمات من فئة ESP32 لكشف شذوذ منخفض الكمون يصون الخصوصية في المباني الذكية. هذا مقترح ونموذج أولي، وليس بحثاً منشوراً.",
+    desc_pt: "Uma proposta de pesquisa e protótipo inicial que combina Aprendizado Federado, TinyML e microcontroladores da classe ESP32 para detecção de anomalias de baixa latência e preservação de privacidade em edifícios inteligentes. Uma proposta e protótipo, não um artigo publicado.",
+    status_en: [],
+    status_ar: [],
+    status_pt: []
+  },
+  {
     title: "Smart Grid Cybersecurity",
     role_en: "AI / security engineer",
     role_ar: "مهندس ذكاء اصطناعي / أمن",
@@ -642,9 +669,9 @@ export const projects = [
     desc_en: "AI-based intrusion detection for smart grid and IoT systems, aimed at improving early threat detection.",
     desc_ar: "كشف اختراق قائم على الذكاء الاصطناعي للشبكات الذكية وأنظمة إنترنت الأشياء، بهدف تحسين الكشف المبكر عن التهديدات.",
     desc_pt: "Detecção de intrusão baseada em IA para redes elétricas inteligentes e sistemas IoT, para melhorar a detecção precoce de ameaças.",
-    status_en: ["AI / machine-learning project (Python)."],
-    status_ar: ["مشروع ذكاء اصطناعي / تعلّم آلي (Python)."],
-    status_pt: ["Projeto de IA / aprendizado de máquina (Python)."]
+    status_en: [],
+    status_ar: [],
+    status_pt: []
   },
   {
     title: "Betmoon — Small-Business Platform",
@@ -657,9 +684,9 @@ export const projects = [
     desc_en: "A small-business platform for payments, invoicing and automation.",
     desc_ar: "منصّة للشركات الصغيرة للمدفوعات والفوترة والأتمتة.",
     desc_pt: "Uma plataforma para pequenas empresas para pagamentos, faturamento e automação.",
-    status_en: ["Payments, invoicing and automation."],
-    status_ar: ["مدفوعات وفوترة وأتمتة."],
-    status_pt: ["Pagamentos, faturamento e automação."]
+    status_en: [],
+    status_ar: [],
+    status_pt: []
   },
   {
     title: "E-commerce API",
@@ -672,9 +699,9 @@ export const projects = [
     desc_en: "Backend with integrated payments and order management for small businesses.",
     desc_ar: "خادم خلفي مع مدفوعات مدمجة وإدارة طلبات للشركات الصغيرة.",
     desc_pt: "Backend com pagamentos integrados e gestão de pedidos para pequenas empresas.",
-    status_en: ["Implemented: REST API backend, payments and orders."],
-    status_ar: ["مُنفَّذ: خادم خلفي REST، مدفوعات وطلبات."],
-    status_pt: ["Implementado: backend REST, pagamentos e pedidos."]
+    status_en: [],
+    status_ar: [],
+    status_pt: []
   }
 ];
 export const education = [
@@ -701,7 +728,11 @@ export const education = [
 ];
 
 export const certifications = [
-  { title: "Master CIW Enterprise Developer", issuer: "Certified Internet Web Professional", year: "2004" }
+  { title: "Master CIW Enterprise Developer", issuer: "Certified Internet Web Professional", year: "2004" },
+  { title: "CIW Application Developer", issuer: "Certified Internet Web Professional", year: "2004" },
+  { title: "CIW Object-Oriented Analysis and Design", issuer: "Certified Internet Web Professional", year: "2004" },
+  { title: "CIW Web Languages", issuer: "Certified Internet Web Professional", year: "2004" },
+  { title: "English — IELTS General Training", issuer: "Overall Band 5.5 (CEFR B2)", year: "2025" }
 ];
 
 export const languages = [

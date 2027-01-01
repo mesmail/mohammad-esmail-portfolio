@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSingle, useCollection, loc } from '@/lib/entities';
 import FederatedNetwork from '@/components/FederatedNetwork';
-import { FlaskConical, Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
+import { Star, MessageCircle, Mail, Linkedin, Github, FileDown } from 'lucide-react';
 
 const ICONS = { whatsapp: MessageCircle, email: Mail, linkedin: Linkedin, github: Github };
 

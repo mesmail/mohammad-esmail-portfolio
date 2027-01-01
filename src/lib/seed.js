@@ -69,7 +69,7 @@ export const SEED = {
 
   Stat: [
     { value: '20+', label_en: 'Years in engineering', label_ar: 'عاماً في الهندسة', label_pt: 'Anos em engenharia', order: 0 },
-    { value: '10+', label_en: 'In embedded systems', label_ar: 'في الأنظمة المدمجة', label_pt: 'Em sistemas embarcados', order: 1 },
+    { value: '8+', label_en: 'In embedded systems', label_ar: 'في الأنظمة المدمجة', label_pt: 'Em sistemas embarcados', order: 1 },
     { value: '10', label_en: 'Largest team led', label_ar: 'أكبر فريق قُدته', label_pt: 'Maior equipe liderada', order: 2 },
   ],
 
@@ -148,9 +148,9 @@ export const SEED = {
   ],
 
   Project: projects.map((p, i) => ({
-    name_en: p.title,
-    name_ar: p.title,
-    name_pt: p.title,
+    name_en: p.title_en || p.title,
+    name_ar: p.title_ar || p.title,
+    name_pt: p.title_pt || p.title,
     subtitle_en: p.role_en,
     subtitle_ar: p.role_ar,
     subtitle_pt: p.role_pt,
